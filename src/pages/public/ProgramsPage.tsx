@@ -12,7 +12,7 @@ export function ProgramsPage() {
   usePageSeo({
     title: 'Programs',
     description:
-      'Explore Bachelor and Master academic programs, eligibility, duration, semesters, and subject catalogs.',
+      'Explore Bachelor (B.E.) academic programs, eligibility, duration, semesters, and subject catalogs.',
   })
 
   const { data, loading, error, reload: loadData } = useAsyncData(

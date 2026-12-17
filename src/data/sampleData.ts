@@ -69,21 +69,6 @@ export const SAMPLE_PROGRAMS: Program[] = [
     is_published: true,
     is_sample: true,
   },
-  {
-    id: 'prog-msc-cs',
-    slug: 'msc-in-computer-system-and-knowledge-engineering',
-    name: 'M.Sc. in Computer System & Knowledge Engineering',
-    short_code: 'MSCSKE',
-    level: 'Master (M.Sc.)',
-    faculty: 'Computer Engineering',
-    duration: '2 Years (4 Semesters)',
-    eligibility: 'Bachelor in Engineering (BCT/BEI/BEL) with IOE Postgraduate Entrance',
-    total_semesters: 4,
-    description:
-      'Graduate specialization in distributed systems, machine intelligence, formal methods, and applied research.',
-    is_published: true,
-    is_sample: true,
-  },
 ]
 
 export const SAMPLE_SUBJECTS: Subject[] = [
@@ -253,29 +238,6 @@ export const SAMPLE_SUBJECTS: Subject[] = [
       'Ch 4: Counters & Shift Registers',
     ],
     is_popular: true,
-    is_published: true,
-    is_sample: true,
-  },
-  {
-    id: 'sub-ms801',
-    slug: 'distributed-systems-ms801',
-    code: 'MS 801',
-    name: 'Distributed Computing Systems',
-    program_id: 'prog-msc-cs',
-    program_slug: 'msc-in-computer-system-and-knowledge-engineering',
-    program_name: 'M.Sc. in Computer System & Knowledge Engineering',
-    level: 'Master (M.Sc.)',
-    faculty: 'Computer Engineering',
-    semester: 1,
-    credits: 3,
-    description:
-      'Logical clocks, consensus protocols (Raft/Paxos), replication, fault tolerance, and distributed storage architecture.',
-    chapters: [
-      'Ch 1: Logical Clocks & Global States',
-      'Ch 2: Consensus & Fault Tolerance',
-      'Ch 3: Distributed Transactions & Storage',
-    ],
-    is_popular: false,
     is_published: true,
     is_sample: true,
   },

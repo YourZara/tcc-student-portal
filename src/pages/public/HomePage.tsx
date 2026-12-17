@@ -341,7 +341,7 @@ export function HomePage() {
             {
               to: '/programs',
               label: 'Faculties & Programs',
-              hint: 'B.E. & M.Sc. syllabi',
+              hint: 'Bachelor (B.E.) syllabi',
               icon: GraduationCap,
             },
             {

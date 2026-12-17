@@ -2,17 +2,9 @@
   "meta": {
     "source": "https://ioe.tu.edu.np/pages/bachelor-2594",
     "updated_at": "2026-12-17",
-    "filled_programs": [
-      "BCE",
-      "BCT"
-    ],
-    "pending_programs": [
-      "BEI",
-      "BGE",
-      "BME",
-      "BEL"
-    ],
-    "note": "Official IOE bachelor curriculum catalog. Subjects for BCE and BCT are transcribed from their IOE curriculum pages; remaining programs have empty subject lists pending transcription."
+    "programs_count": 6,
+    "subjects_count": 287,
+    "note": "Official IOE bachelor curriculum catalog. Subjects for all six programs (BCE, BCT, BEI, BGE, BME, BEL) are transcribed from their IOE curriculum pages; source_url on each program points to its page."
   },
   "programs": [
     {
@@ -824,7 +816,380 @@
       "eligibility": "10+2 Science / Diploma in Engineering with IOE Entrance pass",
       "description": "Integrates digital logic, signal processing, RF communications, VLSI design, and modern information networks.",
       "source_url": "https://ioe.tu.edu.np/pages/electronics-engineering-curriculum-structure-2660",
-      "subjects": []
+      "subjects": [
+        {
+          "id": "bei-ensh101",
+          "slug": "bei-engineering-mathematics-i-ensh101",
+          "code": "ENSH 101",
+          "name": "Engineering Mathematics I",
+          "semester": 1,
+          "credits": 3
+        },
+        {
+          "id": "bei-ensh102",
+          "slug": "bei-engineering-physics-ensh102",
+          "code": "ENSH 102",
+          "name": "Engineering Physics",
+          "semester": 1,
+          "credits": 4
+        },
+        {
+          "id": "bei-enct101",
+          "slug": "bei-computer-programming-enct101",
+          "code": "ENCT 101",
+          "name": "Computer Programming",
+          "semester": 1,
+          "credits": 3
+        },
+        {
+          "id": "bei-enme101",
+          "slug": "bei-engineering-drawing-enme101",
+          "code": "ENME 101",
+          "name": "Engineering Drawing",
+          "semester": 1,
+          "credits": 2
+        },
+        {
+          "id": "bei-enex101",
+          "slug": "bei-fundamental-of-electrical-and-electronics-engineering-enex101",
+          "code": "ENEX 101",
+          "name": "Fundamental of Electrical and Electronics Engineering",
+          "semester": 1,
+          "credits": 3
+        },
+        {
+          "id": "bei-enme106",
+          "slug": "bei-engineering-workshop-enme106",
+          "code": "ENME 106",
+          "name": "Engineering Workshop",
+          "semester": 1,
+          "credits": 1
+        },
+        {
+          "id": "bei-ensh151",
+          "slug": "bei-engineering-mathematics-ii-ensh151",
+          "code": "ENSH 151",
+          "name": "Engineering Mathematics II",
+          "semester": 2,
+          "credits": 3
+        },
+        {
+          "id": "bei-enct151",
+          "slug": "bei-object-oriented-programming-enct151",
+          "code": "ENCT 151",
+          "name": "Object Oriented Programming",
+          "semester": 2,
+          "credits": 3
+        },
+        {
+          "id": "bei-enex151",
+          "slug": "bei-electronic-device-and-circuits-enex151",
+          "code": "ENEX 151",
+          "name": "Electronic Device and Circuits",
+          "semester": 2,
+          "credits": 3
+        },
+        {
+          "id": "bei-enex152",
+          "slug": "bei-digital-logic-enex152",
+          "code": "ENEX 152",
+          "name": "Digital Logic",
+          "semester": 2,
+          "credits": 3
+        },
+        {
+          "id": "bei-enee154",
+          "slug": "bei-electrical-circuits-and-machines-enee154",
+          "code": "ENEE 154",
+          "name": "Electrical Circuits and Machines",
+          "semester": 2,
+          "credits": 4
+        },
+        {
+          "id": "bei-ensh153",
+          "slug": "bei-engineering-chemistry-ensh153",
+          "code": "ENSH 153",
+          "name": "Engineering Chemistry",
+          "semester": 2,
+          "credits": 3
+        },
+        {
+          "id": "bei-ensh201",
+          "slug": "bei-engineering-mathematics-iii-ensh201",
+          "code": "ENSH 201",
+          "name": "Engineering Mathematics III",
+          "semester": 3,
+          "credits": 3
+        },
+        {
+          "id": "bei-ensh204",
+          "slug": "bei-communication-english-ensh204",
+          "code": "ENSH 204",
+          "name": "Communication English",
+          "semester": 3,
+          "credits": 3
+        },
+        {
+          "id": "bei-enct201",
+          "slug": "bei-computer-graphics-and-visualization-enct201",
+          "code": "ENCT 201",
+          "name": "Computer Graphics and Visualization",
+          "semester": 3,
+          "credits": 3
+        },
+        {
+          "id": "bei-enex201",
+          "slug": "bei-microprocessors-enex201",
+          "code": "ENEX 201",
+          "name": "Microprocessors",
+          "semester": 3,
+          "credits": 3
+        },
+        {
+          "id": "bei-enex202",
+          "slug": "bei-advanced-electronics-enex202",
+          "code": "ENEX 202",
+          "name": "Advanced Electronics",
+          "semester": 3,
+          "credits": 3
+        },
+        {
+          "id": "bei-enee204",
+          "slug": "bei-control-system-enee204",
+          "code": "ENEE 204",
+          "name": "Control System",
+          "semester": 3,
+          "credits": 3
+        },
+        {
+          "id": "bei-ensh252",
+          "slug": "bei-numerical-methods-ensh252",
+          "code": "ENSH 252",
+          "name": "Numerical Methods",
+          "semester": 4,
+          "credits": 3
+        },
+        {
+          "id": "bei-enct251",
+          "slug": "bei-discrete-structure-enct251",
+          "code": "ENCT 251",
+          "name": "Discrete Structure",
+          "semester": 4,
+          "credits": 3
+        },
+        {
+          "id": "bei-enex252",
+          "slug": "bei-instrumentation-enex252",
+          "code": "ENEX 252",
+          "name": "Instrumentation",
+          "semester": 4,
+          "credits": 4
+        },
+        {
+          "id": "bei-enex253",
+          "slug": "bei-computer-organization-architecture-enex253",
+          "code": "ENEX 253",
+          "name": "Computer Organization & Architecture",
+          "semester": 4,
+          "credits": 3
+        },
+        {
+          "id": "bei-enex254",
+          "slug": "bei-electromagnetics-enex254",
+          "code": "ENEX 254",
+          "name": "Electromagnetics",
+          "semester": 4,
+          "credits": 3
+        },
+        {
+          "id": "bei-enex255",
+          "slug": "bei-signals-and-systems-enex255",
+          "code": "ENEX 255",
+          "name": "Signals and Systems",
+          "semester": 4,
+          "credits": 3
+        },
+        {
+          "id": "bei-ensh304",
+          "slug": "bei-probability-and-statistics-ensh304",
+          "code": "ENSH 304",
+          "name": "Probability and Statistics",
+          "semester": 5,
+          "credits": 3
+        },
+        {
+          "id": "bei-enct305",
+          "slug": "bei-artificial-intelligence-enct305",
+          "code": "ENCT 305",
+          "name": "Artificial Intelligence",
+          "semester": 5,
+          "credits": 3
+        },
+        {
+          "id": "bei-enex301",
+          "slug": "bei-filter-design-enex301",
+          "code": "ENEX 301",
+          "name": "Filter Design",
+          "semester": 5,
+          "credits": 3
+        },
+        {
+          "id": "bei-enex302",
+          "slug": "bei-embedded-systems-enex302",
+          "code": "ENEX 302",
+          "name": "Embedded Systems",
+          "semester": 5,
+          "credits": 3
+        },
+        {
+          "id": "bei-enex303",
+          "slug": "bei-propogation-and-antennna-enex303",
+          "code": "ENEX 303",
+          "name": "Propogation and Antennna",
+          "semester": 5,
+          "credits": 3
+        },
+        {
+          "id": "bei-enex325-344",
+          "slug": "bei-elective-i-enex325-344",
+          "code": "ENEX 325-344",
+          "name": "Elective I",
+          "semester": 5,
+          "credits": 3,
+          "is_elective": true
+        },
+        {
+          "id": "bei-enct355",
+          "slug": "bei-ict-project-management-enct355",
+          "code": "ENCT 355",
+          "name": "ICT Project Management",
+          "semester": 6,
+          "credits": 3
+        },
+        {
+          "id": "bei-ence356",
+          "slug": "bei-engineering-economics-ence356",
+          "code": "ENCE 356",
+          "name": "Engineering Economics",
+          "semester": 6,
+          "credits": 3
+        },
+        {
+          "id": "bei-enex351",
+          "slug": "bei-communication-systems-enex351",
+          "code": "ENEX 351",
+          "name": "Communication Systems",
+          "semester": 6,
+          "credits": 4
+        },
+        {
+          "id": "bei-enex352",
+          "slug": "bei-telecommunication-and-computer-networks-enex352",
+          "code": "ENEX 352",
+          "name": "Telecommunication and Computer Networks",
+          "semester": 6,
+          "credits": 3
+        },
+        {
+          "id": "bei-enex353",
+          "slug": "bei-minor-project-enex353",
+          "code": "ENEX 353",
+          "name": "Minor Project",
+          "semester": 6,
+          "credits": 1
+        },
+        {
+          "id": "bei-enex385-399",
+          "slug": "bei-elective-ii-enex385-399",
+          "code": "ENEX 385-399",
+          "name": "Elective II",
+          "semester": 6,
+          "credits": 3,
+          "is_elective": true
+        },
+        {
+          "id": "bei-enex411",
+          "slug": "bei-rf-and-microwave-engineering-enex411",
+          "code": "ENEX 411",
+          "name": "RF and Microwave Engineering",
+          "semester": 7,
+          "credits": 3
+        },
+        {
+          "id": "bei-enex412",
+          "slug": "bei-robotics-enex412",
+          "code": "ENEX 412",
+          "name": "Robotics",
+          "semester": 7,
+          "credits": 3
+        },
+        {
+          "id": "bei-enex413",
+          "slug": "bei-digital-signal-processing-enex413",
+          "code": "ENEX 413",
+          "name": "Digital Signal Processing",
+          "semester": 7,
+          "credits": 3
+        },
+        {
+          "id": "bei-enex435-444",
+          "slug": "bei-elective-iii-enex435-444",
+          "code": "ENEX 435-444",
+          "name": "Elective III",
+          "semester": 7,
+          "credits": 3,
+          "is_elective": true
+        },
+        {
+          "id": "bei-enex414",
+          "slug": "bei-project-i-enex414",
+          "code": "ENEX 414",
+          "name": "Project I",
+          "semester": 7,
+          "credits": 2
+        },
+        {
+          "id": "bei-enex415",
+          "slug": "bei-wireless-communication-enex415",
+          "code": "ENEX 415",
+          "name": "Wireless Communication",
+          "semester": 7,
+          "credits": 3
+        },
+        {
+          "id": "bei-enex463",
+          "slug": "bei-energy-environment-and-social-engineering-enex463",
+          "code": "ENEX 463",
+          "name": "Energy, Environment and Social Engineering",
+          "semester": 8,
+          "credits": 3
+        },
+        {
+          "id": "bei-enex462",
+          "slug": "bei-internship-enex462",
+          "code": "ENEX 462",
+          "name": "Internship",
+          "semester": 8,
+          "credits": 4
+        },
+        {
+          "id": "bei-enex465-484",
+          "slug": "bei-elective-iv-enex465-484",
+          "code": "ENEX 465-484",
+          "name": "Elective IV",
+          "semester": 8,
+          "credits": 3,
+          "is_elective": true
+        },
+        {
+          "id": "bei-enex461",
+          "slug": "bei-project-ii-enex461",
+          "code": "ENEX 461",
+          "name": "Project II",
+          "semester": 8,
+          "credits": 4
+        }
+      ]
     },
     {
       "id": "prog-bge",
@@ -838,7 +1203,395 @@
       "eligibility": "10+2 Science / Diploma in Engineering with IOE Entrance pass",
       "description": "Covers surveying, geodesy, photogrammetry, remote sensing, geographic information systems (GIS), and land management.",
       "source_url": "https://ioe.tu.edu.np/pages/geometics-engineering-curriculum-structure-2663",
-      "subjects": []
+      "subjects": [
+        {
+          "id": "bge-ensh101",
+          "slug": "bge-engineering-mathematics-i-ensh101",
+          "code": "ENSH 101",
+          "name": "Engineering Mathematics I",
+          "semester": 1,
+          "credits": 3
+        },
+        {
+          "id": "bge-ensh102",
+          "slug": "bge-engineering-physics-ensh102",
+          "code": "ENSH 102",
+          "name": "Engineering Physics",
+          "semester": 1,
+          "credits": 4
+        },
+        {
+          "id": "bge-enct101",
+          "slug": "bge-computer-programming-enct101",
+          "code": "ENCT 101",
+          "name": "Computer Programming",
+          "semester": 1,
+          "credits": 3
+        },
+        {
+          "id": "bge-enge101",
+          "slug": "bge-basic-geoinformation-science-enge101",
+          "code": "ENGE 101",
+          "name": "Basic Geoinformation Science",
+          "semester": 1,
+          "credits": 2
+        },
+        {
+          "id": "bge-enme101",
+          "slug": "bge-engineering-drawing-enme101",
+          "code": "ENME 101",
+          "name": "Engineering Drawing",
+          "semester": 1,
+          "credits": 2
+        },
+        {
+          "id": "bge-enme104",
+          "slug": "bge-engineering-thermodynamics-i-enme104",
+          "code": "ENME 104",
+          "name": "Engineering Thermodynamics I",
+          "semester": 1,
+          "credits": 3
+        },
+        {
+          "id": "bge-ensh151",
+          "slug": "bge-engineering-mathematics-ii-ensh151",
+          "code": "ENSH 151",
+          "name": "Engineering Mathematics II",
+          "semester": 2,
+          "credits": 3
+        },
+        {
+          "id": "bge-ensh153",
+          "slug": "bge-engineering-chemistry-ensh153",
+          "code": "ENSH 153",
+          "name": "Engineering Chemistry",
+          "semester": 2,
+          "credits": 3
+        },
+        {
+          "id": "bge-enge151",
+          "slug": "bge-drawing-for-geomatics-enge151",
+          "code": "ENGE 151",
+          "name": "Drawing for Geomatics",
+          "semester": 2,
+          "credits": 2
+        },
+        {
+          "id": "bge-enme157",
+          "slug": "bge-engineering-workshop-enme157",
+          "code": "ENME 157",
+          "name": "Engineering Workshop",
+          "semester": 2,
+          "credits": 1
+        },
+        {
+          "id": "bge-enee153",
+          "slug": "bge-basic-electrical-and-electronics-engineering-enee153",
+          "code": "ENEE 153",
+          "name": "Basic Electrical and Electronics Engineering",
+          "semester": 2,
+          "credits": 3
+        },
+        {
+          "id": "bge-ence154",
+          "slug": "bge-engineering-mechanics-ence154",
+          "code": "ENCE 154",
+          "name": "Engineering Mechanics",
+          "semester": 2,
+          "credits": 4
+        },
+        {
+          "id": "bge-ence157",
+          "slug": "bge-fundamentals-of-civil-engineering-ence157",
+          "code": "ENCE 157",
+          "name": "Fundamentals of Civil Engineering",
+          "semester": 2,
+          "credits": 4
+        },
+        {
+          "id": "bge-ensh201",
+          "slug": "bge-engineering-mathematics-iii-ensh201",
+          "code": "ENSH 201",
+          "name": "Engineering Mathematics III",
+          "semester": 3,
+          "credits": 3
+        },
+        {
+          "id": "bge-ensh203",
+          "slug": "bge-probability-and-statistics-ensh203",
+          "code": "ENSH 203",
+          "name": "Probability and Statistics",
+          "semester": 3,
+          "credits": 3
+        },
+        {
+          "id": "bge-ensh204",
+          "slug": "bge-communication-english-ensh204",
+          "code": "ENSH 204",
+          "name": "Communication English",
+          "semester": 3,
+          "credits": 3
+        },
+        {
+          "id": "bge-enge201",
+          "slug": "bge-basic-surveying-enge201",
+          "code": "ENGE 201",
+          "name": "Basic Surveying",
+          "semester": 3,
+          "credits": 3
+        },
+        {
+          "id": "bge-enge202",
+          "slug": "bge-principles-of-geographic-information-system-enge202",
+          "code": "ENGE 202",
+          "name": "Principles of Geographic Information System",
+          "semester": 3,
+          "credits": 3
+        },
+        {
+          "id": "bge-enge203",
+          "slug": "bge-signal-and-transform-enge203",
+          "code": "ENGE 203",
+          "name": "Signal and Transform",
+          "semester": 3,
+          "credits": 3
+        },
+        {
+          "id": "bge-ensh252",
+          "slug": "bge-numerical-methods-ensh252",
+          "code": "ENSH 252",
+          "name": "Numerical Methods",
+          "semester": 4,
+          "credits": 3
+        },
+        {
+          "id": "bge-enge251",
+          "slug": "bge-cartography-and-geo-visualization-enge251",
+          "code": "ENGE 251",
+          "name": "Cartography and Geo-visualization",
+          "semester": 4,
+          "credits": 3
+        },
+        {
+          "id": "bge-enge252",
+          "slug": "bge-principles-of-photogrammetry-enge252",
+          "code": "ENGE 252",
+          "name": "Principles of Photogrammetry",
+          "semester": 4,
+          "credits": 3
+        },
+        {
+          "id": "bge-enge253",
+          "slug": "bge-control-survey-enge253",
+          "code": "ENGE 253",
+          "name": "Control Survey",
+          "semester": 4,
+          "credits": 4
+        },
+        {
+          "id": "bge-enge254",
+          "slug": "bge-physical-geodesy-enge254",
+          "code": "ENGE 254",
+          "name": "Physical Geodesy",
+          "semester": 4,
+          "credits": 3
+        },
+        {
+          "id": "bge-enge255",
+          "slug": "bge-advanced-surveying-enge255",
+          "code": "ENGE 255",
+          "name": "Advanced Surveying",
+          "semester": 4,
+          "credits": 3
+        },
+        {
+          "id": "bge-enge301",
+          "slug": "bge-principles-of-remote-sensing-enge301",
+          "code": "ENGE 301",
+          "name": "Principles of Remote Sensing",
+          "semester": 5,
+          "credits": 3
+        },
+        {
+          "id": "bge-enge302",
+          "slug": "bge-satellite-geodesy-and-gnss-enge302",
+          "code": "ENGE 302",
+          "name": "Satellite Geodesy and GNSS",
+          "semester": 5,
+          "credits": 3
+        },
+        {
+          "id": "bge-enge303",
+          "slug": "bge-geospatial-database-management-system-enge303",
+          "code": "ENGE 303",
+          "name": "Geospatial Database Management System",
+          "semester": 5,
+          "credits": 3
+        },
+        {
+          "id": "bge-enge304",
+          "slug": "bge-theory-of-errors-and-adjustment-enge304",
+          "code": "ENGE 304",
+          "name": "Theory of Errors and Adjustment",
+          "semester": 5,
+          "credits": 3
+        },
+        {
+          "id": "bge-enge305",
+          "slug": "bge-cadastral-and-lis-enge305",
+          "code": "ENGE 305",
+          "name": "Cadastral and LIS",
+          "semester": 5,
+          "credits": 4
+        },
+        {
+          "id": "bge-enge306",
+          "slug": "bge-construction-survey-enge306",
+          "code": "ENGE 306",
+          "name": "Construction Survey",
+          "semester": 5,
+          "credits": 4
+        },
+        {
+          "id": "bge-ence307",
+          "slug": "bge-engineering-economics-ence307",
+          "code": "ENCE 307",
+          "name": "Engineering Economics",
+          "semester": 5,
+          "credits": 3
+        },
+        {
+          "id": "bge-enge351",
+          "slug": "bge-advanced-gis-and-remote-sensing-enge351",
+          "code": "ENGE 351",
+          "name": "Advanced GIS and Remote Sensing",
+          "semester": 6,
+          "credits": 3
+        },
+        {
+          "id": "bge-enge352",
+          "slug": "bge-project-engineering-and-management-enge352",
+          "code": "ENGE 352",
+          "name": "Project Engineering and Management",
+          "semester": 6,
+          "credits": 4
+        },
+        {
+          "id": "bge-enge353",
+          "slug": "bge-land-administration-and-land-law-enge353",
+          "code": "ENGE 353",
+          "name": "Land Administration and Land Law",
+          "semester": 6,
+          "credits": 4
+        },
+        {
+          "id": "bge-enge354",
+          "slug": "bge-ranging-techniques-enge354",
+          "code": "ENGE 354",
+          "name": "Ranging Techniques",
+          "semester": 6,
+          "credits": 4
+        },
+        {
+          "id": "bge-enge355",
+          "slug": "bge-survey-camp-enge355",
+          "code": "ENGE 355",
+          "name": "Survey Camp",
+          "semester": 6,
+          "credits": 2
+        },
+        {
+          "id": "bge-enge365-374",
+          "slug": "bge-elective-i-enge365-374",
+          "code": "ENGE 365-374",
+          "name": "Elective I",
+          "semester": 6,
+          "credits": 3,
+          "is_elective": true
+        },
+        {
+          "id": "bge-ence415",
+          "slug": "bge-professional-and-social-engineering-ence415",
+          "code": "ENCE 415",
+          "name": "Professional and Social Engineering",
+          "semester": 7,
+          "credits": 4
+        },
+        {
+          "id": "bge-enge411",
+          "slug": "bge-computational-techniques-in-geomatics-enge411",
+          "code": "ENGE 411",
+          "name": "Computational Techniques in Geomatics",
+          "semester": 7,
+          "credits": 4
+        },
+        {
+          "id": "bge-enge412",
+          "slug": "bge-spatial-data-infrastructure-enge412",
+          "code": "ENGE 412",
+          "name": "Spatial Data Infrastructure",
+          "semester": 7,
+          "credits": 4
+        },
+        {
+          "id": "bge-enge413",
+          "slug": "bge-data-mining-and-machine-learning-enge413",
+          "code": "ENGE 413",
+          "name": "Data Mining and Machine Learning",
+          "semester": 7,
+          "credits": 4
+        },
+        {
+          "id": "bge-enge414",
+          "slug": "bge-digital-terrain-model-enge414",
+          "code": "ENGE 414",
+          "name": "Digital Terrain Model",
+          "semester": 7,
+          "credits": 3
+        },
+        {
+          "id": "bge-enge415",
+          "slug": "bge-project-i-enge415",
+          "code": "ENGE 415",
+          "name": "Project I",
+          "semester": 7,
+          "credits": 2
+        },
+        {
+          "id": "bge-enge425-434",
+          "slug": "bge-elective-ii-enge425-434",
+          "code": "ENGE 425-434",
+          "name": "Elective II",
+          "semester": 7,
+          "credits": 3,
+          "is_elective": true
+        },
+        {
+          "id": "bge-enge465-484",
+          "slug": "bge-elective-iii-enge465-484",
+          "code": "ENGE 465-484",
+          "name": "Elective III",
+          "semester": 8,
+          "credits": 3,
+          "is_elective": true
+        },
+        {
+          "id": "bge-enge461",
+          "slug": "bge-project-ii-enge461",
+          "code": "ENGE 461",
+          "name": "Project II",
+          "semester": 8,
+          "credits": 4
+        },
+        {
+          "id": "bge-enge462",
+          "slug": "bge-internship-enge462",
+          "code": "ENGE 462",
+          "name": "Internship",
+          "semester": 8,
+          "credits": 6
+        }
+      ]
     },
     {
       "id": "prog-bme",
@@ -852,7 +1605,403 @@
       "eligibility": "10+2 Science / Diploma in Engineering with IOE Entrance pass",
       "description": "Covers thermodynamics, fluid mechanics, machine design, manufacturing processes, and thermal energy systems.",
       "source_url": "https://ioe.tu.edu.np/pages/mechanical-engineering-curriculum-structure-2661",
-      "subjects": []
+      "subjects": [
+        {
+          "id": "bme-ensh101",
+          "slug": "bme-engineering-mathematics-i-ensh101",
+          "code": "ENSH 101",
+          "name": "Engineering Mathematics I",
+          "semester": 1,
+          "credits": 3
+        },
+        {
+          "id": "bme-ensh103",
+          "slug": "bme-engineering-chemistry-ensh103",
+          "code": "ENSH 103",
+          "name": "Engineering Chemistry",
+          "semester": 1,
+          "credits": 3
+        },
+        {
+          "id": "bme-enct101",
+          "slug": "bme-computer-programming-enct101",
+          "code": "ENCT 101",
+          "name": "Computer Programming",
+          "semester": 1,
+          "credits": 3
+        },
+        {
+          "id": "bme-enex101",
+          "slug": "bme-fundamental-of-electrical-and-electronics-engineering-enex101",
+          "code": "ENEX 101",
+          "name": "Fundamental of Electrical and Electronics Engineering",
+          "semester": 1,
+          "credits": 3
+        },
+        {
+          "id": "bme-enme101",
+          "slug": "bme-engineering-drawing-enme101",
+          "code": "ENME 101",
+          "name": "Engineering Drawing",
+          "semester": 1,
+          "credits": 2
+        },
+        {
+          "id": "bme-enme103",
+          "slug": "bme-engineering-mechanics-i-enme103",
+          "code": "ENME 103",
+          "name": "Engineering Mechanics I",
+          "semester": 1,
+          "credits": 3
+        },
+        {
+          "id": "bme-ensh151",
+          "slug": "bme-engineering-mathematics-ii-ensh151",
+          "code": "ENSH 151",
+          "name": "Engineering Mathematics II",
+          "semester": 2,
+          "credits": 3
+        },
+        {
+          "id": "bme-ensh152",
+          "slug": "bme-engineering-physics-ensh152",
+          "code": "ENSH 152",
+          "name": "Engineering Physics",
+          "semester": 2,
+          "credits": 4
+        },
+        {
+          "id": "bme-enme151",
+          "slug": "bme-engineering-thermodynamics-i-enme151",
+          "code": "ENME 151",
+          "name": "Engineering Thermodynamics I",
+          "semester": 2,
+          "credits": 3
+        },
+        {
+          "id": "bme-enme152",
+          "slug": "bme-machine-drawing-enme152",
+          "code": "ENME 152",
+          "name": "Machine Drawing",
+          "semester": 2,
+          "credits": 2
+        },
+        {
+          "id": "bme-enme153",
+          "slug": "bme-engineering-mechanics-ii-enme153",
+          "code": "ENME 153",
+          "name": "Engineering Mechanics II",
+          "semester": 2,
+          "credits": 3
+        },
+        {
+          "id": "bme-enme155",
+          "slug": "bme-workshop-technology-enme155",
+          "code": "ENME 155",
+          "name": "Workshop Technology",
+          "semester": 2,
+          "credits": 3
+        },
+        {
+          "id": "bme-ensh201",
+          "slug": "bme-engineering-mathematics-iii-ensh201",
+          "code": "ENSH 201",
+          "name": "Engineering Mathematics III",
+          "semester": 3,
+          "credits": 3
+        },
+        {
+          "id": "bme-enme201",
+          "slug": "bme-material-science-enme201",
+          "code": "ENME 201",
+          "name": "Material Science",
+          "semester": 3,
+          "credits": 3
+        },
+        {
+          "id": "bme-enme202",
+          "slug": "bme-manufacturing-and-production-processes-enme202",
+          "code": "ENME 202",
+          "name": "Manufacturing and Production Processes",
+          "semester": 3,
+          "credits": 3
+        },
+        {
+          "id": "bme-enme203",
+          "slug": "bme-engineering-thermodynamics-ii-enme203",
+          "code": "ENME 203",
+          "name": "Engineering Thermodynamics II",
+          "semester": 3,
+          "credits": 3
+        },
+        {
+          "id": "bme-enme204",
+          "slug": "bme-metrology-enme204",
+          "code": "ENME 204",
+          "name": "Metrology",
+          "semester": 3,
+          "credits": 3
+        },
+        {
+          "id": "bme-enme205",
+          "slug": "bme-strength-of-materials-enme205",
+          "code": "ENME 205",
+          "name": "Strength of Materials",
+          "semester": 3,
+          "credits": 3
+        },
+        {
+          "id": "bme-ensh253",
+          "slug": "bme-probability-and-statistics-ensh253",
+          "code": "ENSH 253",
+          "name": "Probability and Statistics",
+          "semester": 4,
+          "credits": 3
+        },
+        {
+          "id": "bme-enee254",
+          "slug": "bme-electrical-machines-enee254",
+          "code": "ENEE 254",
+          "name": "Electrical Machines",
+          "semester": 4,
+          "credits": 4
+        },
+        {
+          "id": "bme-enme251",
+          "slug": "bme-mechanics-of-solids-enme251",
+          "code": "ENME 251",
+          "name": "Mechanics of Solids",
+          "semester": 4,
+          "credits": 3
+        },
+        {
+          "id": "bme-enme252",
+          "slug": "bme-instrumentation-and-sensors-enme252",
+          "code": "ENME 252",
+          "name": "Instrumentation and Sensors",
+          "semester": 4,
+          "credits": 3
+        },
+        {
+          "id": "bme-enme253",
+          "slug": "bme-computer-aided-design-enme253",
+          "code": "ENME 253",
+          "name": "Computer Aided Design",
+          "semester": 4,
+          "credits": 3
+        },
+        {
+          "id": "bme-enme254",
+          "slug": "bme-fluid-mechanics-with-engineering-applications-enme254",
+          "code": "ENME 254",
+          "name": "Fluid Mechanics with Engineering Applications",
+          "semester": 4,
+          "credits": 3
+        },
+        {
+          "id": "bme-enee307",
+          "slug": "bme-control-system-and-automation-enee307",
+          "code": "ENEE 307",
+          "name": "Control System and Automation",
+          "semester": 5,
+          "credits": 3
+        },
+        {
+          "id": "bme-ensh301",
+          "slug": "bme-numerical-methods-ensh301",
+          "code": "ENSH 301",
+          "name": "Numerical Methods",
+          "semester": 5,
+          "credits": 3
+        },
+        {
+          "id": "bme-enme301",
+          "slug": "bme-automotive-technology-enme301",
+          "code": "ENME 301",
+          "name": "Automotive Technology",
+          "semester": 5,
+          "credits": 3
+        },
+        {
+          "id": "bme-enme302",
+          "slug": "bme-fluid-machines-enme302",
+          "code": "ENME 302",
+          "name": "Fluid Machines",
+          "semester": 5,
+          "credits": 3
+        },
+        {
+          "id": "bme-enme303",
+          "slug": "bme-theory-of-machines-and-mechanism-enme303",
+          "code": "ENME 303",
+          "name": "Theory of Machines and Mechanism",
+          "semester": 5,
+          "credits": 3
+        },
+        {
+          "id": "bme-enme304",
+          "slug": "bme-organization-and-management-enme304",
+          "code": "ENME 304",
+          "name": "Organization and Management",
+          "semester": 5,
+          "credits": 3
+        },
+        {
+          "id": "bme-ensh303",
+          "slug": "bme-technical-english-ensh303",
+          "code": "ENSH 303",
+          "name": "Technical English",
+          "semester": 5,
+          "credits": 1
+        },
+        {
+          "id": "bme-enme356",
+          "slug": "bme-professional-engineering-economics-enme356",
+          "code": "ENME 356",
+          "name": "Professional Engineering Economics",
+          "semester": 6,
+          "credits": 3
+        },
+        {
+          "id": "bme-enme351",
+          "slug": "bme-industrial-engineering-and-management-enme351",
+          "code": "ENME 351",
+          "name": "Industrial Engineering and Management",
+          "semester": 6,
+          "credits": 3
+        },
+        {
+          "id": "bme-enme352",
+          "slug": "bme-heat-and-mass-transfer-enme352",
+          "code": "ENME 352",
+          "name": "Heat and Mass Transfer",
+          "semester": 6,
+          "credits": 3
+        },
+        {
+          "id": "bme-enme353",
+          "slug": "bme-machine-design-i-enme353",
+          "code": "ENME 353",
+          "name": "Machine Design I",
+          "semester": 6,
+          "credits": 3
+        },
+        {
+          "id": "bme-enme354",
+          "slug": "bme-machine-dynamics-enme354",
+          "code": "ENME 354",
+          "name": "Machine Dynamics",
+          "semester": 6,
+          "credits": 3
+        },
+        {
+          "id": "bme-enme355",
+          "slug": "bme-minor-project-enme355",
+          "code": "ENME 355",
+          "name": "Minor Project",
+          "semester": 6,
+          "credits": 1
+        },
+        {
+          "id": "bme-enme365-384",
+          "slug": "bme-elective-i-enme365-384",
+          "code": "ENME 365-384",
+          "name": "Elective I",
+          "semester": 6,
+          "credits": 3,
+          "is_elective": true
+        },
+        {
+          "id": "bme-enme411",
+          "slug": "bme-entrepreneurship-development-enme411",
+          "code": "ENME 411",
+          "name": "Entrepreneurship Development",
+          "semester": 7,
+          "credits": 2
+        },
+        {
+          "id": "bme-enme412",
+          "slug": "bme-finite-element-method-enme412",
+          "code": "ENME 412",
+          "name": "Finite Element Method",
+          "semester": 7,
+          "credits": 3
+        },
+        {
+          "id": "bme-enme413",
+          "slug": "bme-applied-computational-fluid-dynamics-enme413",
+          "code": "ENME 413",
+          "name": "Applied Computational Fluid Dynamics",
+          "semester": 7,
+          "credits": 3
+        },
+        {
+          "id": "bme-enme414",
+          "slug": "bme-energy-resources-and-technology-enme414",
+          "code": "ENME 414",
+          "name": "Energy Resources and Technology",
+          "semester": 7,
+          "credits": 3
+        },
+        {
+          "id": "bme-enme415",
+          "slug": "bme-machine-design-ii-enme415",
+          "code": "ENME 415",
+          "name": "Machine Design II",
+          "semester": 7,
+          "credits": 3
+        },
+        {
+          "id": "bme-enme425-444",
+          "slug": "bme-elective-ii-enme425-444",
+          "code": "ENME 425-444",
+          "name": "Elective II",
+          "semester": 7,
+          "credits": 3,
+          "is_elective": true
+        },
+        {
+          "id": "bme-enme416",
+          "slug": "bme-project-i-enme416",
+          "code": "ENME 416",
+          "name": "Project I",
+          "semester": 7,
+          "credits": 2
+        },
+        {
+          "id": "bme-enme463",
+          "slug": "bme-project-management-and-professional-practice-enme463",
+          "code": "ENME 463",
+          "name": "Project Management and Professional Practice",
+          "semester": 8,
+          "credits": 3
+        },
+        {
+          "id": "bme-enme465-474",
+          "slug": "bme-elective-iii-enme465-474",
+          "code": "ENME 465-474",
+          "name": "Elective III",
+          "semester": 8,
+          "credits": 3,
+          "is_elective": true
+        },
+        {
+          "id": "bme-enme461",
+          "slug": "bme-project-ii-enme461",
+          "code": "ENME 461",
+          "name": "Project II",
+          "semester": 8,
+          "credits": 4
+        },
+        {
+          "id": "bme-enme462",
+          "slug": "bme-industrial-attachment-enme462",
+          "code": "ENME 462",
+          "name": "Industrial Attachment",
+          "semester": 8,
+          "credits": 4
+        }
+      ]
     },
     {
       "id": "prog-bel",
@@ -866,7 +2015,403 @@
       "eligibility": "10+2 Science / Diploma in Engineering with IOE Entrance pass",
       "description": "Covers power systems, electrical machines, control systems, power electronics, and renewable energy engineering.",
       "source_url": "https://ioe.tu.edu.np/pages/electrical-engineering-curriculum-structure-2659",
-      "subjects": []
+      "subjects": [
+        {
+          "id": "bel-ensh101",
+          "slug": "bel-engineering-mathematics-i-ensh101",
+          "code": "ENSH 101",
+          "name": "Engineering Mathematics I",
+          "semester": 1,
+          "credits": 3
+        },
+        {
+          "id": "bel-ensh102",
+          "slug": "bel-engineering-physics-ensh102",
+          "code": "ENSH 102",
+          "name": "Engineering Physics",
+          "semester": 1,
+          "credits": 4
+        },
+        {
+          "id": "bel-enct101",
+          "slug": "bel-computer-programming-enct101",
+          "code": "ENCT 101",
+          "name": "Computer Programming",
+          "semester": 1,
+          "credits": 3
+        },
+        {
+          "id": "bel-enme101",
+          "slug": "bel-engineering-drawing-enme101",
+          "code": "ENME 101",
+          "name": "Engineering Drawing",
+          "semester": 1,
+          "credits": 2
+        },
+        {
+          "id": "bel-ence104",
+          "slug": "bel-applied-mechanics-ence104",
+          "code": "ENCE 104",
+          "name": "Applied Mechanics",
+          "semester": 1,
+          "credits": 3
+        },
+        {
+          "id": "bel-enee101",
+          "slug": "bel-electric-circuit-i-enee101",
+          "code": "ENEE 101",
+          "name": "Electric Circuit I",
+          "semester": 1,
+          "credits": 3
+        },
+        {
+          "id": "bel-ensh151",
+          "slug": "bel-engineering-mathematics-ii-ensh151",
+          "code": "ENSH 151",
+          "name": "Engineering Mathematics II",
+          "semester": 2,
+          "credits": 3
+        },
+        {
+          "id": "bel-ensh153",
+          "slug": "bel-engineering-chemistry-ensh153",
+          "code": "ENSH 153",
+          "name": "Engineering Chemistry",
+          "semester": 2,
+          "credits": 3
+        },
+        {
+          "id": "bel-enex154",
+          "slug": "bel-electronics-circuits-enex154",
+          "code": "ENEX 154",
+          "name": "Electronics Circuits",
+          "semester": 2,
+          "credits": 3
+        },
+        {
+          "id": "bel-enct153",
+          "slug": "bel-advanced-computer-programming-enct153",
+          "code": "ENCT 153",
+          "name": "Advanced Computer Programming",
+          "semester": 2,
+          "credits": 3
+        },
+        {
+          "id": "bel-enee151",
+          "slug": "bel-electric-circuit-ii-enee151",
+          "code": "ENEE 151",
+          "name": "Electric Circuit II",
+          "semester": 2,
+          "credits": 3
+        },
+        {
+          "id": "bel-enee152",
+          "slug": "bel-electrical-installation-workshop-enee152",
+          "code": "ENEE 152",
+          "name": "Electrical Installation Workshop",
+          "semester": 2,
+          "credits": 1
+        },
+        {
+          "id": "bel-ensh201",
+          "slug": "bel-engineering-mathematics-iii-ensh201",
+          "code": "ENSH 201",
+          "name": "Engineering Mathematics III",
+          "semester": 3,
+          "credits": 3
+        },
+        {
+          "id": "bel-enee201",
+          "slug": "bel-instrumentation-and-measurement-enee201",
+          "code": "ENEE 201",
+          "name": "Instrumentation and Measurement",
+          "semester": 3,
+          "credits": 3
+        },
+        {
+          "id": "bel-enee202",
+          "slug": "bel-electrical-machine-i-enee202",
+          "code": "ENEE 202",
+          "name": "Electrical Machine I",
+          "semester": 3,
+          "credits": 3
+        },
+        {
+          "id": "bel-enee203",
+          "slug": "bel-electrical-engineering-material-enee203",
+          "code": "ENEE 203",
+          "name": "Electrical Engineering Material",
+          "semester": 3,
+          "credits": 3
+        },
+        {
+          "id": "bel-enee205",
+          "slug": "bel-power-system-analysis-i-enee205",
+          "code": "ENEE 205",
+          "name": "Power System Analysis I",
+          "semester": 3,
+          "credits": 3
+        },
+        {
+          "id": "bel-enex203",
+          "slug": "bel-logic-circuit-enex203",
+          "code": "ENEX 203",
+          "name": "Logic circuit",
+          "semester": 3,
+          "credits": 3
+        },
+        {
+          "id": "bel-ensh251",
+          "slug": "bel-communication-english-ensh251",
+          "code": "ENSH 251",
+          "name": "Communication English",
+          "semester": 4,
+          "credits": 3
+        },
+        {
+          "id": "bel-ensh252",
+          "slug": "bel-numerical-methods-ensh252",
+          "code": "ENSH 252",
+          "name": "Numerical Methods",
+          "semester": 4,
+          "credits": 3
+        },
+        {
+          "id": "bel-ensh253",
+          "slug": "bel-probability-and-statistics-ensh253",
+          "code": "ENSH 253",
+          "name": "Probability and Statistics",
+          "semester": 4,
+          "credits": 3
+        },
+        {
+          "id": "bel-enex251",
+          "slug": "bel-microprocessors-and-microcontrollers-enex251",
+          "code": "ENEX 251",
+          "name": "Microprocessors and Microcontrollers",
+          "semester": 4,
+          "credits": 3
+        },
+        {
+          "id": "bel-enee251",
+          "slug": "bel-control-system-enee251",
+          "code": "ENEE 251",
+          "name": "Control System",
+          "semester": 4,
+          "credits": 3
+        },
+        {
+          "id": "bel-enee252",
+          "slug": "bel-power-system-analysis-ii-enee252",
+          "code": "ENEE 252",
+          "name": "Power System Analysis II",
+          "semester": 4,
+          "credits": 3
+        },
+        {
+          "id": "bel-enee253",
+          "slug": "bel-electric-machine-ii-enee253",
+          "code": "ENEE 253",
+          "name": "Electric Machine II",
+          "semester": 4,
+          "credits": 3
+        },
+        {
+          "id": "bel-enex304",
+          "slug": "bel-digital-signal-processing-and-application-enex304",
+          "code": "ENEX 304",
+          "name": "Digital Signal Processing and Application",
+          "semester": 5,
+          "credits": 3
+        },
+        {
+          "id": "bel-enme310",
+          "slug": "bel-engineering-thermodynamics-and-heat-transfer-enme310",
+          "code": "ENME 310",
+          "name": "Engineering Thermodynamics and Heat Transfer",
+          "semester": 5,
+          "credits": 3
+        },
+        {
+          "id": "bel-enee301",
+          "slug": "bel-project-engineering-and-management-enee301",
+          "code": "ENEE 301",
+          "name": "Project Engineering and Management",
+          "semester": 5,
+          "credits": 3
+        },
+        {
+          "id": "bel-enee302",
+          "slug": "bel-power-electronics-enee302",
+          "code": "ENEE 302",
+          "name": "Power Electronics",
+          "semester": 5,
+          "credits": 3
+        },
+        {
+          "id": "bel-enee304",
+          "slug": "bel-digital-control-system-enee304",
+          "code": "ENEE 304",
+          "name": "Digital Control System",
+          "semester": 5,
+          "credits": 3
+        },
+        {
+          "id": "bel-enee305",
+          "slug": "bel-switchgear-and-protection-enee305",
+          "code": "ENEE 305",
+          "name": "Switchgear and Protection",
+          "semester": 5,
+          "credits": 4
+        },
+        {
+          "id": "bel-enee306",
+          "slug": "bel-electric-machine-design-enee306",
+          "code": "ENEE 306",
+          "name": "Electric Machine Design",
+          "semester": 5,
+          "credits": 3
+        },
+        {
+          "id": "bel-ence356",
+          "slug": "bel-engineering-economics-ence356",
+          "code": "ENCE 356",
+          "name": "Engineering Economics",
+          "semester": 6,
+          "credits": 3
+        },
+        {
+          "id": "bel-enee351",
+          "slug": "bel-industrial-instrumentation-and-automation-enee351",
+          "code": "ENEE 351",
+          "name": "Industrial Instrumentation and Automation",
+          "semester": 6,
+          "credits": 3
+        },
+        {
+          "id": "bel-enee352",
+          "slug": "bel-industrial-electrification-enee352",
+          "code": "ENEE 352",
+          "name": "Industrial Electrification",
+          "semester": 6,
+          "credits": 3
+        },
+        {
+          "id": "bel-enee353",
+          "slug": "bel-electrical-drives-enee353",
+          "code": "ENEE 353",
+          "name": "Electrical Drives",
+          "semester": 6,
+          "credits": 3
+        },
+        {
+          "id": "bel-enee354",
+          "slug": "bel-electric-power-distribution-system-enee354",
+          "code": "ENEE 354",
+          "name": "Electric Power Distribution System",
+          "semester": 6,
+          "credits": 3
+        },
+        {
+          "id": "bel-enee355",
+          "slug": "bel-minor-project-enee355",
+          "code": "ENEE 355",
+          "name": "Minor Project",
+          "semester": 6,
+          "credits": 1
+        },
+        {
+          "id": "bel-enee365-384",
+          "slug": "bel-elective-i-enee365-384",
+          "code": "ENEE 365-384",
+          "name": "Elective I",
+          "semester": 6,
+          "credits": 3,
+          "is_elective": true
+        },
+        {
+          "id": "bel-enee411",
+          "slug": "bel-power-plant-engineering-enee411",
+          "code": "ENEE 411",
+          "name": "Power Plant Engineering",
+          "semester": 7,
+          "credits": 4
+        },
+        {
+          "id": "bel-enee412",
+          "slug": "bel-power-system-operation-and-control-enee412",
+          "code": "ENEE 412",
+          "name": "Power System Operation and Control",
+          "semester": 7,
+          "credits": 4
+        },
+        {
+          "id": "bel-enee413",
+          "slug": "bel-high-voltage-engineering-enee413",
+          "code": "ENEE 413",
+          "name": "High Voltage Engineering",
+          "semester": 7,
+          "credits": 3
+        },
+        {
+          "id": "bel-enee414",
+          "slug": "bel-transmission-system-design-enee414",
+          "code": "ENEE 414",
+          "name": "Transmission System Design",
+          "semester": 7,
+          "credits": 3
+        },
+        {
+          "id": "bel-enee425-434",
+          "slug": "bel-elective-ii-enee425-434",
+          "code": "ENEE 425-434",
+          "name": "Elective II",
+          "semester": 7,
+          "credits": 3,
+          "is_elective": true
+        },
+        {
+          "id": "bel-enee435-444",
+          "slug": "bel-elective-iii-enee435-444",
+          "code": "ENEE 435-444",
+          "name": "Elective III",
+          "semester": 7,
+          "credits": 3,
+          "is_elective": true
+        },
+        {
+          "id": "bel-enee415",
+          "slug": "bel-project-i-enee415",
+          "code": "ENEE 415",
+          "name": "Project I",
+          "semester": 7,
+          "credits": 2
+        },
+        {
+          "id": "bel-enee463",
+          "slug": "bel-engineering-profession-and-society-enee463",
+          "code": "ENEE 463",
+          "name": "Engineering Profession and Society",
+          "semester": 8,
+          "credits": 3
+        },
+        {
+          "id": "bel-enee462",
+          "slug": "bel-internship-enee462",
+          "code": "ENEE 462",
+          "name": "Internship",
+          "semester": 8,
+          "credits": 4
+        },
+        {
+          "id": "bel-enee461",
+          "slug": "bel-project-ii-enee461",
+          "code": "ENEE 461",
+          "name": "Project II",
+          "semester": 8,
+          "credits": 4
+        }
+      ]
     }
   ]
 }

@@ -94,3 +94,10 @@
 |---|---|---|---|---|---|
 | 2026-12-17 | Cultural event | `events.json` | Add Sarswati Puja 2082 under Cultural with translated caption, campus venue, and 14 local photo references | +35 | -1 |
 | 2026-12-17 | Cultural photos | `public/Event/sarswati-puja-2082/*.jpg` | Download 14 puja and Prasad preparation JPEGs into `/Event/sarswati-puja-2082/` | n/a | n/a |
+
+## 2026-12-17 — Sketch Competition 2082
+
+| Date | Step | File | Purpose | Added | Removed |
+|---|---|---|---|---|---|
+| 2026-12-17 | Competition event | `events.json` | Add TCC Sketch Competition 2082 under Competition with 17 local photo references and bump `events_count` to 5 | +35 | -1 |
+| 2026-12-17 | Competition photos | `public/Event/sketch-competition-2082/*.jpg` | Download 17 full-resolution JPEGs into `/Event/sketch-competition-2082/` (thumbnail parameter removed from source URLs) | n/a | n/a |

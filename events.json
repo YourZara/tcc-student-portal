@@ -9,7 +9,7 @@
       "https://www.facebook.com/share/p/1G5cHCAVaw/"
     ],
     "updated_at": "2026-12-17",
-    "events_count": 4
+    "events_count": 5
   },
   "events": [
     {
@@ -115,6 +115,40 @@
         "934450842869225.jpg",
         "934450952869214.jpg",
         "934451432869166.jpg"
+      ],
+      "is_published": true
+    },
+    {
+      "id": "sketch-competition-2082",
+      "slug": "sketch-competition-2082",
+      "title": "Sketch Competition 2082",
+      "category": "Competition",
+      "date": "2082",
+      "venue": "IOE Pashchimanchal Campus, Lamachaur, Pokhara-16",
+      "summary": "Photos from the Sketch Competition organized by Terai Creative Committee (TCC) in 2082.",
+      "description": [
+        "Sketch Competition organized by Terai Creative Committee (TCC), 2082.",
+        "A collection of photos from the competition."
+      ],
+      "image_folder": "/Event/sketch-competition-2082",
+      "images": [
+        "933399036307739.jpg",
+        "932950583019251.jpg",
+        "932067119774264.jpg",
+        "929123660068610.jpg",
+        "928302930150683.jpg",
+        "928290206818622.jpg",
+        "927939863520323.jpg",
+        "927810226866620.jpg",
+        "926965206951122.jpg",
+        "926907400290236.jpg",
+        "925228410458135.jpg",
+        "924794243834885.jpg",
+        "924441017203541.jpg",
+        "926488876998755.jpg",
+        "925229267124716.jpg",
+        "925269063787403.jpg",
+        "927183030262673.jpg"
       ],
       "is_published": true
     }

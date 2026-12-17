@@ -120,12 +120,12 @@ export function HomePage() {
                 <span>Terai Creative Committee · Est. 2059 BS · Free &amp; Open Student Archive</span>
               </div>
 
-              <h1 className="text-3xl font-extrabold tracking-tight text-white sm:text-4xl lg:text-5xl">
-                Every Note, Syllabus &amp; Past Paper in One Place
+              <h1 className="font-nepali text-3xl font-extrabold tracking-tight text-white sm:text-4xl lg:text-5xl" lang="ne">
+                तराई क्रिएटिभ कमिटी · इन्जिनियरिङ अध्ययन संस्थान, पश्चिमाञ्चल क्याम्पस लामाचौर (पोखरा-१६)
               </h1>
 
-              <p className="font-nepali text-sm font-medium text-white/90 sm:text-base" lang="ne">
-                तराई क्रिएटिभ कमिटी · इन्जिनियरिङ अध्ययन संस्थान, पश्चिमाञ्चल क्याम्पस लामाचौर (पोखरा-१६)
+              <p className="text-sm font-medium text-white/90 sm:text-base">
+                Every Note, Syllabus &amp; Past Paper in One Place
               </p>
 
               {/* Global Search */}

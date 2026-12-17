@@ -318,7 +318,7 @@ export function DashboardPage() {
               <option value="">All Subjects ({filteredSubjects.length})</option>
               {filteredSubjects.map((sub) => (
                 <option key={sub.id} value={sub.slug}>
-                  {sub.code} — {sub.name}
+                  {sub.code} — {sub.name} ({sub.faculty})
                 </option>
               ))}
             </select>
@@ -399,7 +399,7 @@ export function DashboardPage() {
                 {activeSubject.level} · {activeSubject.faculty} · Semester {activeSubject.semester}
               </span>
               <h2 className="mt-1 text-xl font-extrabold text-[var(--color-secondary)]">
-                {activeSubject.code} — {activeSubject.name}
+                {activeSubject.code} — {activeSubject.name} ({activeSubject.faculty})
               </h2>
               <p className="mt-1 text-sm text-[var(--color-text-muted)]">
                 {activeSubject.description}
@@ -469,7 +469,7 @@ export function DashboardPage() {
                       </span>
                     </div>
                     <h2 className="mt-3 text-base font-bold text-[var(--color-text)]">
-                      {sub.name}
+                      {sub.name} ({sub.faculty})
                     </h2>
                     <p className="mt-0.5 text-xs font-medium text-[var(--color-accent)]">
                       {sub.faculty}

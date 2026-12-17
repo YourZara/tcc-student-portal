@@ -61,6 +61,7 @@ export function MaterialCard({ material, showSubjectLink = false }: MaterialCard
               className="mt-1 inline-block text-xs font-semibold text-[var(--color-primary)] hover:underline"
             >
               {material.subject_code} · {material.subject_name}
+              {material.subject_faculty ? ` (${material.subject_faculty})` : ''}
             </Link>
           )}
 
@@ -103,7 +104,7 @@ export function MaterialCard({ material, showSubjectLink = false }: MaterialCard
                 toggleBookmark({
                   id: material.id,
                   title: material.title,
-                  subjectName: `${material.subject_code} · ${material.subject_name}`,
+                  subjectName: `${material.subject_code} · ${material.subject_name}${material.subject_faculty ? ` (${material.subject_faculty})` : ''}`,
                   subjectSlug: material.subject_slug,
                   category: tabLabel,
                   url: safeHref,
@@ -154,7 +155,7 @@ export function MaterialCard({ material, showSubjectLink = false }: MaterialCard
         isOpen={reportOpen}
         itemTitle={material.title}
         itemUrl={safeHref}
-        subjectName={`${material.subject_code} · ${material.subject_name}`}
+        subjectName={`${material.subject_code} · ${material.subject_name}${material.subject_faculty ? ` (${material.subject_faculty})` : ''}`}
         onClose={() => setReportOpen(false)}
       />
     </>

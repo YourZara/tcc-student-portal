@@ -1,4 +1,4 @@
-import { BookOpen, Clock, GraduationCap, ShieldCheck } from 'lucide-react'
+import { GraduationCap } from 'lucide-react'
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { CardGridSkeleton, EmptyState, ErrorState } from '../../components/ui/States'
@@ -111,44 +111,8 @@ export function ProgramsPage() {
                     <h2 className="text-xl font-extrabold text-[var(--color-secondary)] sm:text-2xl">
                       {program.name}
                     </h2>
-                    <p className="max-w-3xl text-sm leading-relaxed text-[var(--color-text-muted)]">
-                      {program.description}
-                    </p>
                   </div>
-
-                  <Link
-                    to={`/dashboard?faculty=${encodeURIComponent(program.faculty)}`}
-                    className="inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-[var(--color-primary)] px-4 py-2 text-xs font-bold text-white hover:bg-[var(--color-primary-hover)]"
-                  >
-                    <BookOpen className="h-3.5 w-3.5" aria-hidden="true" />
-                    Open in Dashboard
-                  </Link>
                 </div>
-
-                {/* Metadata Grid */}
-                <dl className="mt-5 grid grid-cols-1 gap-3 rounded-xl border border-[var(--color-border)] bg-[var(--color-bg)] p-4 sm:grid-cols-3">
-                  <div>
-                    <dt className="flex items-center gap-1.5 text-xs font-bold text-[var(--color-text-muted)]">
-                      <Clock className="h-3.5 w-3.5 text-[var(--color-accent)]" aria-hidden="true" />
-                      Duration &amp; Semesters
-                    </dt>
-                    <dd className="mt-1 text-sm font-semibold text-[var(--color-text)]">
-                      {program.duration}
-                    </dd>
-                  </div>
-                  <div className="sm:col-span-2">
-                    <dt className="flex items-center gap-1.5 text-xs font-bold text-[var(--color-text-muted)]">
-                      <ShieldCheck
-                        className="h-3.5 w-3.5 text-[var(--color-accent)]"
-                        aria-hidden="true"
-                      />
-                      Eligibility
-                    </dt>
-                    <dd className="mt-1 text-sm font-semibold text-[var(--color-text)]">
-                      {program.eligibility}
-                    </dd>
-                  </div>
-                </dl>
 
                 {/* Semester Breakdown */}
                 <div className="mt-6">
@@ -181,7 +145,7 @@ export function ProgramsPage() {
                                     <span className="font-bold text-[var(--color-primary)]">
                                       {sub.code}
                                     </span>{' '}
-                                    · {sub.name}
+                                    · {sub.name} ({sub.faculty})
                                   </Link>
                                 </li>
                               ))}

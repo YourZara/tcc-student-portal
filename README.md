@@ -2,7 +2,7 @@
 
 A mobile-first student academic resource website built for **Terai Creative Committee (IOE Campus Lamachaur, Pokhara-16)** using **React, Vite, TypeScript, Tailwind CSS, React Router, and Vercel**.
 
-- **No student login required:** Students browse notes, textbooks, syllabi, old questions, model solutions, lab reports, project samples, curated YouTube courses, notices, programs, gallery albums, and committee contacts openly.
+- **No student login required:** Students browse notes, textbooks, syllabi, old questions, model solutions, lab reports, project samples, curated YouTube courses, notices, programs, events, and committee contacts openly.
 - **Google Drive-backed files:** Heavy PDFs and documents stay in Google Drive with inline preview and direct open buttons.
 - **Live Nepal Clock & Calendar:** Every page header displays live Nepal Standard Time (`Asia/Kathmandu`), international date (AD), and Bikram Sambat (BS) date in Nepali Devanagari script.
 - **Frontend-only data:** All content is served from the built-in sample dataset in `src/data/sampleData.ts` until a backend API is connected.

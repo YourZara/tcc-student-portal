@@ -2,13 +2,13 @@ import {
   CATALOG_PROGRAMS,
   CATALOG_SUBJECTS,
   COMMITTEE_MEMBERS,
-  SAMPLE_GALLERY,
+  SAMPLE_EVENTS,
   SAMPLE_MATERIALS,
   SAMPLE_NOTICES,
 } from '../data/sampleData'
 import type {
   CommitteeMember,
-  GalleryItem,
+  EventItem,
   Material,
   Notice,
   Program,
@@ -46,10 +46,10 @@ export async function fetchNoticeBySlug(slug: string): Promise<Notice | null> {
   return SAMPLE_NOTICES.find((n) => n.slug === slug && n.is_published) ?? null
 }
 
-export async function fetchPublishedGallery(): Promise<GalleryItem[]> {
-  return [...SAMPLE_GALLERY]
-    .filter((g) => g.is_published)
-    .sort((a, b) => b.taken_date.localeCompare(a.taken_date))
+export async function fetchPublishedEvents(): Promise<EventItem[]> {
+  return [...SAMPLE_EVENTS]
+    .filter((e) => e.is_published)
+    .sort((a, b) => b.date.localeCompare(a.date))
 }
 
 export async function fetchPublishedCommittee(): Promise<CommitteeMember[]> {

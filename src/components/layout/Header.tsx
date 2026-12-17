@@ -9,7 +9,7 @@ const NAV_ITEMS = [
   { to: '/dashboard', label: 'Dashboard' },
   { to: '/notices', label: 'Notices' },
   { to: '/programs', label: 'Programs' },
-  { to: '/gallery', label: 'Gallery' },
+  { to: '/events', label: 'Events' },
   { to: '/committee', label: 'Our Committee' },
   { to: '/contact', label: 'Contact' },
   { to: '/about', label: 'About' },

@@ -106,6 +106,7 @@ export interface Material {
   subject_slug: string
   subject_name: string
   subject_code: string
+  subject_faculty?: string
   category: MaterialCategory
   title: string
   chapter: string
@@ -134,13 +135,21 @@ export interface Notice {
   is_sample?: boolean
 }
 
-export interface GalleryItem {
+export type EventCategory = 'Workshop' | 'Seminar' | 'Orientation' | 'Competition' | 'Community' | 'Cultural'
+
+export interface EventItem {
   id: string
-  album: string
+  slug: string
   title: string
-  caption: string
-  image_url: string
-  taken_date: string
+  category: EventCategory
+  date: string
+  end_date?: string
+  time?: string
+  venue: string
+  summary: string
+  description: string[]
+  registration_url?: string
+  cover_image_url?: string
   is_published: boolean
   is_sample?: boolean
 }

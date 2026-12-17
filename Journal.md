@@ -17,3 +17,25 @@
 | 2026-12-17 | Committee profiles | `src/types/academic.ts` | Rename `CommitteeMember.term` to `batch` | +1 | -1 |
 | 2026-12-17 | Committee profiles | `src/data/sampleData.ts` | Rename `CommitteeEntry.term` to `batch` | +1 | -1 |
 | 2026-12-17 | Committee profiles | `src/pages/public/CommitteePage.tsx` | Display "Batch:" label instead of "Term:" | +1 | -1 |
+
+## 2026-12-17 — Subject faculty labels + Programs cleanup + Events redesign
+
+| Date | Step | File | Purpose | Added | Removed |
+|---|---|---|---|---|---|
+| 2026-12-17 | Subject labels | `src/pages/public/HomePage.tsx` | Show faculty on global-search subject results and Popular Subjects cards | +3 | -3 |
+| 2026-12-17 | Subject labels | `src/pages/public/DashboardPage.tsx` | Show faculty on subject dropdown, cards, and active-subject header | +3 | -3 |
+| 2026-12-17 | Subject labels | `src/pages/public/ProgramsPage.tsx` | Show faculty on program subject links; remove description/Open in Dashboard/Duration & Eligibility UI (data kept) | +2 | -38 |
+| 2026-12-17 | Subject labels | `src/pages/public/SubjectDetailPage.tsx` | Show faculty in subject page heading | +1 | -1 |
+| 2026-12-17 | Subject labels | `src/components/study/MaterialCard.tsx` | Show faculty on material subject label/bookmark/report metadata when available | +3 | -2 |
+| 2026-12-17 | Subject labels | `src/types/academic.ts` | Add optional `subject_faculty` to Material; replace GalleryItem with EventItem model | +14 | -5 |
+| 2026-12-17 | Subject labels | `src/data/sampleData.ts` | Add `subject_faculty` to sample materials; replace sample gallery data with clearly marked sample events | +70 | -46 |
+| 2026-12-17 | Nepali copy | `src/pages/public/InfoPages.tsx` | Rename `तेराई` to `तराई`; update FAQ copy from gallery to events | +2 | -2 |
+| 2026-12-17 | Events redesign | `src/pages/public/EventsPage.tsx` | New Events page (category filter, event cards, dates/venue, sample placeholders) replacing Gallery | +175 | -0 |
+| 2026-12-17 | Events redesign | `src/pages/public/GalleryPage.tsx` | Remove old Gallery page | +0 | -229 |
+| 2026-12-17 | Events redesign | `src/App.tsx` | Route `/gallery` -> `/events` and use EventsPage | +2 | -2 |
+| 2026-12-17 | Events redesign | `src/components/layout/Header.tsx` | Rename Gallery nav item to Events (`/events`) | +1 | -1 |
+| 2026-12-17 | Events redesign | `src/components/layout/Footer.tsx` | Rename Campus Gallery footer link to Events (`/events`) | +2 | -2 |
+| 2026-12-17 | Events redesign | `src/lib/repository.ts` | Replace gallery fetch with `fetchPublishedEvents` | +6 | -6 |
+| 2026-12-17 | Events redesign | `public/sitemap.xml` | Replace `/gallery` URL with `/events` | +1 | -1 |
+| 2026-12-17 | Events redesign | `public/samples/gallery-*.svg` | Remove old gallery sample SVG assets | +0 | -96 |
+| 2026-12-17 | Events redesign | `README.md` | Update feature text from gallery albums to events | +1 | -1 |

@@ -68,10 +68,10 @@ export function Footer() {
               </li>
               <li>
                 <Link
-                  to="/gallery"
+                  to="/events"
                   className="text-[var(--color-text-muted)] transition-colors hover:text-[var(--color-primary)]"
                 >
-                  Campus Gallery
+                  Events
                 </Link>
               </li>
             </ul>

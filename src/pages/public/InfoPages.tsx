@@ -30,7 +30,7 @@ export function AboutPage() {
               About Terai Creative Committee
             </h1>
             <p className="font-nepali mt-1 text-sm font-medium text-[var(--color-text-muted)]" lang="ne">
-              तेराई क्रिएटिभ कमिटी · इन्जिनियरिङ अध्ययन संस्थान, लामाचौर, पोखरा-१६
+              तराई क्रिएटिभ कमिटी · इन्जिनियरिङ अध्ययन संस्थान, लामाचौर, पोखरा-१६
             </p>
           </div>
         </div>
@@ -94,7 +94,7 @@ export function AboutPage() {
 const FAQ_ITEMS = [
   {
     q: 'Do students need to create an account or log in?',
-    a: 'No. All study materials, notices, programs, gallery albums, and committee pages are completely open without student login.',
+    a: 'No. All study materials, notices, programs, events, and committee pages are completely open without student login.',
   },
   {
     q: 'How do browser bookmarks work without an account?',

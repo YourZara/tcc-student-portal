@@ -137,7 +137,7 @@ export function HomePage() {
               </h1>
 
               <p className="font-nepali text-sm font-medium text-white/90 sm:text-base" lang="ne">
-                तेराई क्रिएटिभ कमिटी · इन्जिनियरिङ अध्ययन संस्थान, पश्चिमाञ्चल क्याम्पस लामाचौर (पोखरा-१६)
+                तराई क्रिएटिभ कमिटी · इन्जिनियरिङ अध्ययन संस्थान, पश्चिमाञ्चल क्याम्पस लामाचौर (पोखरा-१६)
               </p>
 
               {/* Global Search */}
@@ -208,7 +208,7 @@ export function HomePage() {
                                     className="flex items-center justify-between rounded-lg px-2.5 py-2 text-sm font-semibold hover:bg-[var(--color-primary-soft)] hover:text-[var(--color-primary)]"
                                   >
                                     <span>
-                                      {sub.code} · {sub.name}
+                                      {sub.code} · {sub.name} ({sub.faculty})
                                     </span>
                                     <span className="text-xs text-[var(--color-text-muted)]">
                                       Sem {sub.semester}
@@ -427,7 +427,7 @@ export function HomePage() {
                         </span>
                       </div>
                       <h3 className="mt-3 text-base font-bold text-[var(--color-text)] group-hover:text-[var(--color-primary)]">
-                        {subject.name}
+                        {subject.name} ({subject.faculty})
                       </h3>
                       {subject.description && (
                         <p className="mt-1.5 line-clamp-2 text-sm text-[var(--color-text-muted)]">

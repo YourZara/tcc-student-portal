@@ -5,7 +5,7 @@ import { PageSkeleton } from './components/ui/States'
 import { CommitteePage } from './pages/public/CommitteePage'
 import { ContactPage } from './pages/public/ContactPage'
 import { DashboardPage } from './pages/public/DashboardPage'
-import { GalleryPage } from './pages/public/GalleryPage'
+import { EventsPage } from './pages/public/EventsPage'
 import { HomePage } from './pages/public/HomePage'
 import {
   AboutPage,
@@ -32,7 +32,7 @@ export default function App() {
             <Route path="notices" element={<NoticesPage />} />
             <Route path="notices/:slug" element={<NoticeDetailPage />} />
             <Route path="programs" element={<ProgramsPage />} />
-            <Route path="gallery" element={<GalleryPage />} />
+            <Route path="events" element={<EventsPage />} />
             <Route path="committee" element={<CommitteePage />} />
             <Route path="contact" element={<ContactPage />} />
             <Route path="about" element={<AboutPage />} />

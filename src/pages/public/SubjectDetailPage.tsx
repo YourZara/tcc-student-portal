@@ -144,7 +144,7 @@ export function SubjectDetailPage() {
             </div>
 
             <h1 className="text-2xl font-extrabold tracking-tight text-[var(--color-secondary)] sm:text-3xl">
-              {subject.name}
+              {subject.name} ({subject.faculty})
             </h1>
             {subject.description && (
               <p className="max-w-3xl text-sm leading-relaxed text-[var(--color-text-muted)]">

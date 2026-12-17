@@ -1,10 +1,10 @@
 import {
+  CATALOG_PROGRAMS,
+  CATALOG_SUBJECTS,
   SAMPLE_COMMITTEE,
   SAMPLE_GALLERY,
   SAMPLE_MATERIALS,
   SAMPLE_NOTICES,
-  SAMPLE_PROGRAMS,
-  SAMPLE_SUBJECTS,
 } from '../data/sampleData'
 import type {
   CommitteeMember,
@@ -16,15 +16,15 @@ import type {
 } from '../types/academic'
 
 export async function fetchPublishedPrograms(): Promise<Program[]> {
-  return SAMPLE_PROGRAMS.filter((p) => p.is_published)
+  return CATALOG_PROGRAMS.filter((p) => p.is_published)
 }
 
 export async function fetchPublishedSubjects(): Promise<Subject[]> {
-  return SAMPLE_SUBJECTS.filter((s) => s.is_published)
+  return CATALOG_SUBJECTS.filter((s) => s.is_published)
 }
 
 export async function fetchSubjectBySlug(slug: string): Promise<Subject | null> {
-  return SAMPLE_SUBJECTS.find((s) => s.slug === slug && s.is_published) ?? null
+  return CATALOG_SUBJECTS.find((s) => s.slug === slug && s.is_published) ?? null
 }
 
 export async function fetchPublishedMaterials(subjectSlug?: string): Promise<Material[]> {

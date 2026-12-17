@@ -52,7 +52,10 @@ export function HomePage() {
   const notices = useMemo(() => data?.notices ?? [], [data])
   const programs = useMemo(() => data?.programs ?? [], [data])
 
-  const popularSubjects = useMemo(() => subjects.filter((s) => s.is_popular).slice(0, 6), [subjects])
+  const popularSubjects = useMemo(() => {
+    const featured = subjects.filter((s) => s.is_popular)
+    return (featured.length > 0 ? featured : subjects).slice(0, 6)
+  }, [subjects])
 
   const latestUploads = useMemo(
     () =>
@@ -426,9 +429,11 @@ export function HomePage() {
                       <h3 className="mt-3 text-base font-bold text-[var(--color-text)] group-hover:text-[var(--color-primary)]">
                         {subject.name}
                       </h3>
-                      <p className="mt-1.5 line-clamp-2 text-sm text-[var(--color-text-muted)]">
-                        {subject.description}
-                      </p>
+                      {subject.description && (
+                        <p className="mt-1.5 line-clamp-2 text-sm text-[var(--color-text-muted)]">
+                          {subject.description}
+                        </p>
+                      )}
                     </div>
                     <div className="mt-4 flex items-center justify-between border-t border-[var(--color-border)] pt-3 text-xs">
                       <span className="font-medium text-[var(--color-text-muted)]">

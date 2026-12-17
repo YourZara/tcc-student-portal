@@ -1,3 +1,4 @@
+import programCatalog from '../../program.json'
 import type {
   CommitteeMember,
   GalleryItem,
@@ -23,233 +24,74 @@ export const SITE_CONTACT_INFO = {
   ],
 } as const
 
-export const SAMPLE_PROGRAMS: Program[] = [
-  {
-    id: 'prog-bct',
-    slug: 'bachelor-in-computer-engineering',
-    name: 'Bachelor in Computer Engineering (BCT)',
-    short_code: 'BCT',
-    level: 'Bachelor (B.E.)',
-    faculty: 'Computer Engineering',
-    duration: '4 Years (8 Semesters)',
-    eligibility: '10+2 Science / Diploma in Engineering with IOE Entrance pass',
-    total_semesters: 8,
-    description:
-      'Focuses on algorithms, computer architecture, operating systems, software engineering, networking, and embedded computing.',
-    is_published: true,
-    is_sample: true,
-  },
-  {
-    id: 'prog-bce',
-    slug: 'bachelor-in-civil-engineering',
-    name: 'Bachelor in Civil Engineering (BCE)',
-    short_code: 'BCE',
-    level: 'Bachelor (B.E.)',
-    faculty: 'Civil Engineering',
-    duration: '4 Years (8 Semesters)',
-    eligibility: '10+2 Science / Diploma in Engineering with IOE Entrance pass',
-    total_semesters: 8,
-    description:
-      'Covers structural analysis, fluid mechanics, geotechnical engineering, surveying, transportation, and hydropower systems.',
-    is_published: true,
-    is_sample: true,
-  },
-  {
-    id: 'prog-bei',
-    slug: 'bachelor-in-electronics-communication-information',
-    name: 'Bachelor in Electronics, Communication & Information (BEI)',
-    short_code: 'BEI',
-    level: 'Bachelor (B.E.)',
-    faculty: 'Electronics & Communication',
-    duration: '4 Years (8 Semesters)',
-    eligibility: '10+2 Science / Diploma in Engineering with IOE Entrance pass',
-    total_semesters: 8,
-    description:
-      'Integrates digital logic, signal processing, RF communications, VLSI design, and modern information networks.',
-    is_published: true,
-    is_sample: true,
-  },
-]
+interface CatalogSubjectEntry {
+  id: string
+  slug: string
+  code: string
+  name: string
+  semester: number
+  credits: number
+  is_elective?: boolean
+}
 
-export const SAMPLE_SUBJECTS: Subject[] = [
-  {
-    id: 'sub-ct401',
-    slug: 'c-programming-ct401',
-    code: 'CT 401',
-    name: 'Computer Programming (C)',
-    program_id: 'prog-bct',
-    program_slug: 'bachelor-in-computer-engineering',
-    program_name: 'Bachelor in Computer Engineering (BCT)',
-    level: 'Bachelor (B.E.)',
-    faculty: 'Computer Engineering',
-    semester: 1,
-    credits: 3,
-    description:
-      'Structured programming foundations covering flowcharts, control structures, arrays, pointers, structures, and file I/O in C.',
-    chapters: [
-      'Ch 1: Problem Solving & Algorithms',
-      'Ch 2: Control Flow & Loops',
-      'Ch 3: Functions & Recursion',
-      'Ch 4: Pointers & Dynamic Memory',
-      'Ch 5: Structures & File Handling',
-    ],
-    is_popular: true,
-    is_published: true,
-    is_sample: true,
-  },
-  {
-    id: 'sub-sh401',
-    slug: 'engineering-mathematics-i-sh401',
-    code: 'SH 401',
-    name: 'Engineering Mathematics I',
-    program_id: 'prog-bct',
-    program_slug: 'bachelor-in-computer-engineering',
-    program_name: 'Bachelor in Computer Engineering (BCT)',
-    level: 'Bachelor (B.E.)',
-    faculty: 'Computer Engineering',
-    semester: 1,
-    credits: 3,
-    description:
-      'Differential calculus, curve sketching, integration techniques, plane analytical geometry, and vector calculus.',
-    chapters: [
-      'Ch 1: Derivatives & Applications',
-      'Ch 2: Integration & Reduction Formulas',
-      'Ch 3: Plane Analytic Geometry',
-      'Ch 4: Vector Algebra & Applications',
-    ],
-    is_popular: true,
-    is_published: true,
-    is_sample: true,
-  },
-  {
-    id: 'sub-ct552',
-    slug: 'data-structures-and-algorithms-ct552',
-    code: 'CT 552',
-    name: 'Data Structures and Algorithms',
-    program_id: 'prog-bct',
-    program_slug: 'bachelor-in-computer-engineering',
-    program_name: 'Bachelor in Computer Engineering (BCT)',
-    level: 'Bachelor (B.E.)',
-    faculty: 'Computer Engineering',
-    semester: 3,
-    credits: 3,
-    description:
-      'Linear and non-linear data structures, recursion, sorting/searching complexity, trees, heaps, hashing, and graph algorithms.',
-    chapters: [
-      'Ch 1: Asymptotic Analysis & ADTs',
-      'Ch 2: Stacks, Queues & Linked Lists',
-      'Ch 3: Trees, BST & AVL Balancing',
-      'Ch 4: Sorting, Hashing & Graphs',
-    ],
-    is_popular: true,
-    is_published: true,
-    is_sample: true,
-  },
-  {
-    id: 'sub-ct652',
-    slug: 'database-management-system-ct652',
-    code: 'CT 652',
-    name: 'Database Management System',
-    program_id: 'prog-bct',
-    program_slug: 'bachelor-in-computer-engineering',
-    program_name: 'Bachelor in Computer Engineering (BCT)',
-    level: 'Bachelor (B.E.)',
-    faculty: 'Computer Engineering',
-    semester: 5,
-    credits: 3,
-    description:
-      'Relational data modeling, ER diagrams, SQL, functional dependencies, normalization, transactions, and concurrency control.',
-    chapters: [
-      'Ch 1: ER Model & Relational Algebra',
-      'Ch 2: Structured Query Language (SQL)',
-      'Ch 3: Normalization (1NF–BCNF)',
-      'Ch 4: ACID Transactions & Indexing',
-    ],
-    is_popular: true,
-    is_published: true,
-    is_sample: true,
-  },
-  {
-    id: 'sub-ce401',
-    slug: 'applied-mechanics-ce401',
-    code: 'CE 401',
-    name: 'Applied Mechanics',
-    program_id: 'prog-bce',
-    program_slug: 'bachelor-in-civil-engineering',
-    program_name: 'Bachelor in Civil Engineering (BCE)',
-    level: 'Bachelor (B.E.)',
-    faculty: 'Civil Engineering',
-    semester: 1,
-    credits: 3,
-    description:
-      'Statics and dynamics of particles and rigid bodies, equilibrium of trusses, friction, centroid, and moment of inertia.',
-    chapters: [
-      'Ch 1: Forces & Equilibrium',
-      'Ch 2: Analysis of Trusses & Frames',
-      'Ch 3: Centroid & Moment of Inertia',
-      'Ch 4: Kinematics & Kinetics',
-    ],
-    is_popular: true,
-    is_published: true,
-    is_sample: true,
-  },
-  {
-    id: 'sub-ce551',
-    slug: 'fluid-mechanics-ce551',
-    code: 'CE 551',
-    name: 'Fluid Mechanics',
-    program_id: 'prog-bce',
-    program_slug: 'bachelor-in-civil-engineering',
-    program_name: 'Bachelor in Civil Engineering (BCE)',
-    level: 'Bachelor (B.E.)',
-    faculty: 'Civil Engineering',
-    semester: 3,
-    credits: 3,
-    description:
-      'Fluid properties, hydrostatics, kinematics, Bernoulli equation, pipe flow losses, and dimensional analysis.',
-    chapters: [
-      'Ch 1: Fluid Properties & Hydrostatics',
-      'Ch 2: Fluid Kinematics & Continuity',
-      'Ch 3: Energy & Momentum Equations',
-      'Ch 4: Flow Through Pipes & Dimensional Analysis',
-    ],
+interface CatalogProgramEntry {
+  id: string
+  short_code: string
+  slug: string
+  name: string
+  faculty: string
+  level: string
+  duration: string
+  total_semesters: number
+  eligibility: string
+  description: string
+  source_url: string
+  subjects: CatalogSubjectEntry[]
+}
+
+const catalogPrograms = programCatalog.programs as CatalogProgramEntry[]
+
+export const CATALOG_PROGRAMS: Program[] = catalogPrograms.map((program) => ({
+  id: program.id,
+  slug: program.slug,
+  name: program.name,
+  short_code: program.short_code,
+  level: program.level,
+  faculty: program.faculty,
+  duration: program.duration,
+  eligibility: program.eligibility,
+  total_semesters: program.total_semesters,
+  description: program.description,
+  is_published: true,
+}))
+
+export const CATALOG_SUBJECTS: Subject[] = catalogPrograms.flatMap((program) =>
+  program.subjects.map((subject) => ({
+    id: subject.id,
+    slug: subject.slug,
+    code: subject.code,
+    name: subject.name,
+    program_id: program.id,
+    program_slug: program.slug,
+    program_name: program.name,
+    level: program.level,
+    faculty: program.faculty,
+    semester: subject.semester,
+    credits: subject.credits,
+    description: '',
+    chapters: [],
     is_popular: false,
     is_published: true,
-    is_sample: true,
-  },
-  {
-    id: 'sub-ex502',
-    slug: 'digital-logic-ex502',
-    code: 'EX 502',
-    name: 'Digital Logic',
-    program_id: 'prog-bei',
-    program_slug: 'bachelor-in-electronics-communication-information',
-    program_name: 'Bachelor in Electronics, Communication & Information (BEI)',
-    level: 'Bachelor (B.E.)',
-    faculty: 'Electronics & Communication',
-    semester: 2,
-    credits: 3,
-    description:
-      'Boolean algebra, Karnaugh maps, combinational circuits, flip-flops, synchronous counters, and FSM design.',
-    chapters: [
-      'Ch 1: Number Systems & Boolean Algebra',
-      'Ch 2: Combinational Logic Design',
-      'Ch 3: Flip-Flops & Sequential Circuits',
-      'Ch 4: Counters & Shift Registers',
-    ],
-    is_popular: true,
-    is_published: true,
-    is_sample: true,
-  },
-]
+  })),
+)
 
 export const SAMPLE_MATERIALS: Material[] = [
   {
     id: 'mat-1',
-    subject_id: 'sub-ct552',
-    subject_slug: 'data-structures-and-algorithms-ct552',
-    subject_name: 'Data Structures and Algorithms',
-    subject_code: 'CT 552',
+    subject_id: 'bct-enct252',
+    subject_slug: 'bct-data-structure-and-algorithm-enct252',
+    subject_name: 'Data Structure and Algorithm',
+    subject_code: 'ENCT 252',
     category: 'notes',
     title: 'Complete DSA Lecture Notes (Unit 1–4 Handwritten Compilation)',
     chapter: 'Ch 1: Asymptotic Analysis & ADTs',
@@ -264,10 +106,10 @@ export const SAMPLE_MATERIALS: Material[] = [
   },
   {
     id: 'mat-2',
-    subject_id: 'sub-ct552',
-    subject_slug: 'data-structures-and-algorithms-ct552',
-    subject_name: 'Data Structures and Algorithms',
-    subject_code: 'CT 552',
+    subject_id: 'bct-enct252',
+    subject_slug: 'bct-data-structure-and-algorithm-enct252',
+    subject_name: 'Data Structure and Algorithm',
+    subject_code: 'ENCT 252',
     category: 'textbooks',
     title: 'Data Structures Using C and C++ — Tanenbaum Reference Guide',
     chapter: 'Ch 2: Stacks, Queues & Linked Lists',
@@ -281,12 +123,12 @@ export const SAMPLE_MATERIALS: Material[] = [
   },
   {
     id: 'mat-3',
-    subject_id: 'sub-ct552',
-    subject_slug: 'data-structures-and-algorithms-ct552',
-    subject_name: 'Data Structures and Algorithms',
-    subject_code: 'CT 552',
+    subject_id: 'bct-enct252',
+    subject_slug: 'bct-data-structure-and-algorithm-enct252',
+    subject_name: 'Data Structure and Algorithm',
+    subject_code: 'ENCT 252',
     category: 'syllabus',
-    title: 'IOE CT 552 Official Syllabus & Marks Distribution',
+    title: 'IOE ENCT 252 Official Syllabus & Marks Distribution',
     chapter: 'Ch 1: Asymptotic Analysis & ADTs',
     description: 'Official hour-wise breakdown, reference textbook list, and internal/final weightage.',
     url: 'https://drive.google.com/file/d/1SAMPLE_DSA_SYLLABUS_ID/view',
@@ -298,10 +140,10 @@ export const SAMPLE_MATERIALS: Material[] = [
   },
   {
     id: 'mat-4',
-    subject_id: 'sub-ct552',
-    subject_slug: 'data-structures-and-algorithms-ct552',
-    subject_name: 'Data Structures and Algorithms',
-    subject_code: 'CT 552',
+    subject_id: 'bct-enct252',
+    subject_slug: 'bct-data-structure-and-algorithm-enct252',
+    subject_name: 'Data Structure and Algorithm',
+    subject_code: 'ENCT 252',
     category: 'old_questions',
     title: 'IOE Past Questions Collection (2074–2082 BS Regular & Back)',
     chapter: 'Ch 3: Trees, BST & AVL Balancing',
@@ -315,10 +157,10 @@ export const SAMPLE_MATERIALS: Material[] = [
   },
   {
     id: 'mat-5',
-    subject_id: 'sub-ct552',
-    subject_slug: 'data-structures-and-algorithms-ct552',
-    subject_name: 'Data Structures and Algorithms',
-    subject_code: 'CT 552',
+    subject_id: 'bct-enct252',
+    subject_slug: 'bct-data-structure-and-algorithm-enct252',
+    subject_name: 'Data Structure and Algorithm',
+    subject_code: 'ENCT 252',
     category: 'model_solutions',
     title: 'AVL Tree, Heap Sort & Graph Traversal Step-by-Step Solutions',
     chapter: 'Ch 4: Sorting, Hashing & Graphs',
@@ -332,10 +174,10 @@ export const SAMPLE_MATERIALS: Material[] = [
   },
   {
     id: 'mat-6',
-    subject_id: 'sub-ct552',
-    subject_slug: 'data-structures-and-algorithms-ct552',
-    subject_name: 'Data Structures and Algorithms',
-    subject_code: 'CT 552',
+    subject_id: 'bct-enct252',
+    subject_slug: 'bct-data-structure-and-algorithm-enct252',
+    subject_name: 'Data Structure and Algorithm',
+    subject_code: 'ENCT 252',
     category: 'lab_reports',
     title: 'DSA Lab 1–8 Manual & C/C++ Implementation Templates',
     chapter: 'Ch 2: Stacks, Queues & Linked Lists',
@@ -349,10 +191,10 @@ export const SAMPLE_MATERIALS: Material[] = [
   },
   {
     id: 'mat-7',
-    subject_id: 'sub-ct552',
-    subject_slug: 'data-structures-and-algorithms-ct552',
-    subject_name: 'Data Structures and Algorithms',
-    subject_code: 'CT 552',
+    subject_id: 'bct-enct252',
+    subject_slug: 'bct-data-structure-and-algorithm-enct252',
+    subject_name: 'Data Structure and Algorithm',
+    subject_code: 'ENCT 252',
     category: 'project_samples',
     title: 'Mini-Project Sample: Campus Route Shortest-Path Visualizer',
     chapter: 'Ch 4: Sorting, Hashing & Graphs',
@@ -366,10 +208,10 @@ export const SAMPLE_MATERIALS: Material[] = [
   },
   {
     id: 'mat-8',
-    subject_id: 'sub-ct552',
-    subject_slug: 'data-structures-and-algorithms-ct552',
-    subject_name: 'Data Structures and Algorithms',
-    subject_code: 'CT 552',
+    subject_id: 'bct-enct252',
+    subject_slug: 'bct-data-structure-and-algorithm-enct252',
+    subject_name: 'Data Structure and Algorithm',
+    subject_code: 'ENCT 252',
     category: 'youtube_courses',
     title: 'Algorithms & Data Structures Full Course (Abdul Bari / MIT OCW Playlist)',
     chapter: 'Ch 1: Asymptotic Analysis & ADTs',
@@ -383,10 +225,10 @@ export const SAMPLE_MATERIALS: Material[] = [
   },
   {
     id: 'mat-9',
-    subject_id: 'sub-ct401',
-    subject_slug: 'c-programming-ct401',
-    subject_name: 'Computer Programming (C)',
-    subject_code: 'CT 401',
+    subject_id: 'bct-enct101',
+    subject_slug: 'bct-computer-programming-enct101',
+    subject_name: 'Computer Programming',
+    subject_code: 'ENCT 101',
     category: 'notes',
     title: 'Pointers, Structures & File I/O Simplified Revision Sheet',
     chapter: 'Ch 4: Pointers & Dynamic Memory',
@@ -400,10 +242,10 @@ export const SAMPLE_MATERIALS: Material[] = [
   },
   {
     id: 'mat-10',
-    subject_id: 'sub-ct652',
-    subject_slug: 'database-management-system-ct652',
+    subject_id: 'bct-enct301',
+    subject_slug: 'bct-database-management-system-enct301',
     subject_name: 'Database Management System',
-    subject_code: 'CT 652',
+    subject_code: 'ENCT 301',
     category: 'model_solutions',
     title: 'Normalization (1NF to BCNF) & Serializability Solved Examples',
     chapter: 'Ch 3: Normalization (1NF–BCNF)',
@@ -417,12 +259,12 @@ export const SAMPLE_MATERIALS: Material[] = [
   },
   {
     id: 'mat-11',
-    subject_id: 'sub-ce401',
-    subject_slug: 'applied-mechanics-ce401',
-    subject_name: 'Applied Mechanics',
-    subject_code: 'CE 401',
+    subject_id: 'bce-ence101',
+    subject_slug: 'bce-engineering-mechanics-ence101',
+    subject_name: 'Engineering Mechanics',
+    subject_code: 'ENCE 101',
     category: 'old_questions',
-    title: 'Applied Mechanics Truss & Friction Past Numericals (2075–2082)',
+    title: 'Engineering Mechanics Truss & Friction Past Numericals (2075–2082)',
     chapter: 'Ch 2: Analysis of Trusses & Frames',
     description: 'Method of joints, method of sections, and ladder/wedge friction past problems.',
     url: 'https://drive.google.com/file/d/1SAMPLE_CE401_OLDQ_ID/view',
@@ -434,10 +276,10 @@ export const SAMPLE_MATERIALS: Material[] = [
   },
   {
     id: 'mat-12',
-    subject_id: 'sub-ex502',
-    subject_slug: 'digital-logic-ex502',
+    subject_id: 'bei-enex152',
+    subject_slug: 'bei-digital-logic-enex152',
     subject_name: 'Digital Logic',
-    subject_code: 'EX 502',
+    subject_code: 'ENEX 152',
     category: 'notes',
     title: 'K-Map Minimization & Synchronous Counter Design Notes',
     chapter: 'Ch 4: Counters & Shift Registers',

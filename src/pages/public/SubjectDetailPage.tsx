@@ -146,9 +146,11 @@ export function SubjectDetailPage() {
             <h1 className="text-2xl font-extrabold tracking-tight text-[var(--color-secondary)] sm:text-3xl">
               {subject.name}
             </h1>
-            <p className="max-w-3xl text-sm leading-relaxed text-[var(--color-text-muted)]">
-              {subject.description}
-            </p>
+            {subject.description && (
+              <p className="max-w-3xl text-sm leading-relaxed text-[var(--color-text-muted)]">
+                {subject.description}
+              </p>
+            )}
           </div>
 
           <Link

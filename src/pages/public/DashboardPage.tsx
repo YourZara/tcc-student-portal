@@ -474,19 +474,25 @@ export function DashboardPage() {
                     <p className="mt-0.5 text-xs font-medium text-[var(--color-accent)]">
                       {sub.faculty}
                     </p>
-                    <p className="mt-2 line-clamp-2 text-sm text-[var(--color-text-muted)]">
-                      {sub.description}
-                    </p>
+                    {sub.description && (
+                      <p className="mt-2 line-clamp-2 text-sm text-[var(--color-text-muted)]">
+                        {sub.description}
+                      </p>
+                    )}
                   </div>
 
                   <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-[var(--color-border)] pt-3.5">
-                    <button
-                      type="button"
-                      onClick={() => updateFilter('subject', sub.slug)}
-                      className="text-xs font-semibold text-[var(--color-text-muted)] hover:text-[var(--color-primary)]"
-                    >
-                      Filter chapters ({sub.chapters.length})
-                    </button>
+                    {sub.chapters.length > 0 ? (
+                      <button
+                        type="button"
+                        onClick={() => updateFilter('subject', sub.slug)}
+                        className="text-xs font-semibold text-[var(--color-text-muted)] hover:text-[var(--color-primary)]"
+                      >
+                        Filter chapters ({sub.chapters.length})
+                      </button>
+                    ) : (
+                      <span />
+                    )}
                     <Link
                       to={`/subjects/${sub.slug}`}
                       className="rounded-lg bg-[var(--color-primary)] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[var(--color-primary-hover)]"

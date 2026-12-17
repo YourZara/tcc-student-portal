@@ -148,7 +148,7 @@ Harness injects skill list at session start; `skills/` is source of truth.
 
 | Data | Source | Method |
 |------|--------|--------|
-| Committee roster (11 members, 5 phones) | Facebook share `https://www.facebook.com/share/1CVNvF9Pqu/` (cover poster "25th Executive Committee") | Googlebot UA `curl` on cover photo `media_id=1063588106622164`; manual transcription |
+| Committee roster (11 members, 11 phones) | Facebook share `https://www.facebook.com/share/1CVNvF9Pqu/` (cover poster "25th Executive Committee") + user-supplied Shivam phone | Googlebot UA `curl` on cover photo `media_id=1063588106622164`; manual transcription |
 | Official email | Facebook About page `https://www.facebook.com/profile.php?id=100089129521114&sk=about_contact_and_basic_info` | Googlebot UA `curl` → `tcc.ioewrc@gmail.com` |
 | Facebook profile URL | Facebook page | `https://www.facebook.com/profile.php?id=100089129521114` |
 | Campus address | IOE Pashchimanchal Campus site + Facebook location "wrc pokhra" | `IOE Pashchimanchal Campus, Lamachaur, Pokhara-16, Kaski, Nepal` |
@@ -187,7 +187,7 @@ Harness injects skill list at session start; `skills/` is source of truth.
 | abnish-thakur | Abnish Thakur | Member | 2082 | +977-9709557055 | ✓ | ✓ |
 | prince-yadav | Prince Yadav | Member | 2082 | +977-9822382391 | ✓ | ✓ |
 | raj-sharma | Raj Sharma | Member | 2082 | +977-9709143723 | ✓ | ✓ |
-| shivam-patel | Shivam Patel | Member | 2082 | (hidden) | ✓ | ✗ |
+| shivam-patel | Shivam Patel | Member | 2082 | +977-9866127778 | ✓ | ✓ |
 
 - **Field rename:** `term` → `batch` in JSON, types, and UI label ("Batch:").
 - **Name fix:** "Shivalak K. Sah" → "Shivalak Kumar Sah".

@@ -146,7 +146,8 @@
       "batch": "2082",
       "message": "",
       "photo_url": "/images/committee/shivam-patel.jpg",
-      "show_contact": false,
+      "phone": "+977-9866127778",
+      "show_contact": true,
       "sort_order": 11,
       "is_published": true
     }

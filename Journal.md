@@ -73,3 +73,17 @@
 | Date | Step | File | Purpose | Added | Removed |
 |---|---|---|---|---|---|
 | 2026-12-17 | Lockfile sync | `package-lock.json` | Commit the pending lockfile update that removes stale `libc` metadata from optional platform packages | +0 | -66 |
+
+## 2026-12-17 — Event photo lightbox
+
+| Date | Step | File | Purpose | Added | Removed |
+|---|---|---|---|---|---|
+| 2026-12-17 | Photo viewer | `src/components/ui/ImageLightbox.tsx` | Add accessible full-size photo viewer with close button, backdrop dismissal, Escape key, and previous/next navigation | +92 | -0 |
+| 2026-12-17 | Photo viewer | `src/pages/public/EventsPage.tsx` | Make cover and gallery thumbnails open the viewer at the clicked photo | +55 | -12 |
+
+## 2026-12-17 — Shivam Patel contact
+
+| Date | Step | File | Purpose | Added | Removed |
+|---|---|---|---|---|---|
+| 2026-12-17 | Committee contact | `committee.json` | Add Shivam Patel's phone `+977-9866127778` and make his contact visible | +2 | -1 |
+| 2026-12-17 | Committee contact | `AGENTS.md` | Sync the committee phone count to 11 of 11 and update Shivam's contact row | +2 | -2 |

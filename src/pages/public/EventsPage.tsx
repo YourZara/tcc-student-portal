@@ -1,5 +1,6 @@
 import { CalendarDays, Clock, ExternalLink, MapPin } from 'lucide-react'
 import { useMemo, useState } from 'react'
+import { ImageLightbox } from '../../components/ui/ImageLightbox'
 import { CardGridSkeleton, EmptyState, ErrorState } from '../../components/ui/States'
 import { useAsyncData } from '../../hooks/useAsyncData'
 import { formatAdAndBsDate } from '../../lib/nepaliDate'
@@ -20,6 +21,11 @@ const ISO_DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/
 
 export function EventsPage() {
   const [category, setCategory] = useState<'All' | EventCategory>('All')
+  const [lightbox, setLightbox] = useState<{
+    images: string[]
+    title: string
+    index: number
+  } | null>(null)
 
   usePageSeo({
     title: 'Events',
@@ -89,6 +95,12 @@ export function EventsPage() {
           {visible.map((event) => {
             const dates = formatAdAndBsDate(event.date)
             const hasExactDate = ISO_DATE_PATTERN.test(event.date)
+            const eventImages = [
+              ...new Set([
+                ...(event.cover_image_url ? [event.cover_image_url] : []),
+                ...(event.images ?? []),
+              ]),
+            ]
             return (
               <article key={event.id} className="academic-card flex flex-col rounded-2xl p-5 sm:p-6">
                 <div className="flex flex-wrap items-start justify-between gap-3">
@@ -161,24 +173,46 @@ export function EventsPage() {
                 )}
 
                 {event.cover_image_url && (
-                  <img
-                    src={event.cover_image_url}
-                    alt={event.title}
-                    loading="lazy"
-                    className="mt-4 aspect-video w-full rounded-xl object-cover"
-                  />
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setLightbox({ images: eventImages, title: event.title, index: 0 })
+                    }
+                    aria-label={`Open ${event.title} photo`}
+                    className="mt-4 block w-full overflow-hidden rounded-xl"
+                  >
+                    <img
+                      src={event.cover_image_url}
+                      alt={event.title}
+                      loading="lazy"
+                      className="aspect-video w-full rounded-xl object-cover"
+                    />
+                  </button>
                 )}
 
                 {event.images && event.images.length > 0 && (
                   <div className="mt-3 grid grid-cols-3 gap-2 sm:grid-cols-4">
                     {event.images.map((image, index) => (
-                      <img
+                      <button
                         key={`${image}-${index}`}
-                        src={image}
-                        alt={`${event.title} photo ${index + 1}`}
-                        loading="lazy"
-                        className="aspect-square w-full rounded-lg object-cover"
-                      />
+                        type="button"
+                        onClick={() =>
+                          setLightbox({
+                            images: eventImages,
+                            title: event.title,
+                            index: Math.max(0, eventImages.indexOf(image)),
+                          })
+                        }
+                        aria-label={`Open ${event.title} photo ${index + 1}`}
+                        className="overflow-hidden rounded-lg transition-opacity hover:opacity-90"
+                      >
+                        <img
+                          src={image}
+                          alt={`${event.title} photo ${index + 1}`}
+                          loading="lazy"
+                          className="aspect-square w-full rounded-lg object-cover"
+                        />
+                      </button>
                     ))}
                   </div>
                 )}
@@ -200,6 +234,15 @@ export function EventsPage() {
             )
           })}
         </div>
+      )}
+
+      {lightbox && (
+        <ImageLightbox
+          images={lightbox.images}
+          title={lightbox.title}
+          initialIndex={lightbox.index}
+          onClose={() => setLightbox(null)}
+        />
       )}
     </div>
   )

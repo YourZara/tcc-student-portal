@@ -114,13 +114,15 @@ export function HomePage() {
   return (
     <div className="space-y-12 pb-10">
       {/* Hero + Global Search */}
-      <section className="relative overflow-hidden border-b border-[var(--color-border)] bg-gradient-to-br from-[#060B44] via-[#0A1AE6] to-[#0B125E] text-white">
+      <section className="relative overflow-hidden border-b border-[var(--color-border)] bg-[#060B44] text-white">
+        <img
+          src="/images/home/hero-background.jpg"
+          alt=""
+          aria-hidden="true"
+          className="absolute inset-0 h-full w-full object-cover object-center"
+        />
         <div
-          className="pointer-events-none absolute inset-0 opacity-20"
-          style={{
-            backgroundImage:
-              'radial-gradient(circle at 85% 20%, #D6B06A 0%, transparent 40%), radial-gradient(circle at 12% 85%, #6887FF 0%, transparent 45%)',
-          }}
+          className="pointer-events-none absolute inset-0 bg-[linear-gradient(90deg,rgba(4,8,32,0.92),rgba(4,8,32,0.62))]"
           aria-hidden="true"
         />
 

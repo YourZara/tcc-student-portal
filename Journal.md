@@ -109,3 +109,10 @@
 | 2026-12-17 | Help redesign | `src/pages/public/HelpPage.tsx` | Replace the five-question accordion with a searchable, categorized help center with quick links, expand/collapse controls, empty state, and contact CTA | +401 | -0 |
 | 2026-12-17 | Help redesign | `src/pages/public/InfoPages.tsx` | Remove the old help accordion and unused FAQ data/imports from the shared info pages file | +1 | -84 |
 | 2026-12-17 | Help redesign | `src/App.tsx` | Route `/help` to the dedicated redesigned help page | +1 | -1 |
+
+## 2026-12-17 — Photo hero background
+
+| Date | Step | File | Purpose | Added | Removed |
+|---|---|---|---|---|---|
+| 2026-12-17 | Hero image | `public/images/home/hero-background.jpg` | Add an enhanced 16:9 crop of the supplied TCC photo with adjusted contrast, brightness, saturation, and sharpness for the homepage hero | n/a | n/a |
+| 2026-12-17 | Hero image | `src/pages/public/HomePage.tsx` | Replace the blue hero gradient with a full-bleed photo and readable dark overlay | +8 | -6 |

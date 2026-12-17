@@ -2,7 +2,7 @@ import {
   CATALOG_PROGRAMS,
   CATALOG_SUBJECTS,
   COMMITTEE_MEMBERS,
-  SAMPLE_EVENTS,
+  EVENTS,
   SAMPLE_MATERIALS,
   SAMPLE_NOTICES,
 } from '../data/sampleData'
@@ -47,7 +47,7 @@ export async function fetchNoticeBySlug(slug: string): Promise<Notice | null> {
 }
 
 export async function fetchPublishedEvents(): Promise<EventItem[]> {
-  return [...SAMPLE_EVENTS]
+  return [...EVENTS]
     .filter((e) => e.is_published)
     .sort((a, b) => b.date.localeCompare(a.date))
 }

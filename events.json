@@ -1,0 +1,88 @@
+{
+  "meta": {
+    "organization": "Terai Creative Committee",
+    "campus": "IOE Pashchimanchal Campus, Lamachaur, Pokhara",
+    "image_root": "/Event",
+    "source_urls": [
+      "https://www.facebook.com/share/p/1GbZdFmzHY/",
+      "https://www.facebook.com/share/p/1ANZMnAQnm/",
+      "https://www.facebook.com/share/p/1G5cHCAVaw/"
+    ],
+    "updated_at": "2026-12-17",
+    "events_count": 3
+  },
+  "events": [
+    {
+      "id": "orientation-2083",
+      "slug": "orientation-2083-batch-welcome",
+      "title": "2083 Batch Welcome & Orientation",
+      "category": "Orientation",
+      "date": "2083",
+      "venue": "IOE Pashchimanchal Campus, Lamachaur, Pokhara-16",
+      "summary": "TCC warmly welcomed all newly admitted 2083-batch students at IOE Pashchimanchal Campus, with special thanks to the second-year students who helped make the program a success.",
+      "description": [
+        "Welcome to all new students of the 2083 batch admitted to IOE, Pashchimanchal Campus, Lamachaur.",
+        "May your new engineering journey be productive and pleasant. Over the next four years, may you gain excellent knowledge and graduate as a successful, skilled engineer.",
+        "Special thanks to the second-year students for their hard work and support in making the welcome program a grand success.",
+        "Wishing you success in your academic journey.",
+        "Terai Creative Committee (TCC), 25th Executive Committee, Pashchimanchal Campus, Lamachaur, Pokhara."
+      ],
+      "image_folder": "/Event/orientation-2083",
+      "images": [
+        "1234003446247295.jpg",
+        "1234003552913951.jpg",
+        "1234003632913943.jpg",
+        "1234003706247269.jpg",
+        "1234003766247263.jpg",
+        "1234003949580578.jpg",
+        "1234004179580555.jpg"
+      ],
+      "is_published": true
+    },
+    {
+      "id": "orientation-2082",
+      "slug": "orientation-2082-batch-welcome",
+      "title": "2082 Batch Welcome & Orientation",
+      "category": "Orientation",
+      "date": "2082",
+      "venue": "IOE Pashchimanchal Campus, Lamachaur, Pokhara-16",
+      "summary": "TCC welcomed all newly admitted 2082-batch students at IOE Pashchimanchal Campus, with special thanks to the second-year students who helped run the program in an orderly and gracious manner.",
+      "description": [
+        "Welcome to all new students of the 2082 batch admitted to IOE, Pashchimanchal Campus, Lamachaur.",
+        "May your new engineering journey be productive and pleasant. Over the next four years, may you gain excellent knowledge and graduate as a successful, skilled engineer.",
+        "Special thanks to the second-year students for their hard work and support in conducting the welcome program in an orderly and gracious manner.",
+        "Wishing you success in your academic journey.",
+        "Terai Creative Committee (TCC), 24th Executive Committee, Pashchimanchal Campus, Lamachaur, Pokhara."
+      ],
+      "image_folder": "/Event/orientation-2082",
+      "images": [
+        "902345339413109.jpg",
+        "902345409413102.jpg",
+        "902345466079763.jpg",
+        "902345569413086.jpg"
+      ],
+      "is_published": true
+    },
+    {
+      "id": "raj-sharma-campus-top",
+      "slug": "raj-sharma-campus-top-2082",
+      "title": "Raj Sharma — Campus Top (BCT 2082)",
+      "category": "Achievement",
+      "date": "2082",
+      "venue": "IOE Pashchimanchal Campus, Lamachaur, Pokhara-16",
+      "summary": "TCC congratulated BCT 2082 student Raj Sharma for securing Campus Top and wished him continued success in engineering.",
+      "description": [
+        "Heartfelt congratulations to Raj Sharma of the BCT 2082 batch for securing Campus Top.",
+        "Your hard work, consistency, and patience are reflected in this success.",
+        "This achievement has brought pride to your batch, the Terai Creative Committee, and the campus family.",
+        "Keep moving forward; may many more successes follow you on this engineering journey. So proud of you, brother!",
+        "Terai Creative Committee (TCC)"
+      ],
+      "image_folder": "/Event/raj-sharma-campus-top",
+      "images": [
+        "1118685491112425.jpg"
+      ],
+      "is_published": true
+    }
+  ]
+}

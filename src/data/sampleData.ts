@@ -1,4 +1,5 @@
 import committeeData from '../../committee.json'
+import eventCatalog from '../../events.json'
 import programCatalog from '../../program.json'
 import type {
   CommitteeMember,
@@ -377,80 +378,19 @@ export const SAMPLE_NOTICES: Notice[] = [
   },
 ]
 
-export const SAMPLE_EVENTS: EventItem[] = [
-  {
-    id: 'evt-1',
-    slug: 'sample-orientation-welcome-session',
-    title: '[SAMPLE] New Batch Orientation & Welcome Session',
-    category: 'Orientation',
-    date: '2026-11-18',
-    time: '10:00 AM – 1:00 PM (NPT)',
-    venue: 'IOE Pashchimanchal Campus, Lamachaur, Pokhara-16',
-    summary:
-      'Introductory session for incoming students covering campus resources, committee activities, and how to use the TCC Academic Hub.',
-    description: [
-      'This is sample placeholder content (no real event record). Replace with verified TCC event details when available.',
-      'Planned agenda: welcome remarks, campus resource walkthrough, mentoring sign-up, and Q&A.',
-    ],
-    registration_url: 'https://www.facebook.com/profile.php?id=100089129521114',
-    is_published: true,
-    is_sample: true,
-  },
-  {
-    id: 'evt-2',
-    slug: 'sample-technical-workshop-git-latex',
-    title: '[SAMPLE] Technical Workshop: Git, LaTeX & Project Reporting',
-    category: 'Workshop',
-    date: '2026-12-06',
-    time: '11:00 AM – 3:00 PM (NPT)',
-    venue: 'Seminar Hall, IOE Pashchimanchal Campus',
-    summary:
-      'Hands-on practice session for version control, LaTeX report formatting, and engineering project documentation.',
-    description: [
-      'This is sample placeholder content (no real event record). Replace with verified TCC event details when available.',
-      'Participants should bring a laptop if available. Materials will be shared through the portal.',
-    ],
-    registration_url: 'https://www.facebook.com/profile.php?id=100089129521114',
-    is_published: true,
-    is_sample: true,
-  },
-  {
-    id: 'evt-3',
-    slug: 'sample-exam-prep-seminar',
-    title: '[SAMPLE] Exam Prep Seminar: IOE Old Questions Strategy',
-    category: 'Seminar',
-    date: '2026-12-20',
-    time: '2:00 PM – 4:30 PM (NPT)',
-    venue: 'IOE Pashchimanchal Campus, Lamachaur',
-    summary:
-      'Senior-led discussion on solving IOE past questions, chapter prioritization, and practical exam preparation.',
-    description: [
-      'This is sample placeholder content (no real event record). Replace with verified TCC event details when available.',
-      'Focus areas: common question patterns, time management, and resource picks from the Study Dashboard.',
-    ],
-    registration_url: 'https://www.facebook.com/profile.php?id=100089129521114',
-    is_published: true,
-    is_sample: true,
-  },
-  {
-    id: 'evt-4',
-    slug: 'sample-sports-meet-community-day',
-    title: '[SAMPLE] Community Sports & Networking Day',
-    category: 'Community',
-    date: '2027-01-10',
-    time: '9:00 AM – 5:00 PM (NPT)',
-    venue: 'Campus Grounds, IOE Pashchimanchal Campus',
-    summary:
-      'Community-building day for students across batches with sports, networking, and volunteer sign-ups.',
-    description: [
-      'This is sample placeholder content (no real event record). Replace with verified TCC event details when available.',
-      'Open to TCC community members and participating students.',
-    ],
-    registration_url: 'https://www.facebook.com/profile.php?id=100089129521114',
-    is_published: true,
-    is_sample: true,
-  },
-]
+function resolveEventImage(event: EventItem, image: string): string {
+  if (/^https?:\/\//.test(image) || image.startsWith('/')) return image
+  const folder = event.image_folder?.replace(/\/$/, '')
+  return folder ? `${folder}/${image}` : image
+}
+
+export const EVENTS: EventItem[] = (eventCatalog.events as EventItem[]).map((event) => ({
+  ...event,
+  cover_image_url: event.cover_image_url
+    ? resolveEventImage(event, event.cover_image_url)
+    : undefined,
+  images: event.images?.map((image) => resolveEventImage(event, image)),
+}))
 
 interface CommitteeEntry {
   id: string

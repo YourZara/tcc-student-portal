@@ -10,12 +10,13 @@ import type { EventCategory } from '../../types/academic'
 const EVENT_CATEGORIES: Array<'All' | EventCategory> = [
   'All',
   'Orientation',
-  'Workshop',
-  'Seminar',
+  'Sport',
   'Competition',
-  'Community',
   'Cultural',
+  'Achievement',
 ]
+
+const ISO_DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/
 
 export function EventsPage() {
   const [category, setCategory] = useState<'All' | EventCategory>('All')
@@ -23,7 +24,7 @@ export function EventsPage() {
   usePageSeo({
     title: 'Events',
     description:
-      'TCC events, workshops, seminars, and community programs at IOE Pashchimanchal Campus, Lamachaur, Pokhara-16.',
+      'TCC orientations, sports, competitions, cultural programs, and student achievements at IOE Pashchimanchal Campus, Lamachaur, Pokhara-16.',
   })
 
   const { data, loading, error, reload } = useAsyncData(
@@ -49,8 +50,8 @@ export function EventsPage() {
             Events &amp; Programs
           </h1>
           <p className="mt-1 max-w-2xl text-sm text-[var(--color-text-muted)]">
-            Workshops, seminars, orientation sessions, and community programs organized for students.
-            Sample placeholder events are shown until verified event records are published.
+            Orientation sessions, sports, competitions, cultural programs, and student achievements at TCC.
+            Event records and photos are published here after verification.
           </p>
         </div>
 
@@ -87,6 +88,7 @@ export function EventsPage() {
         <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
           {visible.map((event) => {
             const dates = formatAdAndBsDate(event.date)
+            const hasExactDate = ISO_DATE_PATTERN.test(event.date)
             return (
               <article key={event.id} className="academic-card flex flex-col rounded-2xl p-5 sm:p-6">
                 <div className="flex flex-wrap items-start justify-between gap-3">
@@ -101,10 +103,16 @@ export function EventsPage() {
                     )}
                   </div>
                   <span className="text-[11px] text-[var(--color-text-muted)]">
-                    <span className="font-nepali" lang="ne">
-                      {dates.bsNp}
-                    </span>{' '}
-                    · {dates.ad}
+                    {hasExactDate ? (
+                      <>
+                        <span className="font-nepali" lang="ne">
+                          {dates.bsNp}
+                        </span>{' '}
+                        · {dates.ad}
+                      </>
+                    ) : (
+                      event.date
+                    )}
                   </span>
                 </div>
 
@@ -121,7 +129,7 @@ export function EventsPage() {
                     <div>
                       <dt className="sr-only">Date</dt>
                       <dd>
-                        {dates.ad}
+                        {hasExactDate ? dates.ad : event.date}
                         {event.end_date ? ` – ${formatAdAndBsDate(event.end_date).ad}` : ''}
                       </dd>
                     </div>
@@ -150,6 +158,29 @@ export function EventsPage() {
                       <li key={line}>{line}</li>
                     ))}
                   </ul>
+                )}
+
+                {event.cover_image_url && (
+                  <img
+                    src={event.cover_image_url}
+                    alt={event.title}
+                    loading="lazy"
+                    className="mt-4 aspect-video w-full rounded-xl object-cover"
+                  />
+                )}
+
+                {event.images && event.images.length > 0 && (
+                  <div className="mt-3 grid grid-cols-3 gap-2 sm:grid-cols-4">
+                    {event.images.map((image, index) => (
+                      <img
+                        key={`${image}-${index}`}
+                        src={image}
+                        alt={`${event.title} photo ${index + 1}`}
+                        loading="lazy"
+                        className="aspect-square w-full rounded-lg object-cover"
+                      />
+                    ))}
+                  </div>
                 )}
 
                 {event.registration_url && (

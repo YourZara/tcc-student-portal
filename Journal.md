@@ -39,3 +39,31 @@
 | 2026-12-17 | Events redesign | `public/sitemap.xml` | Replace `/gallery` URL with `/events` | +1 | -1 |
 | 2026-12-17 | Events redesign | `public/samples/gallery-*.svg` | Remove old gallery sample SVG assets | +0 | -96 |
 | 2026-12-17 | Events redesign | `README.md` | Update feature text from gallery albums to events | +1 | -1 |
+
+## 2026-12-17 — Events categories and JSON data source
+
+| Date | Step | File | Purpose | Added | Removed |
+|---|---|---|---|---|---|
+| 2026-12-17 | Events data | `events.json` | Add event JSON source with metadata, source URLs, image root, and an empty event list pending verified captions/photos | +15 | -0 |
+| 2026-12-17 | Events data | `src/data/sampleData.ts` | Replace `SAMPLE_EVENTS` with `EVENTS` loaded from `events.json`; resolve local image paths from `image_folder` + filenames | +14 | -74 |
+| 2026-12-17 | Events data | `src/lib/repository.ts` | Serve published events from `EVENTS` instead of sample records | +2 | -2 |
+| 2026-12-17 | Events categories | `src/types/academic.ts` | Replace Workshop/Seminar/Community with Sport; add `image_folder` and `images` to `EventItem` | +3 | -1 |
+| 2026-12-17 | Events categories | `src/pages/public/EventsPage.tsx` | Set tabs to All/Orientation/Sport/Competition/Cultural, remove sample copy, and render event cover/gallery images | +27 | -6 |
+
+## 2026-12-17 — 2083 and 2082 orientation records with local photos
+
+| Date | Step | File | Purpose | Added | Removed |
+|---|---|---|---|---|---|
+| 2026-12-17 | Orientation events | `events.json` | Add verified 2083 and 2082 batch welcome records with translated captions, batch-year dates, image folders, and local photo filenames | +67 | -0 |
+| 2026-12-17 | Orientation photos | `public/Event/orientation-2083/*.jpg` | Download 7 welcome-program JPEGs from the TCC Facebook post into `/Event/orientation-2083/` | n/a | n/a |
+| 2026-12-17 | Orientation photos | `public/Event/orientation-2082/*.jpg` | Download 4 unique welcome-program JPEGs from the TCC Facebook post into `/Event/orientation-2082/` (one duplicate URL skipped) | n/a | n/a |
+| 2026-12-17 | Orientation events | `src/pages/public/EventsPage.tsx` | Display batch-year event labels directly instead of converting them as exact ISO dates | +14 | -5 |
+
+## 2026-12-17 — Achievement category and Raj Sharma campus-top record
+
+| Date | Step | File | Purpose | Added | Removed |
+|---|---|---|---|---|---|
+| 2026-12-17 | Achievement event | `events.json` | Add Raj Sharma Campus Top (BCT 2082) record under Achievement and bump `events_count` to 3 | +21 | -0 |
+| 2026-12-17 | Achievement photo | `public/Event/raj-sharma-campus-top/1118685491112425.jpg` | Download the campus-top congratulations photo into `/Event/raj-sharma-campus-top/` | n/a | n/a |
+| 2026-12-17 | Achievement event | `src/types/academic.ts` | Extend `EventCategory` with Achievement (same line already modified earlier) | +0 | -0 |
+| 2026-12-17 | Achievement event | `src/pages/public/EventsPage.tsx` | Add the Achievement tab and include student achievements in page copy | +1 | -0 |

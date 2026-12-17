@@ -135,7 +135,7 @@ export interface Notice {
   is_sample?: boolean
 }
 
-export type EventCategory = 'Workshop' | 'Seminar' | 'Orientation' | 'Competition' | 'Community' | 'Cultural'
+export type EventCategory = 'Orientation' | 'Sport' | 'Competition' | 'Cultural' | 'Achievement'
 
 export interface EventItem {
   id: string
@@ -150,6 +150,8 @@ export interface EventItem {
   description: string[]
   registration_url?: string
   cover_image_url?: string
+  image_folder?: string
+  images?: string[]
   is_published: boolean
   is_sample?: boolean
 }

@@ -4,7 +4,7 @@ import { Link, useParams } from 'react-router-dom'
 import { ResourcePreviewModal } from '../../components/study/ResourcePreviewModal'
 import { EmptyState, ErrorState, PageSkeleton } from '../../components/ui/States'
 import { useAsyncData } from '../../hooks/useAsyncData'
-import { formatAdAndBsDate } from '../../lib/nepaliDate'
+import { formatAdAndBsDateTime } from '../../lib/nepaliDate'
 import { fetchNoticeBySlug } from '../../lib/repository'
 import { usePageSeo } from '../../lib/seo'
 import { isSafeHttpUrl } from '../../lib/validators'
@@ -53,7 +53,7 @@ export function NoticeDetailPage() {
     )
   }
 
-  const dates = formatAdAndBsDate(notice.published_date)
+  const dates = formatAdAndBsDateTime(notice.published_date)
   const safeDriveUrl = notice.drive_url && isSafeHttpUrl(notice.drive_url) ? notice.drive_url : null
 
   return (
@@ -87,6 +87,8 @@ export function NoticeDetailPage() {
             </span>
             <span>·</span>
             <span>{dates.ad}</span>
+            <span>·</span>
+            <span>{dates.time12}</span>
           </div>
         </div>
 

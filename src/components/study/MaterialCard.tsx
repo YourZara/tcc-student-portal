@@ -2,7 +2,7 @@ import { Bookmark, ExternalLink, Eye, Flag, PlayCircle } from 'lucide-react'
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useBookmarks } from '../../hooks/useBookmarks'
-import { formatAdAndBsDate } from '../../lib/nepaliDate'
+import { formatAdAndBsDateTime } from '../../lib/nepaliDate'
 import { isSafeHttpUrl } from '../../lib/validators'
 import { MATERIAL_TABS, type Material } from '../../types/academic'
 import { ReportBrokenLinkModal } from './ReportBrokenLinkModal'
@@ -21,7 +21,7 @@ export function MaterialCard({ material, showSubjectLink = false }: MaterialCard
   const bookmarked = isBookmarked(material.id)
   const tabLabel =
     MATERIAL_TABS.find((t) => t.key === material.category)?.shortLabel ?? material.category
-  const dateInfo = formatAdAndBsDate(material.uploaded_at)
+  const dateInfo = formatAdAndBsDateTime(material.uploaded_at)
   const safeHref = isSafeHttpUrl(material.url) ? material.url : '#'
 
   return (
@@ -48,6 +48,7 @@ export function MaterialCard({ material, showSubjectLink = false }: MaterialCard
                 {dateInfo.bsNp}
               </span>{' '}
               · {dateInfo.ad}
+              · {dateInfo.time12}
             </span>
           </div>
 

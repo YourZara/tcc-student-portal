@@ -3,7 +3,7 @@ import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { CardGridSkeleton, EmptyState, ErrorState } from '../../components/ui/States'
 import { useAsyncData } from '../../hooks/useAsyncData'
-import { formatAdAndBsDate } from '../../lib/nepaliDate'
+import { formatAdAndBsDateTime } from '../../lib/nepaliDate'
 import { fetchPublishedNotices } from '../../lib/repository'
 import { usePageSeo } from '../../lib/seo'
 import type { NoticeCategory } from '../../types/academic'
@@ -53,7 +53,7 @@ export function NoticesPage() {
       <div>
         <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[var(--color-accent)]">
           <Bell className="h-3.5 w-3.5" aria-hidden="true" />
-          Campus Bulletins
+          Official Notices
         </span>
         <h1 className="mt-1 text-2xl font-extrabold tracking-tight text-[var(--color-secondary)] sm:text-3xl">
           Official Notices
@@ -128,7 +128,7 @@ export function NoticesPage() {
       ) : (
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
           {filtered.map((notice) => {
-            const dates = formatAdAndBsDate(notice.published_date)
+            const dates = formatAdAndBsDateTime(notice.published_date)
             return (
               <Link
                 key={notice.id}
@@ -160,6 +160,7 @@ export function NoticesPage() {
                         {dates.bsNp}
                       </span>{' '}
                       · {dates.ad}
+                      · {dates.time12}
                     </span>
                   </div>
 

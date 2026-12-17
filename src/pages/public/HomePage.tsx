@@ -3,9 +3,7 @@ import {
   Bell,
   BookOpen,
   Compass,
-  FileText,
   GraduationCap,
-  Pin,
   Search,
   Sparkles,
   Users,
@@ -13,10 +11,8 @@ import {
 } from 'lucide-react'
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { MaterialCard } from '../../components/study/MaterialCard'
 import { CardGridSkeleton, EmptyState, ErrorState } from '../../components/ui/States'
 import { useAsyncData } from '../../hooks/useAsyncData'
-import { formatAdAndBsDate } from '../../lib/nepaliDate'
 import {
   fetchPublishedMaterials,
   fetchPublishedNotices,
@@ -56,16 +52,6 @@ export function HomePage() {
     const featured = subjects.filter((s) => s.is_popular)
     return (featured.length > 0 ? featured : subjects).slice(0, 6)
   }, [subjects])
-
-  const latestUploads = useMemo(
-    () =>
-      [...materials]
-        .sort((a, b) => b.uploaded_at.localeCompare(a.uploaded_at))
-        .slice(0, 4),
-    [materials],
-  )
-
-  const latestNotices = useMemo(() => notices.slice(0, 3), [notices])
 
   const searchResults = useMemo(() => {
     const q = query.trim().toLowerCase()
@@ -448,107 +434,6 @@ export function HomePage() {
               })}
             </div>
           )}
-        </div>
-      </section>
-
-      {/* Latest Uploads & Latest 3 Notices */}
-      <section className="mx-auto max-w-7xl px-4 sm:px-6" aria-label="Latest Uploads and Notices">
-        <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
-          {/* Latest Uploads */}
-          <div className="space-y-4 lg:col-span-7">
-            <div className="flex items-end justify-between gap-3">
-              <div>
-                <span className="text-xs font-bold uppercase tracking-wider text-[var(--color-accent)]">
-                  Recently Added
-                </span>
-                <h2 className="mt-1 text-xl font-extrabold text-[var(--color-secondary)]">
-                  Latest Uploads
-                </h2>
-              </div>
-              <Link
-                to="/dashboard"
-                className="inline-flex items-center gap-1 text-xs font-bold text-[var(--color-primary)] hover:underline"
-              >
-                Explore archive
-                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-              </Link>
-            </div>
-
-            {loading ? (
-              <CardGridSkeleton count={2} />
-            ) : (
-              <div className="grid grid-cols-1 gap-4">
-                {latestUploads.map((mat) => (
-                  <MaterialCard key={mat.id} material={mat} showSubjectLink />
-                ))}
-              </div>
-            )}
-          </div>
-
-          {/* Latest 3 Notices */}
-          <div className="space-y-4 lg:col-span-5">
-            <div className="flex items-end justify-between gap-3">
-              <div>
-                <span className="text-xs font-bold uppercase tracking-wider text-[var(--color-accent)]">
-                  Campus Bulletins
-                </span>
-                <h2 className="mt-1 text-xl font-extrabold text-[var(--color-secondary)]">
-                  Latest 3 Notices
-                </h2>
-              </div>
-              <Link
-                to="/notices"
-                className="inline-flex items-center gap-1 text-xs font-bold text-[var(--color-primary)] hover:underline"
-              >
-                All notices
-                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-              </Link>
-            </div>
-
-            <div className="space-y-3">
-              {latestNotices.map((notice) => {
-                const dateInfo = formatAdAndBsDate(notice.published_date)
-                return (
-                  <Link
-                    key={notice.id}
-                    to={`/notices/${notice.slug}`}
-                    className="academic-card academic-card-interactive block rounded-2xl p-4"
-                  >
-                    <div className="flex flex-wrap items-center justify-between gap-2">
-                      <div className="flex items-center gap-1.5">
-                        <span className="rounded-md bg-[var(--color-primary-soft)] px-2 py-0.5 text-[11px] font-bold text-[var(--color-primary)]">
-                          {notice.category}
-                        </span>
-                        {notice.is_pinned && (
-                          <span className="inline-flex items-center gap-1 rounded-md bg-[var(--color-accent-soft)] px-2 py-0.5 text-[11px] font-bold text-[var(--color-accent)]">
-                            <Pin className="h-3 w-3" aria-hidden="true" />
-                            Pinned
-                          </span>
-                        )}
-                      </div>
-                      <span className="text-[11px] text-[var(--color-text-muted)]">
-                        <span className="font-nepali" lang="ne">
-                          {dateInfo.bsNp}
-                        </span>{' '}
-                        · {dateInfo.ad}
-                      </span>
-                    </div>
-
-                    <h3 className="mt-2.5 text-sm font-bold leading-snug text-[var(--color-text)]">
-                      {notice.title}
-                    </h3>
-                    <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-[var(--color-text-muted)]">
-                      {notice.summary}
-                    </p>
-                    <span className="mt-2.5 inline-flex items-center gap-1 text-xs font-bold text-[var(--color-primary)]">
-                      <FileText className="h-3.5 w-3.5" aria-hidden="true" />
-                      Read notice
-                    </span>
-                  </Link>
-                )
-              })}
-            </div>
-          </div>
         </div>
       </section>
     </div>

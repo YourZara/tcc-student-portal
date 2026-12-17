@@ -3,7 +3,7 @@ import { useMemo, useState } from 'react'
 import { ImageLightbox } from '../../components/ui/ImageLightbox'
 import { CardGridSkeleton, EmptyState, ErrorState } from '../../components/ui/States'
 import { useAsyncData } from '../../hooks/useAsyncData'
-import { formatAdAndBsDate } from '../../lib/nepaliDate'
+import { formatAdAndBsDateTime } from '../../lib/nepaliDate'
 import { fetchPublishedEvents } from '../../lib/repository'
 import { usePageSeo } from '../../lib/seo'
 import type { EventCategory } from '../../types/academic'
@@ -93,7 +93,7 @@ export function EventsPage() {
       ) : (
         <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
           {visible.map((event) => {
-            const dates = formatAdAndBsDate(event.date)
+            const dates = formatAdAndBsDateTime(event.date)
             const hasExactDate = ISO_DATE_PATTERN.test(event.date)
             const eventImages = [
               ...new Set([
@@ -121,6 +121,7 @@ export function EventsPage() {
                           {dates.bsNp}
                         </span>{' '}
                         · {dates.ad}
+                        · {dates.time12}
                       </>
                     ) : (
                       event.date
@@ -141,8 +142,8 @@ export function EventsPage() {
                     <div>
                       <dt className="sr-only">Date</dt>
                       <dd>
-                        {hasExactDate ? dates.ad : event.date}
-                        {event.end_date ? ` – ${formatAdAndBsDate(event.end_date).ad}` : ''}
+                        {hasExactDate ? `${dates.ad} · ${dates.time12}` : event.date}
+                        {event.end_date ? ` – ${formatAdAndBsDateTime(event.end_date).ad} · ${formatAdAndBsDateTime(event.end_date).time12}` : ''}
                       </dd>
                     </div>
                   </div>

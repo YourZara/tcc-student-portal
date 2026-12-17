@@ -165,3 +165,35 @@ export function formatAdAndBsDate(isoDate: string): { ad: string; bsNp: string; 
     bsEn: `${NEPALI_MONTHS_EN[bs.month]} ${bs.date}, ${bs.year} BS`,
   }
 }
+
+/**
+ * Formats an ISO date-time string (YYYY-MM-DDTHH:mm:ss or YYYY-MM-DD) into both AD and BS Nepali text with 12-hour time.
+ * If time is not provided, defaults to 12:00 PM Nepal time.
+ */
+export function formatAdAndBsDateTime(isoDateTime: string): { ad: string; bsNp: string; bsEn: string; time12: string } {
+  // Parse date and time
+  const [datePart, timePart] = isoDateTime.split('T')
+  const [y, m, d] = datePart.split('-').map(Number)
+  if (!y || !m || !d) {
+    return { ad: isoDateTime, bsNp: isoDateTime, bsEn: isoDateTime, time12: '' }
+  }
+  
+  // Parse time if provided, otherwise default to 12:00 PM
+  let hour = 12, minute = 0, second = 0
+  if (timePart) {
+    const timeParts = timePart.split(':')
+    hour = Number(timeParts[0]) || 12
+    minute = Number(timeParts[1]) || 0
+    second = Number(timeParts[2]) || 0
+  }
+  
+  const anchor = new Date(y, m - 1, d, hour, minute, second)
+  const bs = NepaliDate.fromAD(anchor).getBS()
+  
+  return {
+    ad: adShortFormatter.format(anchor),
+    bsNp: `${toDevanagariDigits(bs.year)} ${NEPALI_MONTHS_NP[bs.month]} ${toDevanagariDigits(bs.date)}`,
+    bsEn: `${NEPALI_MONTHS_EN[bs.month]} ${bs.date}, ${bs.year} BS`,
+    time12: time12Formatter.format(anchor),
+  }
+}

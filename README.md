@@ -60,3 +60,4 @@ npm run build    # Type-check (tsc -b) and build production bundle
 npm run preview  # Preview production dist/ locally
 npm test         # Run unit tests (Nepal BS/AD dates & URL/file validators)
 ```
+

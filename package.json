@@ -3,6 +3,28 @@
   "private": true,
   "version": "0.0.0",
   "type": "module",
+  "contributors": [
+    {
+      "name": "Kumar-LLP",
+      "email": "kumarjhaharsh26@gmail.com",
+      "url": "https://github.com/Kumar-LLP"
+    },
+    {
+      "name": "Jagdish Sah",
+      "email": "jagdishsah126@gmail.com",
+      "url": "https://github.com/jagdishsah126"
+    },
+    {
+      "name": "Zara (AI Co-Engineer)",
+      "email": "foreverzaraa@gmail.com",
+      "url": "https://github.com/YourZara"
+    },
+    {
+      "name": "Raj Sharma",
+      "email": "raj18110sharma001@gmail.com",
+      "url": "https://github.com/Raj-Sharma999"
+    }
+  ],
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",

@@ -67,3 +67,9 @@
 | 2026-12-17 | Achievement photo | `public/Event/raj-sharma-campus-top/1118685491112425.jpg` | Download the campus-top congratulations photo into `/Event/raj-sharma-campus-top/` | n/a | n/a |
 | 2026-12-17 | Achievement event | `src/types/academic.ts` | Extend `EventCategory` with Achievement (same line already modified earlier) | +0 | -0 |
 | 2026-12-17 | Achievement event | `src/pages/public/EventsPage.tsx` | Add the Achievement tab and include student achievements in page copy | +1 | -0 |
+
+## 2026-12-17 — Lockfile sync
+
+| Date | Step | File | Purpose | Added | Removed |
+|---|---|---|---|---|---|
+| 2026-12-17 | Lockfile sync | `package-lock.json` | Commit the pending lockfile update that removes stale `libc` metadata from optional platform packages | +0 | -66 |

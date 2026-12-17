@@ -43,26 +43,6 @@ export function ReportBrokenLinkModal({
     e.preventDefault()
     setSubmitting(true)
 
-    const endpoint = import.meta.env.VITE_FORMSPREE_ENDPOINT
-    if (endpoint) {
-      try {
-        await fetch(endpoint, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-          body: JSON.stringify({
-            type: 'Broken Link Report',
-            subject: subjectName,
-            material: itemTitle,
-            url: itemUrl,
-            reason,
-            notes,
-          }),
-        })
-      } catch {
-        // Store locally as fallback below
-      }
-    }
-
     try {
       const existing = JSON.parse(localStorage.getItem('tcc_broken_reports') || '[]')
       existing.unshift({

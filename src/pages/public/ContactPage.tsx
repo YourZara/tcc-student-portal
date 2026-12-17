@@ -53,34 +53,15 @@ export function ContactPage() {
     if (Object.keys(validationErrors).length > 0) return
 
     setSubmitting(true)
-    const endpoint = import.meta.env.VITE_FORMSPREE_ENDPOINT
-
-    try {
-      if (endpoint) {
-        const res = await fetch(endpoint, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-          body: JSON.stringify({ name, email, subject, message, _gotcha: honeypot }),
-        })
-        if (!res.ok) throw new Error('Formspree returned an error')
-        setSubmittedNotice('Your message was sent successfully via Formspree. We will reply soon!')
-      } else {
-        setSubmittedNotice(
-          'Form validated cleanly in sample mode. Connect VITE_FORMSPREE_ENDPOINT in .env to deliver live submissions.',
-        )
-      }
-      setName('')
-      setEmail('')
-      setSubject('')
-      setMessage('')
-      setErrors({})
-    } catch {
-      setSubmitError(
-        `Could not send right now. You can also email us directly at ${SITE_CONTACT_INFO.email}.`,
-      )
-    } finally {
-      setSubmitting(false)
-    }
+    setSubmittedNotice(
+      `Form validated locally. Message delivery is not connected yet — please email us directly at ${SITE_CONTACT_INFO.email}.`,
+    )
+    setName('')
+    setEmail('')
+    setSubject('')
+    setMessage('')
+    setErrors({})
+    setSubmitting(false)
   }
 
   return (
@@ -184,7 +165,6 @@ export function ContactPage() {
           </div>
         </aside>
 
-        {/* Formspree Form Column */}
         <section className="lg:col-span-7" aria-labelledby="contact-form-heading">
           <div className="academic-card rounded-2xl p-6 sm:p-8">
             <h2
@@ -194,7 +174,8 @@ export function ContactPage() {
               Send a Message
             </h2>
             <p className="mt-1 text-xs text-[var(--color-text-muted)]">
-              Protected against automated spam via Formspree honeypot &amp; client-side validation.
+              Validated locally in your browser; delivery will be enabled once the backend is
+              connected.
             </p>
 
             {submittedNotice && (

@@ -116,7 +116,7 @@ export function ResourcePreviewModal({
               </h3>
               <p className="mx-auto mt-1.5 max-w-md text-xs leading-relaxed text-[var(--color-text-muted)]">
                 {isSampleId
-                  ? 'This entry uses a clearly marked sample Google Drive URL. Once real Drive file links (set to "Anyone with the link: Viewer") are added in Admin, the live PDF/document preview renders right here.'
+                  ? 'This entry uses a clearly marked sample Google Drive URL. Once real Drive file links (set to "Anyone with the link: Viewer") are added, the live PDF/document preview renders right here.'
                   : 'This Google Drive item can be opened directly in a new tab using the Open button.'}
               </p>
               {openUrl && (

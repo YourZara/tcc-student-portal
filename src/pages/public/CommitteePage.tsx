@@ -83,7 +83,7 @@ export function CommitteePage() {
       ) : members.length === 0 ? (
         <EmptyState
           title="Committee roster is empty"
-          description="Published executive committee members will appear here once added in Admin."
+          description="Published executive committee members will appear here once added."
         />
       ) : (
         <div className="space-y-10">

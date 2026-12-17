@@ -200,8 +200,8 @@ export function PrivacyPage() {
             servers.
           </li>
           <li>
-            <strong>Contact &amp; Broken-Link Forms:</strong> Information you voluntarily submit via
-            the Contact form is processed by Formspree solely to respond to your inquiry.
+            <strong>Contact &amp; Broken-Link Forms:</strong> Message delivery is not connected yet;
+            no form data leaves your browser at this time.
           </li>
           <li>
             <strong>Committee Member Contacts:</strong> Email addresses and phone numbers on the

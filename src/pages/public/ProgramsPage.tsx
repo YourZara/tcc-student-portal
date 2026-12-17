@@ -168,7 +168,7 @@ export function ProgramsPage() {
                           </p>
                           {semSubs.length === 0 ? (
                             <p className="mt-1.5 text-xs text-[var(--color-text-muted)]">
-                              Subjects can be added from Admin.
+                              Subjects will be added as content is published.
                             </p>
                           ) : (
                             <ul className="mt-2 space-y-1.5">

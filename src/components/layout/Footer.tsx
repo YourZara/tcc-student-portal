@@ -1,5 +1,6 @@
-import { ExternalLink, Mail, MapPin, Phone } from 'lucide-react'
+import { ExternalLink, Mail, MapPin, MessageCircle } from 'lucide-react'
 import { Link } from 'react-router-dom'
+import { SITE_CONTACT_INFO } from '../../data/sampleData'
 
 const CURRENT_YEAR = new Date().getFullYear()
 
@@ -117,7 +118,7 @@ export function Footer() {
             </ul>
           </div>
 
-          {/* Campus Contact (Sample marked until finalized) */}
+          {/* Campus Contact */}
           <div>
             <h2 className="text-xs font-bold uppercase tracking-wider text-[var(--color-secondary)]">
               Campus Desk
@@ -125,24 +126,34 @@ export function Footer() {
             <ul className="mt-3.5 space-y-2.5 text-sm text-[var(--color-text-muted)]">
               <li className="flex items-start gap-2">
                 <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[var(--color-accent)]" aria-hidden="true" />
-                <span>IOE Pashchimanchal Campus, Lamachaur, Pokhara-16</span>
+                <span>{SITE_CONTACT_INFO.address}</span>
               </li>
               <li className="flex items-center gap-2">
                 <Mail className="h-4 w-4 shrink-0 text-[var(--color-accent)]" aria-hidden="true" />
                 <a
-                  href="mailto:tcc.ioewrc.sample@example.edu.np"
+                  href={`mailto:${SITE_CONTACT_INFO.email}`}
                   className="truncate hover:text-[var(--color-primary)]"
                 >
-                  tcc.ioewrc.sample@example.edu.np
+                  {SITE_CONTACT_INFO.email}
                 </a>
               </li>
               <li className="flex items-center gap-2">
-                <Phone className="h-4 w-4 shrink-0 text-[var(--color-accent)]" aria-hidden="true" />
-                <span>+977-61-000000 (Sample)</span>
+                <MessageCircle
+                  className="h-4 w-4 shrink-0 text-[var(--color-accent)]"
+                  aria-hidden="true"
+                />
+                <a
+                  href={SITE_CONTACT_INFO.facebookUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="truncate hover:text-[var(--color-primary)]"
+                >
+                  Facebook Page
+                </a>
               </li>
               <li>
                 <a
-                  href="https://maps.google.com/?q=IOE+Pashchimanchal+Campus+Lamachaur+Pokhara"
+                  href={SITE_CONTACT_INFO.mapsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--color-primary)] hover:underline"

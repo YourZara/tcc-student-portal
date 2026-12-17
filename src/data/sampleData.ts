@@ -1,3 +1,4 @@
+import committeeData from '../../committee.json'
 import programCatalog from '../../program.json'
 import type {
   CommitteeMember,
@@ -9,18 +10,19 @@ import type {
 } from '../types/academic'
 
 export const SITE_CONTACT_INFO = {
-  isSample: true,
+  isSample: false,
   portalName: 'TCC Academic Hub',
   organizationName: 'Terai Creative Committee',
   institutionName: 'IOE Pashchimanchal Campus (WRC), Lamachaur, Pokhara-16',
-  address: 'Room 104, Student Activity Wing, IOE Pashchimanchal Campus, Lamachaur, Pokhara-16, Kaski',
-  email: 'tcc.ioewrc.sample@example.edu.np',
-  phone: '+977-61-000000',
+  address: 'IOE Pashchimanchal Campus, Lamachaur, Pokhara-16, Kaski, Nepal',
+  email: 'tcc.ioewrc@gmail.com',
+  facebookUrl: 'https://www.facebook.com/profile.php?id=100089129521114',
   mapsUrl: 'https://maps.google.com/?q=IOE+Pashchimanchal+Campus+Lamachaur+Pokhara',
   socials: [
-    { label: 'Facebook Page', url: 'https://www.facebook.com/' },
-    { label: 'YouTube Channel', url: 'https://www.youtube.com/' },
-    { label: 'GitHub Organization', url: 'https://github.com/' },
+    {
+      label: 'Facebook Page',
+      url: 'https://www.facebook.com/profile.php?id=100089129521114',
+    },
   ],
 } as const
 
@@ -426,104 +428,24 @@ export const SAMPLE_GALLERY: GalleryItem[] = [
   },
 ]
 
-export const SAMPLE_COMMITTEE: CommitteeMember[] = [
-  {
-    id: 'com-1',
-    name: '[SAMPLE] Aarav Kumar Yadav',
-    role_title: 'President',
-    role_group: 'President',
-    term: '2082–2083 BS',
-    message:
-      'Our commitment since 2059 BS is simple: every student at Lamachaur deserves free, well-structured notes and mentorship regardless of background.',
-    email: 'president.sample@example.edu.np',
-    phone: '+977-9800000001',
-    show_contact: true,
-    sort_order: 1,
-    is_published: true,
-    is_sample: true,
-  },
-  {
-    id: 'com-2',
-    name: '[SAMPLE] Priya Kumari Sah',
-    role_title: 'Vice President',
-    role_group: 'Vice President',
-    term: '2082–2083 BS',
-    message:
-      'Focused on expanding study groups, women-in-engineering workshops, and timely exam preparation sessions.',
-    email: 'vp.sample@example.edu.np',
-    phone: '+977-9800000002',
-    show_contact: true,
-    sort_order: 2,
-    is_published: true,
-    is_sample: true,
-  },
-  {
-    id: 'com-3',
-    name: '[SAMPLE] Roshan Mandal',
-    role_title: 'General Secretary',
-    role_group: 'Secretary',
-    term: '2082–2083 BS',
-    message:
-      'Coordinating official campus notices, academic drives, and transparent documentation across all faculties.',
-    email: 'secretary.sample@example.edu.np',
-    phone: '+977-9800000003',
-    show_contact: true,
-    sort_order: 3,
-    is_published: true,
-    is_sample: true,
-  },
-  {
-    id: 'com-4',
-    name: '[SAMPLE] Sneha Jha',
-    role_title: 'Treasurer',
-    role_group: 'Treasurer',
-    term: '2082–2083 BS',
-    message:
-      'Managing Book Bank scholarships, workshop budgets, and transparent annual committee audits.',
-    email: 'treasurer.sample@example.edu.np',
-    show_contact: false,
-    sort_order: 4,
-    is_published: true,
-    is_sample: true,
-  },
-  {
-    id: 'com-5',
-    name: '[SAMPLE] Bikash Thakur',
-    role_title: 'Executive Member (Civil)',
-    role_group: 'Members',
-    term: '2082–2083 BS',
-    message: 'Curating Civil Engineering lab manuals, surveying sheets, and old question solutions.',
-    email: 'member1.sample@example.edu.np',
-    show_contact: true,
-    sort_order: 5,
-    is_published: true,
-    is_sample: true,
-  },
-  {
-    id: 'com-6',
-    name: '[SAMPLE] Anjali Kushwaha',
-    role_title: 'Executive Member (Electronics)',
-    role_group: 'Members',
-    term: '2082–2083 BS',
-    message: 'Supporting BEI/BEL students with digital logic tutorials and practical viva guides.',
-    show_contact: false,
-    sort_order: 6,
-    is_published: true,
-    is_sample: true,
-  },
-  {
-    id: 'com-7',
-    name: '[SAMPLE] Dipendra Chaudhary',
-    role_title: 'Technical & Archive Coordinator',
-    role_group: 'Other Roles',
-    term: '2082–2083 BS',
-    message:
-      'Maintaining the Google Drive study archive, verifying broken links, and organizing YouTube playlists.',
-    email: 'tech.sample@example.edu.np',
-    phone: '+977-9800000007',
-    show_contact: true,
-    sort_order: 7,
-    is_published: true,
-    is_sample: true,
-  },
-]
+interface CommitteeEntry {
+  id: string
+  name: string
+  role_title: string
+  role_group: CommitteeMember['role_group']
+  batch: string
+  message?: string
+  photo_url?: string
+  email?: string
+  phone?: string
+  show_contact: boolean
+  sort_order: number
+  is_published: boolean
+}
+
+export const COMMITTEE_MEMBERS: CommitteeMember[] = (committeeData.members as CommitteeEntry[]).map(
+  (member) => ({
+    ...member,
+    message: member.message ?? '',
+  }),
+)

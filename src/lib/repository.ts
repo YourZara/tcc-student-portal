@@ -1,7 +1,7 @@
 import {
   CATALOG_PROGRAMS,
   CATALOG_SUBJECTS,
-  SAMPLE_COMMITTEE,
+  COMMITTEE_MEMBERS,
   SAMPLE_GALLERY,
   SAMPLE_MATERIALS,
   SAMPLE_NOTICES,
@@ -53,7 +53,7 @@ export async function fetchPublishedGallery(): Promise<GalleryItem[]> {
 }
 
 export async function fetchPublishedCommittee(): Promise<CommitteeMember[]> {
-  return [...SAMPLE_COMMITTEE]
+  return [...COMMITTEE_MEMBERS]
     .filter((c) => c.is_published)
     .sort((a, b) => a.sort_order - b.sort_order)
 }

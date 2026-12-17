@@ -42,7 +42,7 @@ function CopyButton({ value, label }: { value: string; label: string }) {
 }
 
 function getInitials(name: string): string {
-  const clean = name.replace(/^\[SAMPLE\]\s*/i, '').trim()
+  const clean = name.trim()
   const parts = clean.split(/\s+/).filter(Boolean)
   return ((parts[0]?.[0] ?? '') + (parts[parts.length - 1]?.[0] ?? '')).toUpperCase() || 'TC'
 }
@@ -65,7 +65,7 @@ export function CommitteePage() {
       <div>
         <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[var(--color-accent)]">
           <Users className="h-3.5 w-3.5" aria-hidden="true" />
-          Executive Leadership · Sample Directory
+          Executive Leadership · 25th Executive Committee
         </span>
         <h1 className="mt-1 text-2xl font-extrabold tracking-tight text-[var(--color-secondary)] sm:text-3xl">
           Our Committee
@@ -137,7 +137,7 @@ export function CommitteePage() {
                               {member.name}
                             </h3>
                             <p className="text-xs font-medium text-[var(--color-text-muted)]">
-                              Term: {member.term}
+                              Batch: {member.batch}
                             </p>
                           </div>
                         </div>

@@ -167,7 +167,7 @@ export interface CommitteeMember {
   name: string
   role_title: string
   role_group: CommitteeRoleGroup
-  term: string
+  batch: string
   message: string
   photo_url?: string
   email?: string

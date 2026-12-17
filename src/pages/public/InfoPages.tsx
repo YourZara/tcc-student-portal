@@ -200,8 +200,10 @@ export function PrivacyPage() {
             servers.
           </li>
           <li>
-            <strong>Contact &amp; Broken-Link Forms:</strong> Message delivery is not connected yet;
-            no form data leaves your browser at this time.
+            <strong>Contact &amp; Broken-Link Forms:</strong> The contact form opens a ready-to-send
+            email draft addressed to tcc.ioewrc@gmail.com and copies it to your clipboard; nothing
+            is submitted to our servers. A message is only sent when you send that email from your
+            own mail app.
           </li>
           <li>
             <strong>Committee Member Contacts:</strong> Email addresses and phone numbers on the

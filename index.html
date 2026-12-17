@@ -34,8 +34,7 @@
       (function () {
         try {
           var saved = localStorage.getItem('tcc_theme');
-          var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-          var theme = saved === 'light' || saved === 'dark' ? saved : prefersDark ? 'dark' : 'light';
+          var theme = saved === 'light' || saved === 'dark' ? saved : 'light';
           document.documentElement.setAttribute('data-theme', theme);
           document.documentElement.style.colorScheme = theme;
         } catch (e) {}

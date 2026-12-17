@@ -112,29 +112,3 @@
   --shadow-lg: 0 20px 44px -10px rgba(0, 0, 0, 0.6);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme='light']) {
-    color-scheme: dark;
-    --color-primary: var(--color-primary-dark);
-    --color-primary-hover: var(--color-primary-hover-dark);
-    --color-primary-soft: var(--color-primary-soft-dark);
-    --color-secondary: var(--color-secondary-dark);
-    --color-topbar-bg: var(--color-topbar-bg-dark);
-  --color-topbar-bg: var(--color-topbar-bg-dark);
-    --color-accent: var(--color-accent-dark);
-    --color-accent-border: var(--color-accent-border-dark);
-    --color-accent-soft: var(--color-accent-soft-dark);
-    --color-bg: var(--color-bg-dark);
-    --color-surface: var(--color-surface-dark);
-    --color-surface-elevated: var(--color-surface-elevated-dark);
-    --color-border: var(--color-border-dark);
-    --color-text: var(--color-text-dark);
-    --color-text-muted: var(--color-text-muted-dark);
-    --color-success: var(--color-success-dark);
-    --color-success-soft: var(--color-success-soft-dark);
-    --color-warning: var(--color-warning-dark);
-    --color-warning-soft: var(--color-warning-soft-dark);
-    --color-error: var(--color-error-dark);
-    --color-error-soft: var(--color-error-soft-dark);
-  }
-}

@@ -15,6 +15,9 @@ dist-ssr
 .env.*
 !.env.example
 
+# Internal planning doc
+algo.md
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json

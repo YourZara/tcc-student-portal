@@ -11,7 +11,7 @@ function getSystemTheme(): ResolvedTheme {
 }
 
 function getInitialPreference(): ThemePreference {
-  if (typeof window === 'undefined') return 'system'
+  if (typeof window === 'undefined') return 'light'
   try {
     const saved = localStorage.getItem(STORAGE_KEY)
     if (saved === 'light' || saved === 'dark' || saved === 'system') {
@@ -20,7 +20,7 @@ function getInitialPreference(): ThemePreference {
   } catch {
     // Ignore storage access errors
   }
-  return 'system'
+  return 'light'
 }
 
 function applyThemeToDocument(resolved: ResolvedTheme, preference: ThemePreference) {

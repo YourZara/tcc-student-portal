@@ -1,5 +1,4 @@
-import { BookOpen, ChevronDown, HelpCircle, Scale, Shield, Users } from 'lucide-react'
-import { useState } from 'react'
+import { BookOpen, Scale, Shield, Users } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { SITE_CONTACT_INFO } from '../../data/sampleData'
 import { usePageSeo } from '../../lib/seo'
@@ -87,88 +86,6 @@ export function AboutPage() {
           </Link>
         </div>
       </section>
-    </div>
-  )
-}
-
-const FAQ_ITEMS = [
-  {
-    q: 'Do students need to create an account or log in?',
-    a: 'No. All study materials, notices, programs, events, and committee pages are completely open without student login.',
-  },
-  {
-    q: 'How do browser bookmarks work without an account?',
-    a: 'Clicking Save on any note, textbook, or video course stores that bookmark in your current browser (localStorage). Click the Bookmarks button in the top header anytime to open or manage your saved list.',
-  },
-  {
-    q: 'Why does a Google Drive preview say "Request Access" or fail to load?',
-    a: 'If an uploaded Drive file is not set to "Anyone with the link: Viewer", Google Drive blocks previewing. Click the Report button on that card so our committee admins can fix the permission right away.',
-  },
-  {
-    q: 'How can I contribute my notes, lab reports, or project samples?',
-    a: 'Reach out via the Contact page with a Google Drive link (set to "Anyone with the link: Viewer") and mention the Level, Faculty, Semester, and Subject.',
-  },
-  {
-    q: 'Are the Nepali Bikram Sambat date and clock based on my phone timezone?',
-    a: 'No — the header clock and AD/BS calendar are locked to Nepal Standard Time (Asia/Kathmandu), so dates always reflect campus time in Pokhara regardless of where you open the site.',
-  },
-] as const
-
-export function HelpPage() {
-  const [openIndex, setOpenIndex] = useState<number | null>(0)
-
-  usePageSeo({
-    title: 'Help & FAQ',
-    description:
-      'Frequently asked questions on previewing Google Drive notes, saving bookmarks, and reporting broken links.',
-  })
-
-  return (
-    <div className="mx-auto max-w-4xl space-y-6 px-4 py-8 sm:px-6">
-      <div>
-        <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[var(--color-accent)]">
-          <HelpCircle className="h-3.5 w-3.5" aria-hidden="true" />
-          Student Guide
-        </span>
-        <h1 className="mt-1 text-2xl font-extrabold tracking-tight text-[var(--color-secondary)] sm:text-3xl">
-          Help &amp; Frequently Asked Questions
-        </h1>
-      </div>
-
-      <div className="space-y-3">
-        {FAQ_ITEMS.map((item, idx) => {
-          const isOpen = openIndex === idx
-          return (
-            <div key={item.q} className="academic-card overflow-hidden rounded-2xl">
-              <h2 className="m-0">
-                <button
-                  type="button"
-                  aria-expanded={isOpen}
-                  aria-controls={`faq-panel-${idx}`}
-                  onClick={() => setOpenIndex(isOpen ? null : idx)}
-                  className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left text-sm font-bold text-[var(--color-text)] hover:bg-[var(--color-bg)] sm:text-base"
-                >
-                  <span>{item.q}</span>
-                  <ChevronDown
-                    className={`h-4 w-4 shrink-0 text-[var(--color-primary)] transition-transform ${
-                      isOpen ? 'rotate-180' : ''
-                    }`}
-                    aria-hidden="true"
-                  />
-                </button>
-              </h2>
-              {isOpen && (
-                <div
-                  id={`faq-panel-${idx}`}
-                  className="border-t border-[var(--color-border)] bg-[var(--color-bg)] px-5 py-4 text-sm leading-relaxed text-[var(--color-text-muted)]"
-                >
-                  {item.a}
-                </div>
-              )}
-            </div>
-          )
-        })}
-      </div>
     </div>
   )
 }

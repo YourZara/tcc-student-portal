@@ -7,10 +7,10 @@ import { ContactPage } from './pages/public/ContactPage'
 import { DashboardPage } from './pages/public/DashboardPage'
 import { EventsPage } from './pages/public/EventsPage'
 import { HomePage } from './pages/public/HomePage'
+import { HelpPage } from './pages/public/HelpPage'
 import {
   AboutPage,
   CopyrightPage,
-  HelpPage,
   PrivacyPage,
   TermsPage,
 } from './pages/public/InfoPages'

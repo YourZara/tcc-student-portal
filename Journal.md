@@ -87,3 +87,10 @@
 |---|---|---|---|---|---|
 | 2026-12-17 | Committee contact | `committee.json` | Add Shivam Patel's phone `+977-9866127778` and make his contact visible | +2 | -1 |
 | 2026-12-17 | Committee contact | `AGENTS.md` | Sync the committee phone count to 11 of 11 and update Shivam's contact row | +2 | -2 |
+
+## 2026-12-17 — Sarswati Puja 2082 cultural event
+
+| Date | Step | File | Purpose | Added | Removed |
+|---|---|---|---|---|---|
+| 2026-12-17 | Cultural event | `events.json` | Add Sarswati Puja 2082 under Cultural with translated caption, campus venue, and 14 local photo references | +35 | -1 |
+| 2026-12-17 | Cultural photos | `public/Event/sarswati-puja-2082/*.jpg` | Download 14 puja and Prasad preparation JPEGs into `/Event/sarswati-puja-2082/` | n/a | n/a |

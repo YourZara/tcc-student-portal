@@ -9,7 +9,7 @@
       "https://www.facebook.com/share/p/1G5cHCAVaw/"
     ],
     "updated_at": "2026-12-17",
-    "events_count": 3
+    "events_count": 4
   },
   "events": [
     {
@@ -81,6 +81,40 @@
       "image_folder": "/Event/raj-sharma-campus-top",
       "images": [
         "1118685491112425.jpg"
+      ],
+      "is_published": true
+    },
+    {
+      "id": "sarswati-puja-2082",
+      "slug": "sarswati-puja-2082",
+      "title": "Sarswati Puja 2082",
+      "category": "Cultural",
+      "date": "2082",
+      "venue": "IOE Pashchimanchal Campus, Lamachaur, Pokhara-16",
+      "summary": "TCC observed Sarswati Puja with devotion at IOE Pashchimanchal Campus, wishing students, teachers, and well-wishers knowledge, success, and light.",
+      "description": [
+        "Organized by Terai Creative Committee (TCC), the sacred puja of Goddess Saraswati—the deity of knowledge, wisdom, and creativity—was observed with faith and devotion.",
+        "Heartfelt greetings on this auspicious occasion to all students, teachers, and well-wishers.",
+        "May Goddess Saraswati's grace fill everyone's life with knowledge, success, and light.",
+        "Jai Saraswati Mata 🙏🤍",
+        "Special Prasad \"Buniya\" was prepared at IOE Pashchimanchal Campus for the grand Saraswati Puja."
+      ],
+      "image_folder": "/Event/sarswati-puja-2082",
+      "images": [
+        "934856436161999.jpg",
+        "934856472828662.jpg",
+        "934856512828658.jpg",
+        "934856552828654.jpg",
+        "934856612828648.jpg",
+        "934856672828642.jpg",
+        "934856726161970.jpg",
+        "934856826161960.jpg",
+        "934856876161955.jpg",
+        "934450462869263.jpg",
+        "934450676202575.jpg",
+        "934450842869225.jpg",
+        "934450952869214.jpg",
+        "934451432869166.jpg"
       ],
       "is_published": true
     }

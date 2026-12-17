@@ -101,3 +101,11 @@
 |---|---|---|---|---|---|
 | 2026-12-17 | Competition event | `events.json` | Add TCC Sketch Competition 2082 under Competition with 17 local photo references and bump `events_count` to 5 | +35 | -1 |
 | 2026-12-17 | Competition photos | `public/Event/sketch-competition-2082/*.jpg` | Download 17 full-resolution JPEGs into `/Event/sketch-competition-2082/` (thumbnail parameter removed from source URLs) | n/a | n/a |
+
+## 2026-12-17 — Help center redesign
+
+| Date | Step | File | Purpose | Added | Removed |
+|---|---|---|---|---|---|
+| 2026-12-17 | Help redesign | `src/pages/public/HelpPage.tsx` | Replace the five-question accordion with a searchable, categorized help center with quick links, expand/collapse controls, empty state, and contact CTA | +401 | -0 |
+| 2026-12-17 | Help redesign | `src/pages/public/InfoPages.tsx` | Remove the old help accordion and unused FAQ data/imports from the shared info pages file | +1 | -84 |
+| 2026-12-17 | Help redesign | `src/App.tsx` | Route `/help` to the dedicated redesigned help page | +1 | -1 |

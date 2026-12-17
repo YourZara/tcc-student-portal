@@ -1,0 +1,872 @@
+{
+  "meta": {
+    "source": "https://ioe.tu.edu.np/pages/bachelor-2594",
+    "updated_at": "2026-12-17",
+    "filled_programs": [
+      "BCE",
+      "BCT"
+    ],
+    "pending_programs": [
+      "BEI",
+      "BGE",
+      "BME",
+      "BEL"
+    ],
+    "note": "Official IOE bachelor curriculum catalog. Subjects for BCE and BCT are transcribed from their IOE curriculum pages; remaining programs have empty subject lists pending transcription."
+  },
+  "programs": [
+    {
+      "id": "prog-bce",
+      "short_code": "BCE",
+      "slug": "bachelor-in-civil-engineering",
+      "name": "Bachelor in Civil Engineering (BCE)",
+      "faculty": "Civil Engineering",
+      "level": "Bachelor (B.E.)",
+      "duration": "4 Years (8 Semesters)",
+      "total_semesters": 8,
+      "eligibility": "10+2 Science / Diploma in Engineering with IOE Entrance pass",
+      "description": "Covers structural analysis, fluid mechanics, geotechnical engineering, surveying, transportation, and hydropower systems.",
+      "source_url": "https://ioe.tu.edu.np/pages/civil-engineering-curriculum-structure-2583",
+      "subjects": [
+        {
+          "id": "bce-ensh101",
+          "slug": "bce-engineering-mathematics-i-ensh101",
+          "code": "ENSH 101",
+          "name": "Engineering Mathematics I",
+          "semester": 1,
+          "credits": 3
+        },
+        {
+          "id": "bce-ensh103",
+          "slug": "bce-engineering-chemistry-ensh103",
+          "code": "ENSH 103",
+          "name": "Engineering Chemistry",
+          "semester": 1,
+          "credits": 3
+        },
+        {
+          "id": "bce-enct101",
+          "slug": "bce-computer-programming-enct101",
+          "code": "ENCT 101",
+          "name": "Computer Programming",
+          "semester": 1,
+          "credits": 3
+        },
+        {
+          "id": "bce-enee103",
+          "slug": "bce-basic-electrical-and-electronics-engineering-enee103",
+          "code": "ENEE 103",
+          "name": "Basic Electrical and Electronics Engineering",
+          "semester": 1,
+          "credits": 3
+        },
+        {
+          "id": "bce-ence101",
+          "slug": "bce-engineering-mechanics-ence101",
+          "code": "ENCE 101",
+          "name": "Engineering Mechanics",
+          "semester": 1,
+          "credits": 4
+        },
+        {
+          "id": "bce-ence102",
+          "slug": "bce-engineering-geology-i-ence102",
+          "code": "ENCE 102",
+          "name": "Engineering Geology I",
+          "semester": 1,
+          "credits": 2
+        },
+        {
+          "id": "bce-ence103",
+          "slug": "bce-civil-engineering-materials-ence103",
+          "code": "ENCE 103",
+          "name": "Civil Engineering Materials",
+          "semester": 1,
+          "credits": 2
+        },
+        {
+          "id": "bce-ensh151",
+          "slug": "bce-engineering-mathematics-ii-ensh151",
+          "code": "ENSH 151",
+          "name": "Engineering Mathematics II",
+          "semester": 2,
+          "credits": 3
+        },
+        {
+          "id": "bce-ensh152",
+          "slug": "bce-engineering-physics-ensh152",
+          "code": "ENSH 152",
+          "name": "Engineering Physics",
+          "semester": 2,
+          "credits": 4
+        },
+        {
+          "id": "bce-enme158",
+          "slug": "bce-engineering-drawing-enme158",
+          "code": "ENME 158",
+          "name": "Engineering Drawing",
+          "semester": 2,
+          "credits": 2
+        },
+        {
+          "id": "bce-ence151",
+          "slug": "bce-strength-of-materials-ence151",
+          "code": "ENCE 151",
+          "name": "Strength of Materials",
+          "semester": 2,
+          "credits": 3
+        },
+        {
+          "id": "bce-ence152",
+          "slug": "bce-engineering-geology-ii-ence152",
+          "code": "ENCE 152",
+          "name": "Engineering Geology II",
+          "semester": 2,
+          "credits": 2
+        },
+        {
+          "id": "bce-ence153",
+          "slug": "bce-engineering-survey-i-ence153",
+          "code": "ENCE 153",
+          "name": "Engineering Survey I",
+          "semester": 2,
+          "credits": 3
+        },
+        {
+          "id": "bce-ensh201",
+          "slug": "bce-engineering-mathematics-iii-ensh201",
+          "code": "ENSH 201",
+          "name": "Engineering Mathematics III",
+          "semester": 3,
+          "credits": 3
+        },
+        {
+          "id": "bce-ensh202",
+          "slug": "bce-numerical-methods-ensh202",
+          "code": "ENSH 202",
+          "name": "Numerical Methods",
+          "semester": 3,
+          "credits": 3
+        },
+        {
+          "id": "bce-ence201",
+          "slug": "bce-fluid-mechanics-ence201",
+          "code": "ENCE 201",
+          "name": "Fluid Mechanics",
+          "semester": 3,
+          "credits": 4
+        },
+        {
+          "id": "bce-ence202",
+          "slug": "bce-theory-of-structures-i-ence202",
+          "code": "ENCE 202",
+          "name": "Theory of Structures I",
+          "semester": 3,
+          "credits": 3
+        },
+        {
+          "id": "bce-ence203",
+          "slug": "bce-engineering-survey-ii-ence203",
+          "code": "ENCE 203",
+          "name": "Engineering Survey II",
+          "semester": 3,
+          "credits": 3
+        },
+        {
+          "id": "bce-ence204",
+          "slug": "bce-computer-aided-civil-drawing-ence204",
+          "code": "ENCE 204",
+          "name": "Computer Aided Civil Drawing",
+          "semester": 3,
+          "credits": 2
+        },
+        {
+          "id": "bce-ence205",
+          "slug": "bce-concrete-technology-ence205",
+          "code": "ENCE 205",
+          "name": "Concrete Technology",
+          "semester": 3,
+          "credits": 2
+        },
+        {
+          "id": "bce-ensh251",
+          "slug": "bce-communication-english-ensh251",
+          "code": "ENSH 251",
+          "name": "Communication English",
+          "semester": 4,
+          "credits": 3
+        },
+        {
+          "id": "bce-ensh253",
+          "slug": "bce-probability-and-statistics-ensh253",
+          "code": "ENSH 253",
+          "name": "Probability and Statistics",
+          "semester": 4,
+          "credits": 3
+        },
+        {
+          "id": "bce-ence251",
+          "slug": "bce-hydraulics-ence251",
+          "code": "ENCE 251",
+          "name": "Hydraulics",
+          "semester": 4,
+          "credits": 4
+        },
+        {
+          "id": "bce-ence252",
+          "slug": "bce-theory-of-structures-ii-ence252",
+          "code": "ENCE 252",
+          "name": "Theory of Structures II",
+          "semester": 4,
+          "credits": 4
+        },
+        {
+          "id": "bce-ence253",
+          "slug": "bce-soil-mechanics-ence253",
+          "code": "ENCE 253",
+          "name": "Soil Mechanics",
+          "semester": 4,
+          "credits": 4
+        },
+        {
+          "id": "bce-ence254",
+          "slug": "bce-water-supply-engineering-ence254",
+          "code": "ENCE 254",
+          "name": "Water Supply Engineering",
+          "semester": 4,
+          "credits": 3
+        },
+        {
+          "id": "bce-ence255",
+          "slug": "bce-building-technology-ence255",
+          "code": "ENCE 255",
+          "name": "Building Technology",
+          "semester": 4,
+          "credits": 2
+        },
+        {
+          "id": "bce-ence256",
+          "slug": "bce-survey-camp-ence256",
+          "code": "ENCE 256",
+          "name": "Survey Camp",
+          "semester": 4,
+          "credits": 2
+        },
+        {
+          "id": "bce-ence301",
+          "slug": "bce-design-of-timber-and-masonry-structures-ence301",
+          "code": "ENCE 301",
+          "name": "Design of Timber and Masonry Structures",
+          "semester": 5,
+          "credits": 3
+        },
+        {
+          "id": "bce-ence302",
+          "slug": "bce-foundation-engineering-ence302",
+          "code": "ENCE 302",
+          "name": "Foundation Engineering",
+          "semester": 5,
+          "credits": 3
+        },
+        {
+          "id": "bce-ence303",
+          "slug": "bce-design-of-steel-structures-ence303",
+          "code": "ENCE 303",
+          "name": "Design of Steel Structures",
+          "semester": 5,
+          "credits": 3
+        },
+        {
+          "id": "bce-ence304",
+          "slug": "bce-transportation-engineering-i-ence304",
+          "code": "ENCE 304",
+          "name": "Transportation Engineering I",
+          "semester": 5,
+          "credits": 3
+        },
+        {
+          "id": "bce-ence305",
+          "slug": "bce-sanitary-engineering-ence305",
+          "code": "ENCE 305",
+          "name": "Sanitary Engineering",
+          "semester": 5,
+          "credits": 3
+        },
+        {
+          "id": "bce-ence306",
+          "slug": "bce-engineering-hydrology-ence306",
+          "code": "ENCE 306",
+          "name": "Engineering Hydrology",
+          "semester": 5,
+          "credits": 3
+        },
+        {
+          "id": "bce-ence307",
+          "slug": "bce-engineering-economics-ence307",
+          "code": "ENCE 307",
+          "name": "Engineering Economics",
+          "semester": 5,
+          "credits": 3
+        },
+        {
+          "id": "bce-ence351",
+          "slug": "bce-estimating-and-costing-ence351",
+          "code": "ENCE 351",
+          "name": "Estimating and Costing",
+          "semester": 6,
+          "credits": 3
+        },
+        {
+          "id": "bce-ence352",
+          "slug": "bce-design-of-rcc-structures-ence352",
+          "code": "ENCE 352",
+          "name": "Design of RCC Structures",
+          "semester": 6,
+          "credits": 4
+        },
+        {
+          "id": "bce-ence353",
+          "slug": "bce-transportation-engineering-ii-ence353",
+          "code": "ENCE 353",
+          "name": "Transportation Engineering II",
+          "semester": 6,
+          "credits": 3
+        },
+        {
+          "id": "bce-ence354",
+          "slug": "bce-irrigation-and-drainage-engineering-ence354",
+          "code": "ENCE 354",
+          "name": "Irrigation and Drainage Engineering",
+          "semester": 6,
+          "credits": 4
+        },
+        {
+          "id": "bce-ence355",
+          "slug": "bce-professional-and-social-engineering-ence355",
+          "code": "ENCE 355",
+          "name": "Professional and Social Engineering",
+          "semester": 6,
+          "credits": 3
+        },
+        {
+          "id": "bce-ence365-389",
+          "slug": "bce-elective-i-ence365-389",
+          "code": "ENCE 365-389",
+          "name": "Elective I",
+          "semester": 6,
+          "credits": 3,
+          "is_elective": true
+        },
+        {
+          "id": "bce-ence401",
+          "slug": "bce-operations-research-ence401",
+          "code": "ENCE 401",
+          "name": "Operations Research",
+          "semester": 7,
+          "credits": 2
+        },
+        {
+          "id": "bce-ence402",
+          "slug": "bce-project-and-construction-engineering-ence402",
+          "code": "ENCE 402",
+          "name": "Project and Construction Engineering",
+          "semester": 7,
+          "credits": 4
+        },
+        {
+          "id": "bce-ence403",
+          "slug": "bce-hydropower-engineering-ence403",
+          "code": "ENCE 403",
+          "name": "Hydropower Engineering",
+          "semester": 7,
+          "credits": 4
+        },
+        {
+          "id": "bce-ence411-434",
+          "slug": "bce-elective-ii-ence411-434",
+          "code": "ENCE 411-434",
+          "name": "Elective II",
+          "semester": 7,
+          "credits": 3,
+          "is_elective": true
+        },
+        {
+          "id": "bce-ence435-449",
+          "slug": "bce-elective-iii-ence435-449",
+          "code": "ENCE 435-449",
+          "name": "Elective III",
+          "semester": 7,
+          "credits": 3,
+          "is_elective": true
+        },
+        {
+          "id": "bce-ence404",
+          "slug": "bce-project-i-ence404",
+          "code": "ENCE 404",
+          "name": "Project I",
+          "semester": 7,
+          "credits": 2
+        },
+        {
+          "id": "bce-ence461",
+          "slug": "bce-project-ii-ence461",
+          "code": "ENCE 461",
+          "name": "Project II",
+          "semester": 8,
+          "credits": 4
+        },
+        {
+          "id": "bce-ence462",
+          "slug": "bce-internship-ence462",
+          "code": "ENCE 462",
+          "name": "Internship",
+          "semester": 8,
+          "credits": 6
+        }
+      ]
+    },
+    {
+      "id": "prog-bct",
+      "short_code": "BCT",
+      "slug": "bachelor-in-computer-engineering",
+      "name": "Bachelor in Computer Engineering (BCT)",
+      "faculty": "Computer Engineering",
+      "level": "Bachelor (B.E.)",
+      "duration": "4 Years (8 Semesters)",
+      "total_semesters": 8,
+      "eligibility": "10+2 Science / Diploma in Engineering with IOE Entrance pass",
+      "description": "Focuses on algorithms, computer architecture, operating systems, software engineering, networking, and embedded computing.",
+      "source_url": "https://ioe.tu.edu.np/pages/computer-engineering-curriculum-structure-2635",
+      "subjects": [
+        {
+          "id": "bct-ensh101",
+          "slug": "bct-engineering-mathematics-i-ensh101",
+          "code": "ENSH 101",
+          "name": "Engineering Mathematics I",
+          "semester": 1,
+          "credits": 3
+        },
+        {
+          "id": "bct-enct101",
+          "slug": "bct-computer-programming-enct101",
+          "code": "ENCT 101",
+          "name": "Computer Programming",
+          "semester": 1,
+          "credits": 3
+        },
+        {
+          "id": "bct-enme101",
+          "slug": "bct-engineering-drawing-enme101",
+          "code": "ENME 101",
+          "name": "Engineering Drawing",
+          "semester": 1,
+          "credits": 2
+        },
+        {
+          "id": "bct-enex101",
+          "slug": "bct-fundamental-of-electrical-and-electronics-engineering-enex101",
+          "code": "ENEX 101",
+          "name": "Fundamental of Electrical and Electronics Engineering",
+          "semester": 1,
+          "credits": 3
+        },
+        {
+          "id": "bct-ensh102",
+          "slug": "bct-engineering-physics-ensh102",
+          "code": "ENSH 102",
+          "name": "Engineering Physics",
+          "semester": 1,
+          "credits": 4
+        },
+        {
+          "id": "bct-enme106",
+          "slug": "bct-engineering-workshop-enme106",
+          "code": "ENME 106",
+          "name": "Engineering Workshop",
+          "semester": 1,
+          "credits": 1
+        },
+        {
+          "id": "bct-ensh151",
+          "slug": "bct-engineering-mathematics-ii-ensh151",
+          "code": "ENSH 151",
+          "name": "Engineering Mathematics II",
+          "semester": 2,
+          "credits": 3
+        },
+        {
+          "id": "bct-enct151",
+          "slug": "bct-object-oriented-programming-enct151",
+          "code": "ENCT 151",
+          "name": "Object Oriented Programming",
+          "semester": 2,
+          "credits": 3
+        },
+        {
+          "id": "bct-enex152",
+          "slug": "bct-digital-logic-enex152",
+          "code": "ENEX 152",
+          "name": "Digital Logic",
+          "semester": 2,
+          "credits": 3
+        },
+        {
+          "id": "bct-enex151",
+          "slug": "bct-electronic-device-and-circuits-enex151",
+          "code": "ENEX 151",
+          "name": "Electronic Device and Circuits",
+          "semester": 2,
+          "credits": 3
+        },
+        {
+          "id": "bct-ensh153",
+          "slug": "bct-engineering-chemistry-ensh153",
+          "code": "ENSH 153",
+          "name": "Engineering Chemistry",
+          "semester": 2,
+          "credits": 3
+        },
+        {
+          "id": "bct-enee154",
+          "slug": "bct-electrical-circuits-and-machines-enee154",
+          "code": "ENEE 154",
+          "name": "Electrical Circuits and Machines",
+          "semester": 2,
+          "credits": 4
+        },
+        {
+          "id": "bct-ensh201",
+          "slug": "bct-engineering-mathematics-iii-ensh201",
+          "code": "ENSH 201",
+          "name": "Engineering Mathematics III",
+          "semester": 3,
+          "credits": 3
+        },
+        {
+          "id": "bct-ensh204",
+          "slug": "bct-communication-english-ensh204",
+          "code": "ENSH 204",
+          "name": "Communication English",
+          "semester": 3,
+          "credits": 3
+        },
+        {
+          "id": "bct-enct201",
+          "slug": "bct-computer-graphics-and-visualization-enct201",
+          "code": "ENCT 201",
+          "name": "Computer Graphics and Visualization",
+          "semester": 3,
+          "credits": 3
+        },
+        {
+          "id": "bct-enct202",
+          "slug": "bct-foundation-of-data-science-enct202",
+          "code": "ENCT 202",
+          "name": "Foundation of Data Science",
+          "semester": 3,
+          "credits": 3
+        },
+        {
+          "id": "bct-enct203",
+          "slug": "bct-theory-of-computation-enct203",
+          "code": "ENCT 203",
+          "name": "Theory of Computation",
+          "semester": 3,
+          "credits": 3
+        },
+        {
+          "id": "bct-enex201",
+          "slug": "bct-microprocessors-enex201",
+          "code": "ENEX 201",
+          "name": "Microprocessors",
+          "semester": 3,
+          "credits": 3
+        },
+        {
+          "id": "bct-ensh252",
+          "slug": "bct-numerical-methods-ensh252",
+          "code": "ENSH 252",
+          "name": "Numerical Methods",
+          "semester": 4,
+          "credits": 3
+        },
+        {
+          "id": "bct-enex252",
+          "slug": "bct-instrumentation-enex252",
+          "code": "ENEX 252",
+          "name": "Instrumentation",
+          "semester": 4,
+          "credits": 4
+        },
+        {
+          "id": "bct-enex254",
+          "slug": "bct-electromagnetics-enex254",
+          "code": "ENEX 254",
+          "name": "Electromagnetics",
+          "semester": 4,
+          "credits": 3
+        },
+        {
+          "id": "bct-enct252",
+          "slug": "bct-data-structure-and-algorithm-enct252",
+          "code": "ENCT 252",
+          "name": "Data Structure and Algorithm",
+          "semester": 4,
+          "credits": 3
+        },
+        {
+          "id": "bct-enct253",
+          "slug": "bct-data-communication-enct253",
+          "code": "ENCT 253",
+          "name": "Data Communication",
+          "semester": 4,
+          "credits": 3
+        },
+        {
+          "id": "bct-enct254",
+          "slug": "bct-operating-system-enct254",
+          "code": "ENCT 254",
+          "name": "Operating System",
+          "semester": 4,
+          "credits": 3
+        },
+        {
+          "id": "bct-ensh304",
+          "slug": "bct-probability-and-statistics-ensh304",
+          "code": "ENSH 304",
+          "name": "Probability and Statistics",
+          "semester": 5,
+          "credits": 3
+        },
+        {
+          "id": "bct-enct301",
+          "slug": "bct-database-management-system-enct301",
+          "code": "ENCT 301",
+          "name": "Database Management System",
+          "semester": 5,
+          "credits": 3
+        },
+        {
+          "id": "bct-enct302",
+          "slug": "bct-web-application-programming-enct302",
+          "code": "ENCT 302",
+          "name": "Web Application Programming",
+          "semester": 5,
+          "credits": 3
+        },
+        {
+          "id": "bct-enct303",
+          "slug": "bct-computer-organization-and-architecture-enct303",
+          "code": "ENCT 303",
+          "name": "Computer Organization and Architecture",
+          "semester": 5,
+          "credits": 3
+        },
+        {
+          "id": "bct-enct304",
+          "slug": "bct-computer-networks-enct304",
+          "code": "ENCT 304",
+          "name": "Computer Networks",
+          "semester": 5,
+          "credits": 3
+        },
+        {
+          "id": "bct-enct325-344",
+          "slug": "bct-elective-i-enct325-344",
+          "code": "ENCT 325-344",
+          "name": "Elective I",
+          "semester": 5,
+          "credits": 3,
+          "is_elective": true
+        },
+        {
+          "id": "bct-ence356",
+          "slug": "bct-engineering-economics-ence356",
+          "code": "ENCE 356",
+          "name": "Engineering Economics",
+          "semester": 6,
+          "credits": 3
+        },
+        {
+          "id": "bct-enct351",
+          "slug": "bct-artificial-intelligence-enct351",
+          "code": "ENCT 351",
+          "name": "Artificial Intelligence",
+          "semester": 6,
+          "credits": 3
+        },
+        {
+          "id": "bct-enct352",
+          "slug": "bct-software-engineering-enct352",
+          "code": "ENCT 352",
+          "name": "Software Engineering",
+          "semester": 6,
+          "credits": 3
+        },
+        {
+          "id": "bct-enct353",
+          "slug": "bct-simulation-and-modeling-enct353",
+          "code": "ENCT 353",
+          "name": "Simulation and Modeling",
+          "semester": 6,
+          "credits": 3
+        },
+        {
+          "id": "bct-enct354",
+          "slug": "bct-minor-project-enct354",
+          "code": "ENCT 354",
+          "name": "Minor Project",
+          "semester": 6,
+          "credits": 1
+        },
+        {
+          "id": "bct-enct385-399",
+          "slug": "bct-elective-ii-enct385-399",
+          "code": "ENCT 385-399",
+          "name": "Elective II",
+          "semester": 6,
+          "credits": 3,
+          "is_elective": true
+        },
+        {
+          "id": "bct-enex416",
+          "slug": "bct-digital-signal-analysis-and-processing-enex416",
+          "code": "ENEX 416",
+          "name": "Digital Signal Analysis and Processing",
+          "semester": 7,
+          "credits": 4
+        },
+        {
+          "id": "bct-enct411",
+          "slug": "bct-distributed-and-cloud-computing-enct411",
+          "code": "ENCT 411",
+          "name": "Distributed and Cloud Computing",
+          "semester": 7,
+          "credits": 3
+        },
+        {
+          "id": "bct-enct412",
+          "slug": "bct-ict-project-management-enct412",
+          "code": "ENCT 412",
+          "name": "ICT Project Management",
+          "semester": 7,
+          "credits": 3
+        },
+        {
+          "id": "bct-enex417",
+          "slug": "bct-energy-environment-and-social-engineering-enex417",
+          "code": "ENEX 417",
+          "name": "Energy, Environment and Social Engineering",
+          "semester": 7,
+          "credits": 3
+        },
+        {
+          "id": "bct-enct435-444",
+          "slug": "bct-elective-iii-enct435-444",
+          "code": "ENCT 435-444",
+          "name": "Elective III",
+          "semester": 7,
+          "credits": 3,
+          "is_elective": true
+        },
+        {
+          "id": "bct-enct413",
+          "slug": "bct-project-i-enct413",
+          "code": "ENCT 413",
+          "name": "Project I",
+          "semester": 7,
+          "credits": 2
+        },
+        {
+          "id": "bct-enct463",
+          "slug": "bct-network-and-cyber-security-enct463",
+          "code": "ENCT 463",
+          "name": "Network and Cyber Security",
+          "semester": 8,
+          "credits": 3
+        },
+        {
+          "id": "bct-enct465-474",
+          "slug": "bct-elective-iv-enct465-474",
+          "code": "ENCT 465-474",
+          "name": "Elective IV",
+          "semester": 8,
+          "credits": 3,
+          "is_elective": true
+        },
+        {
+          "id": "bct-enct462",
+          "slug": "bct-internship-enct462",
+          "code": "ENCT 462",
+          "name": "Internship",
+          "semester": 8,
+          "credits": 4
+        },
+        {
+          "id": "bct-enct461",
+          "slug": "bct-project-ii-enct461",
+          "code": "ENCT 461",
+          "name": "Project II",
+          "semester": 8,
+          "credits": 4
+        }
+      ]
+    },
+    {
+      "id": "prog-bei",
+      "short_code": "BEI",
+      "slug": "bachelor-in-electronics-communication-and-information-engineering",
+      "name": "Bachelor in Electronics, Communication and Information Engineering (BEI)",
+      "faculty": "Electronics, Communication & Information",
+      "level": "Bachelor (B.E.)",
+      "duration": "4 Years (8 Semesters)",
+      "total_semesters": 8,
+      "eligibility": "10+2 Science / Diploma in Engineering with IOE Entrance pass",
+      "description": "Integrates digital logic, signal processing, RF communications, VLSI design, and modern information networks.",
+      "source_url": "https://ioe.tu.edu.np/pages/electronics-engineering-curriculum-structure-2660",
+      "subjects": []
+    },
+    {
+      "id": "prog-bge",
+      "short_code": "BGE",
+      "slug": "bachelor-in-geomatics-engineering",
+      "name": "Bachelor in Geomatics Engineering (BGE)",
+      "faculty": "Geomatics Engineering",
+      "level": "Bachelor (B.E.)",
+      "duration": "4 Years (8 Semesters)",
+      "total_semesters": 8,
+      "eligibility": "10+2 Science / Diploma in Engineering with IOE Entrance pass",
+      "description": "Covers surveying, geodesy, photogrammetry, remote sensing, geographic information systems (GIS), and land management.",
+      "source_url": "https://ioe.tu.edu.np/pages/geometics-engineering-curriculum-structure-2663",
+      "subjects": []
+    },
+    {
+      "id": "prog-bme",
+      "short_code": "BME",
+      "slug": "bachelor-in-mechanical-engineering",
+      "name": "Bachelor in Mechanical Engineering (BME)",
+      "faculty": "Mechanical Engineering",
+      "level": "Bachelor (B.E.)",
+      "duration": "4 Years (8 Semesters)",
+      "total_semesters": 8,
+      "eligibility": "10+2 Science / Diploma in Engineering with IOE Entrance pass",
+      "description": "Covers thermodynamics, fluid mechanics, machine design, manufacturing processes, and thermal energy systems.",
+      "source_url": "https://ioe.tu.edu.np/pages/mechanical-engineering-curriculum-structure-2661",
+      "subjects": []
+    },
+    {
+      "id": "prog-bel",
+      "short_code": "BEL",
+      "slug": "bachelor-in-electrical-engineering",
+      "name": "Bachelor in Electrical Engineering (BEL)",
+      "faculty": "Electrical Engineering",
+      "level": "Bachelor (B.E.)",
+      "duration": "4 Years (8 Semesters)",
+      "total_semesters": 8,
+      "eligibility": "10+2 Science / Diploma in Engineering with IOE Entrance pass",
+      "description": "Covers power systems, electrical machines, control systems, power electronics, and renewable energy engineering.",
+      "source_url": "https://ioe.tu.edu.np/pages/electrical-engineering-curriculum-structure-2659",
+      "subjects": []
+    }
+  ]
+}

@@ -89,7 +89,7 @@ function mapWrcNotice(record: WrcNoticeRecord): Notice {
   const drivePreview = record.image_urls.find((u) => isDrivePreviewUrl(u))
   return {
     id: `wrc-${record.id}`,
-    slug: record.slug || `notice-${record.id}`,
+    slug: String(record.slug || `notice-${record.id}`),
     title: record.title || `Notice ${record.id}`,
     category: mapNoticeCategory(record),
     published_date: record.published_at || record.date || '',
@@ -150,7 +150,17 @@ export async function fetchPublishedNotices(): Promise<Notice[]> {
 
 export async function fetchNoticeBySlug(slug: string): Promise<Notice | null> {
   const notices = await loadWrcNotices()
-  return notices.find((n) => n.slug === slug && n.is_published) ?? null
+  const raw = slug.trim()
+  let decoded = raw
+  try { decoded = decodeURIComponent(raw) } catch { /* keep raw */ }
+  return (
+    notices.find((n) => n.slug === raw && n.is_published) ||
+    notices.find((n) => n.slug === decoded && n.is_published) ||
+    notices.find((n) => {
+      try { return decodeURIComponent(n.slug) === decoded && n.is_published } catch { return false }
+    }) ||
+    null
+  )
 }
 
 export async function fetchPublishedEvents(): Promise<EventItem[]> {

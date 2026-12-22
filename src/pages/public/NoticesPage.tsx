@@ -59,7 +59,7 @@ export function NoticesPage() {
           Official Notices
         </h1>
         <p className="mt-1 text-sm text-[var(--color-text-muted)]">
-          Official notices scraped from IOE Pashchimanchal Campus (WRC) website. Filter by category or search by keyword.
+          Important student notices from IOE Pashchimanchal Campus (last 1 year). Source: ioepas.edu.np.
         </p>
       </div>
 

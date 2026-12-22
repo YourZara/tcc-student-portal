@@ -7,7 +7,7 @@ import { useAsyncData } from '../../hooks/useAsyncData'
 import { formatAdAndBsDateTime } from '../../lib/nepaliDate'
 import { fetchNoticeBySlug } from '../../lib/repository'
 import { usePageSeo } from '../../lib/seo'
-import { isSafeHttpUrl } from '../../lib/validators'
+import { isSafeHttpUrl, parseGoogleDriveUrl } from '../../lib/validators'
 
 export function NoticeDetailPage() {
   const { slug = '' } = useParams<{ slug: string }>()
@@ -53,8 +53,13 @@ export function NoticeDetailPage() {
     )
   }
 
-  const dates = formatAdAndBsDateTime(notice.published_date)
-  const safeDriveUrl = notice.drive_url && isSafeHttpUrl(notice.drive_url) ? notice.drive_url : null
+  const dates = notice.published_date ? formatAdAndBsDateTime(notice.published_date) : null
+  const rawUrl = notice.url || notice.drive_url || notice.source_url || notice.image_url
+  const safeUrl = rawUrl && isSafeHttpUrl(rawUrl) ? rawUrl : null
+  const driveParsed = safeUrl ? parseGoogleDriveUrl(safeUrl) : null
+  const isDrive = Boolean(driveParsed?.valid)
+  const isImageUrl = Boolean(safeUrl && /\.(jpe?g|png|webp|gif)(\?|#|$)/i.test(safeUrl))
+  const previewImageUrl = notice.image_url || (isImageUrl ? safeUrl : null)
 
   return (
     <div className="mx-auto max-w-4xl space-y-6 px-4 py-8 sm:px-6">
@@ -80,16 +85,18 @@ export function NoticeDetailPage() {
             )}
           </div>
 
-          <div className="inline-flex items-center gap-1.5 text-xs text-[var(--color-text-muted)]">
-            <Calendar className="h-3.5 w-3.5 text-[var(--color-accent)]" aria-hidden="true" />
-            <span className="font-nepali font-semibold" lang="ne">
-              {dates.bsNp}
-            </span>
-            <span>·</span>
-            <span>{dates.ad}</span>
-            <span>·</span>
-            <span>{dates.time12}</span>
-          </div>
+          {dates && (
+            <div className="inline-flex items-center gap-1.5 text-xs text-[var(--color-text-muted)]">
+              <Calendar className="h-3.5 w-3.5 text-[var(--color-accent)]" aria-hidden="true" />
+              <span className="font-nepali font-semibold" lang="ne">
+                {dates.bsNp}
+              </span>
+              <span>·</span>
+              <span>{dates.ad}</span>
+              <span>·</span>
+              <span>{dates.time12}</span>
+            </div>
+          )}
         </div>
 
         <h1 className="mt-4 text-2xl font-extrabold tracking-tight text-[var(--color-secondary)] sm:text-3xl">
@@ -110,12 +117,14 @@ export function NoticeDetailPage() {
           </div>
         )}
 
-        {notice.image_url && (
+        {previewImageUrl && (
           <div className="mt-6">
-            <p className="text-xs font-bold uppercase tracking-wider text-[var(--color-text-muted)] mb-2">Notice Image</p>
-            <a href={notice.image_url} target="_blank" rel="noopener noreferrer" className="block">
+            <p className="mb-2 text-xs font-bold uppercase tracking-wider text-[var(--color-text-muted)]">
+              Notice Image
+            </p>
+            <a href={previewImageUrl} target="_blank" rel="noopener noreferrer" className="block">
               <img
-                src={notice.image_url}
+                src={previewImageUrl}
                 alt={notice.title}
                 loading="lazy"
                 className="w-full max-w-3xl rounded-xl border border-[var(--color-border)] bg-[var(--color-bg)] object-contain"
@@ -126,48 +135,50 @@ export function NoticeDetailPage() {
           </div>
         )}
 
-        {notice.source_url && (
-          <div className="mt-6 text-xs text-[var(--color-text-muted)]">
-            <span>Source: </span>
-            <a href={notice.source_url} target="_blank" rel="noopener noreferrer" className="font-semibold text-[var(--color-primary)] hover:underline break-all">
-              {notice.source_url}
-            </a>
-          </div>
-        )}
-
-        {safeDriveUrl && (
+        {safeUrl && (
           <div className="mt-8 rounded-2xl border border-[var(--color-border)] bg-[var(--color-bg)] p-4 sm:p-5">
             <div className="flex flex-wrap items-center justify-between gap-3">
-              <div className="flex items-center gap-2.5">
-                <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-[var(--color-primary-soft)] text-[var(--color-primary)]">
+              <div className="flex min-w-0 items-center gap-2.5">
+                <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[var(--color-primary-soft)] text-[var(--color-primary)]">
                   <Paperclip className="h-4 w-4" aria-hidden="true" />
                 </span>
-                <div>
+                <div className="min-w-0">
                   <p className="text-sm font-bold text-[var(--color-text)]">
-                    Google Drive Notice Attachment
+                    {isDrive
+                      ? 'Google Drive Notice Attachment'
+                      : isImageUrl
+                        ? 'Notice Image'
+                        : 'Official Notice Link'}
                   </p>
-                  <p className="text-xs text-[var(--color-text-muted)]">
-                    Official notice document / schedule PDF
+                  <p className="truncate text-xs text-[var(--color-text-muted)]" title={safeUrl}>
+                    {safeUrl}
                   </p>
                 </div>
               </div>
 
               <div className="flex flex-wrap gap-2">
-                <button
-                  type="button"
-                  onClick={() => setPreviewOpen(true)}
-                  className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--color-primary)] px-3.5 py-2 text-xs font-semibold text-white hover:bg-[var(--color-primary-hover)]"
-                >
-                  <Eye className="h-3.5 w-3.5" aria-hidden="true" />
-                  Preview Attachment
-                </button>
+                {isDrive && (
+                  <button
+                    type="button"
+                    onClick={() => setPreviewOpen(true)}
+                    className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--color-primary)] px-3.5 py-2 text-xs font-semibold text-white hover:bg-[var(--color-primary-hover)]"
+                  >
+                    <Eye className="h-3.5 w-3.5" aria-hidden="true" />
+                    Preview Attachment
+                  </button>
+                )}
                 <a
-                  href={safeDriveUrl}
+                  href={safeUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--color-border)] bg-[var(--color-surface)] px-3.5 py-2 text-xs font-semibold text-[var(--color-text)] hover:border-[var(--color-primary)]"
+                  className={[
+                    'inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-semibold',
+                    isDrive
+                      ? 'border border-[var(--color-border)] bg-[var(--color-surface)] text-[var(--color-text)] hover:border-[var(--color-primary)]'
+                      : 'bg-[var(--color-primary)] text-white hover:bg-[var(--color-primary-hover)]',
+                  ].join(' ')}
                 >
-                  <span>Open in Drive</span>
+                  <span>{isDrive ? 'Open in Drive' : 'Open Notice'}</span>
                   <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
                 </a>
               </div>
@@ -176,11 +187,11 @@ export function NoticeDetailPage() {
         )}
       </article>
 
-      {safeDriveUrl && (
+      {isDrive && safeUrl && (
         <ResourcePreviewModal
           isOpen={previewOpen}
           title={notice.title}
-          url={safeDriveUrl}
+          url={safeUrl}
           resourceType="drive"
           onClose={() => setPreviewOpen(false)}
         />

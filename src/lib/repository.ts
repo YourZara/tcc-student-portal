@@ -5,116 +5,99 @@ import {
   EVENTS,
   SAMPLE_MATERIALS,
 } from '../data/sampleData'
+import { isSafeHttpUrl, parseGoogleDriveUrl } from '../lib/validators'
 import type {
   CommitteeMember,
   EventItem,
   Material,
   Notice,
-  NoticeCategory,
   Program,
   Subject,
 } from '../types/academic'
 
-interface WrcNoticeImage {
-  source_url: string
-  local_path: string
-  filename: string
-}
-
-interface WrcNoticeRecord {
-  id: number
-  slug: string
+/**
+ * Manually maintained notices live in Notice/notice.json (served via public/Notice).
+ * Each entry needs only: title, description, category, url.
+ * An optional `date` (YYYY-MM-DD) can be added for ordering/display.
+ */
+interface ManualNoticeEntry {
   title: string
-  date: string
-  published_at: string
-  source_url: string
-  categories: string[]
-  category_label: string
-  content_text: string
-  image_urls: string[]
-  pdf_urls: string[]
-  other_links: string[]
-  images: WrcNoticeImage[]
-  image: string | null
-}
-
-interface WrcNoticePayload {
-  notices: WrcNoticeRecord[]
+  description: string
+  category: string
+  url: string
+  date?: string
 }
 
 let noticesCache: Notice[] | null = null
 let noticesPromise: Promise<Notice[]> | null = null
 
-function mapNoticeCategory(record: WrcNoticeRecord): NoticeCategory {
-  const hay = `${record.category_label} ${record.title} ${record.categories.join(' ')}`.toLowerCase()
-  if (/result|marks|merit|pass|fail|re-total|retotal|backlog/.test(hay)) return 'Result'
-  if (/exam|routine|form|admit|registration|entrance|schedule|center|centre/.test(hay)) return 'Exam'
-  if (/scholarship|stipend|fee|free-?ship/.test(hay)) return 'Scholarship'
-  return 'General'
-}
+function toSlug(title: string, url: string): string {
+  const ascii = title
+    .toLowerCase()
+    .normalize('NFKD')
+    .replace(/[^a-z0-9\s-]/g, '')
+    .trim()
+    .replace(/\s+/g, '-')
+    .replace(/-{2,}/g, '-')
+    .slice(0, 60)
 
-function toBody(text: string): string[] {
-  const parts = text
-    .split(/\n{2,}/)
-    .map((p) => p.replace(/\s+/g, ' ').trim())
-    .filter(Boolean)
-  return parts.length > 0 ? parts : []
-}
-
-function toSummary(text: string, title: string): string {
-  const clean = text.replace(/\s+/g, ' ').trim()
-  if (!clean) return title
-  return clean.length > 180 ? `${clean.slice(0, 177).trimEnd()}...` : clean
-}
-
-function toLocalPublicPath(localPath: string | null | undefined): string | undefined {
-  if (!localPath) return undefined
-  // Stored as "Notice/images/..." in scraped JSON; served from public/Notice/...
-  const normalized = localPath.replace(/^\/+/, '')
-  return `/${normalized}`
+  // Stable short hash keeps slugs unique even for duplicate or non-Latin titles.
+  const key = `${title}|${url}`
+  let hash = 0
+  for (let i = 0; i < key.length; i += 1) {
+    hash = (Math.imul(hash, 31) + key.charCodeAt(i)) | 0
+  }
+  const suffix = (hash >>> 0).toString(36).padStart(6, '0').slice(0, 6)
+  return ascii ? `${ascii}-${suffix}` : `notice-${suffix}`
 }
 
 function isDirectImageUrl(url: string): boolean {
-  return /\.(jpg|jpeg|png|webp|gif)(\?|#|$)/i.test(url)
+  return /\.(jpe?g|png|webp|gif)(\?|#|$)/i.test(url)
 }
 
-function isDrivePreviewUrl(url: string): boolean {
-  return /drive\.google\.com\/.+\/preview/i.test(url)
-}
+function mapManualNotice(entry: ManualNoticeEntry, index: number): Notice {
+  const title = String(entry.title || '').trim()
+  const description = String(entry.description || '').trim()
+  const category = String(entry.category || 'General').trim() || 'General'
+  const url = String(entry.url || '').trim()
+  const date = String(entry.date || '').trim()
 
-function mapWrcNotice(record: WrcNoticeRecord): Notice {
-  const sourceLink = record.other_links.find((l) => /^https?:\/\//.test(l)) || record.pdf_urls[0]
-  const localImage = toLocalPublicPath(record.image)
-  const remoteImage = record.image_urls.find((u) => /^https?:\/\//.test(u) && isDirectImageUrl(u))
-  const drivePreview = record.image_urls.find((u) => isDrivePreviewUrl(u))
+  if (!isSafeHttpUrl(url)) {
+    throw new Error(`Invalid notice URL for "${title || `entry ${index + 1}`}" in Notice/notice.json`)
+  }
+
+  const imageUrl = isDirectImageUrl(url) ? url : undefined
+  const driveUrl = parseGoogleDriveUrl(url).valid ? url : undefined
+
   return {
-    id: `wrc-${record.id}`,
-    slug: String(record.slug || `notice-${record.id}`),
-    title: record.title || `Notice ${record.id}`,
-    category: mapNoticeCategory(record),
-    published_date: record.published_at || record.date || '',
-    summary: toSummary(record.content_text, record.title || 'Notice'),
-    body: toBody(record.content_text),
-    source_url: record.source_url,
-    drive_url: sourceLink || drivePreview,
-    image_url: localImage || remoteImage,
+    id: `notice-${index + 1}-${toSlug(title, url)}`,
+    slug: toSlug(title, url),
+    title: title || `Notice ${index + 1}`,
+    category,
+    published_date: date,
+    summary: description,
+    body: [],
+    url,
+    source_url: driveUrl || imageUrl ? undefined : url,
+    drive_url: driveUrl,
+    image_url: imageUrl,
     is_pinned: false,
     is_published: true,
   }
 }
 
-async function loadWrcNotices(): Promise<Notice[]> {
+async function loadManualNotices(): Promise<Notice[]> {
   if (noticesCache) return noticesCache
   if (!noticesPromise) {
     noticesPromise = fetch('/Notice/notice.json')
       .then(async (res) => {
         if (!res.ok) throw new Error(`Failed to load notices (${res.status})`)
-        const payload = (await res.json()) as WrcNoticePayload
-        const mapped = (payload.notices || []).map(mapWrcNotice)
-        mapped.sort((a, b) => {
-          if (a.is_pinned !== b.is_pinned) return a.is_pinned ? -1 : 1
-          return b.published_date.localeCompare(a.published_date)
-        })
+        const payload = (await res.json()) as unknown
+        if (!Array.isArray(payload)) {
+          throw new Error('Notice/notice.json must contain a JSON array of notices')
+        }
+        // Order in notice.json is the display order (add newest entries first).
+        const mapped = (payload as ManualNoticeEntry[]).map(mapManualNotice)
         noticesCache = mapped
         return mapped
       })
@@ -145,22 +128,12 @@ export async function fetchPublishedMaterials(subjectSlug?: string): Promise<Mat
 }
 
 export async function fetchPublishedNotices(): Promise<Notice[]> {
-  return loadWrcNotices()
+  return loadManualNotices()
 }
 
 export async function fetchNoticeBySlug(slug: string): Promise<Notice | null> {
-  const notices = await loadWrcNotices()
-  const raw = slug.trim()
-  let decoded = raw
-  try { decoded = decodeURIComponent(raw) } catch { /* keep raw */ }
-  return (
-    notices.find((n) => n.slug === raw && n.is_published) ||
-    notices.find((n) => n.slug === decoded && n.is_published) ||
-    notices.find((n) => {
-      try { return decodeURIComponent(n.slug) === decoded && n.is_published } catch { return false }
-    }) ||
-    null
-  )
+  const notices = await loadManualNotices()
+  return notices.find((n) => n.slug === slug.trim() && n.is_published) ?? null
 }
 
 export async function fetchPublishedEvents(): Promise<EventItem[]> {

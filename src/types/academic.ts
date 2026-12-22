@@ -125,10 +125,11 @@ export interface Notice {
   id: string
   slug: string
   title: string
-  category: NoticeCategory
+  category: string
   published_date: string
   summary: string
   body: string[]
+  url?: string
   source_url?: string
   drive_url?: string
   image_url?: string

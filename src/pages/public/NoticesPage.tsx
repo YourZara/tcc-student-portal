@@ -6,24 +6,14 @@ import { useAsyncData } from '../../hooks/useAsyncData'
 import { formatAdAndBsDateTime } from '../../lib/nepaliDate'
 import { fetchPublishedNotices } from '../../lib/repository'
 import { usePageSeo } from '../../lib/seo'
-import type { NoticeCategory } from '../../types/academic'
-
-const NOTICE_CATEGORIES: Array<'All' | NoticeCategory> = [
-  'All',
-  'Exam',
-  'Result',
-  'Scholarship',
-  'General',
-]
 
 export function NoticesPage() {
-  const [category, setCategory] = useState<'All' | NoticeCategory>('All')
+  const [category, setCategory] = useState('All')
   const [query, setQuery] = useState('')
 
   usePageSeo({
     title: 'Notices',
-    description:
-      'Official Exam, Result, Scholarship, and General notices for IOE Campus Lamachaur students.',
+    description: 'Official notices, results, and updates for IOE Campus Lamachaur students.',
   })
 
   const { data, loading, error, reload: loadNotices } = useAsyncData(
@@ -31,6 +21,10 @@ export function NoticesPage() {
     'Unable to load notices right now.',
   )
   const notices = useMemo(() => data ?? [], [data])
+  const categories = useMemo(
+    () => ['All', ...new Set(notices.map((n) => n.category))],
+    [notices],
+  )
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase()
@@ -59,14 +53,14 @@ export function NoticesPage() {
           Official Notices
         </h1>
         <p className="mt-1 text-sm text-[var(--color-text-muted)]">
-          Important student notices from IOE Pashchimanchal Campus (last 1 year). Source: ioepas.edu.np.
+          Important notices, results, and announcements for TCC students.
         </p>
       </div>
 
       {/* Filter + Search */}
       <div className="academic-card flex flex-col justify-between gap-4 rounded-2xl p-4 sm:flex-row sm:items-center">
         <div className="flex flex-wrap gap-1.5" role="group" aria-label="Filter notices by category">
-          {NOTICE_CATEGORIES.map((cat) => (
+          {categories.map((cat) => (
             <button
               key={cat}
               type="button"
@@ -128,7 +122,7 @@ export function NoticesPage() {
       ) : (
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
           {filtered.map((notice) => {
-            const dates = formatAdAndBsDateTime(notice.published_date)
+            const dates = notice.published_date ? formatAdAndBsDateTime(notice.published_date) : null
             return (
               <Link
                 key={notice.id}
@@ -147,7 +141,7 @@ export function NoticesPage() {
                           Pinned
                         </span>
                       )}
-                      {notice.drive_url && (
+                      {notice.url && (
                         <span className="inline-flex items-center gap-1 rounded-md border border-[var(--color-border)] px-2 py-0.5 text-[11px] font-medium text-[var(--color-text-muted)]">
                           <Paperclip className="h-3 w-3" aria-hidden="true" />
                           Attachment
@@ -155,13 +149,15 @@ export function NoticesPage() {
                       )}
                     </div>
 
-                    <span className="text-xs text-[var(--color-text-muted)]">
-                      <span className="font-nepali" lang="ne">
-                        {dates.bsNp}
-                      </span>{' '}
-                      · {dates.ad}
-                      · {dates.time12}
-                    </span>
+                    {dates && (
+                      <span className="text-xs text-[var(--color-text-muted)]">
+                        <span className="font-nepali" lang="ne">
+                          {dates.bsNp}
+                        </span>{' '}
+                        · {dates.ad}
+                        · {dates.time12}
+                      </span>
+                    )}
                   </div>
 
                   <div className="mt-3 flex gap-3">

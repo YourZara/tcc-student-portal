@@ -59,7 +59,7 @@ export function NoticesPage() {
           Official Notices
         </h1>
         <p className="mt-1 text-sm text-[var(--color-text-muted)]">
-          Filter exam routines, results, scholarship calls, and general student notices.
+          Official notices scraped from IOE Pashchimanchal Campus (WRC) website. Filter by category or search by keyword.
         </p>
       </div>
 
@@ -164,12 +164,25 @@ export function NoticesPage() {
                     </span>
                   </div>
 
-                  <h2 className="mt-3 text-base font-bold leading-snug text-[var(--color-text)] sm:text-lg">
-                    {notice.title}
-                  </h2>
-                  <p className="mt-1.5 text-sm leading-relaxed text-[var(--color-text-muted)]">
-                    {notice.summary}
-                  </p>
+                  <div className="mt-3 flex gap-3">
+                    {notice.image_url && (
+                      <img
+                        src={notice.image_url}
+                        alt=""
+                        loading="lazy"
+                        className="h-20 w-20 shrink-0 rounded-lg border border-[var(--color-border)] object-cover bg-[var(--color-bg)]"
+                        onError={(e) => { (e.currentTarget as HTMLImageElement).style.display = 'none' }}
+                      />
+                    )}
+                    <div className="min-w-0">
+                      <h2 className="text-base font-bold leading-snug text-[var(--color-text)] sm:text-lg">
+                        {notice.title}
+                      </h2>
+                      <p className="mt-1.5 text-sm leading-relaxed text-[var(--color-text-muted)]">
+                        {notice.summary}
+                      </p>
+                    </div>
+                  </div>
                 </div>
 
                 <span className="mt-4 inline-flex items-center gap-1 text-xs font-bold text-[var(--color-primary)]">

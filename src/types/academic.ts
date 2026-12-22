@@ -129,7 +129,9 @@ export interface Notice {
   published_date: string
   summary: string
   body: string[]
+  source_url?: string
   drive_url?: string
+  image_url?: string
   is_pinned: boolean
   is_published: boolean
   is_sample?: boolean

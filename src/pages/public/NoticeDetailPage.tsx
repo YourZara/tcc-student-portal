@@ -96,15 +96,44 @@ export function NoticeDetailPage() {
           {notice.title}
         </h1>
 
-        <p className="mt-3 rounded-xl border border-[var(--color-border)] bg-[var(--color-bg)] p-4 text-sm font-medium text-[var(--color-text)]">
-          {notice.summary}
-        </p>
+        {notice.summary !== notice.title && (
+          <p className="mt-3 rounded-xl border border-[var(--color-border)] bg-[var(--color-bg)] p-4 text-sm font-medium text-[var(--color-text)]">
+            {notice.summary}
+          </p>
+        )}
 
-        <div className="mt-6 space-y-4 text-sm leading-relaxed text-[var(--color-text)] sm:text-base">
-          {notice.body.map((paragraph, index) => (
-            <p key={index}>{paragraph}</p>
-          ))}
-        </div>
+        {notice.body.length > 0 && (
+          <div className="mt-6 space-y-4 text-sm leading-relaxed text-[var(--color-text)] sm:text-base">
+            {notice.body.map((paragraph, index) => (
+              <p key={index}>{paragraph}</p>
+            ))}
+          </div>
+        )}
+
+        {notice.image_url && (
+          <div className="mt-6">
+            <p className="text-xs font-bold uppercase tracking-wider text-[var(--color-text-muted)] mb-2">Notice Image</p>
+            <a href={notice.image_url} target="_blank" rel="noopener noreferrer" className="block">
+              <img
+                src={notice.image_url}
+                alt={notice.title}
+                loading="lazy"
+                className="w-full max-w-3xl rounded-xl border border-[var(--color-border)] bg-[var(--color-bg)] object-contain"
+                onError={(e) => { (e.currentTarget as HTMLImageElement).style.display = 'none' }}
+              />
+            </a>
+            <p className="mt-1.5 text-[11px] text-[var(--color-text-muted)]">Click image to open full size.</p>
+          </div>
+        )}
+
+        {notice.source_url && (
+          <div className="mt-6 text-xs text-[var(--color-text-muted)]">
+            <span>Source: </span>
+            <a href={notice.source_url} target="_blank" rel="noopener noreferrer" className="font-semibold text-[var(--color-primary)] hover:underline break-all">
+              {notice.source_url}
+            </a>
+          </div>
+        )}
 
         {safeDriveUrl && (
           <div className="mt-8 rounded-2xl border border-[var(--color-border)] bg-[var(--color-bg)] p-4 sm:p-5">

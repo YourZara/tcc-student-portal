@@ -4,6 +4,7 @@ import {
   COMMITTEE_MEMBERS,
   EVENTS,
   SAMPLE_MATERIALS,
+  SUBJECT_MATERIALS,
 } from '../data/sampleData'
 import { isSafeHttpUrl, parseGoogleDriveUrl } from '../lib/validators'
 import type {
@@ -122,9 +123,8 @@ export async function fetchSubjectBySlug(slug: string): Promise<Subject | null> 
 }
 
 export async function fetchPublishedMaterials(subjectSlug?: string): Promise<Material[]> {
-  return SAMPLE_MATERIALS.filter(
-    (m) => m.is_published && (!subjectSlug || m.subject_slug === subjectSlug),
-  )
+  const all = [...SUBJECT_MATERIALS, ...SAMPLE_MATERIALS]
+  return all.filter((m) => m.is_published && (!subjectSlug || m.subject_slug === subjectSlug))
 }
 
 export async function fetchPublishedNotices(): Promise<Notice[]> {

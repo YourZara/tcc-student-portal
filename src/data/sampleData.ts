@@ -68,25 +68,154 @@ export const CATALOG_PROGRAMS: Program[] = catalogPrograms.map((program) => ({
   is_published: true,
 }))
 
+const SUBJECT_DETAILS: Record<string, { description: string; chapters: string[]; is_popular?: boolean }> = {
+  'bce-engineering-mathematics-i-ensh101': {
+    description:
+      'Equips students with essential mathematical skills and techniques relevant to engineering fields, enabling them to solve engineering problems using derivatives, integrals, differential equations, and analytic geometry (IOE BCE Year I, Part I).',
+    chapters: [
+      'Ch 1: Derivatives and its Applications (10 hrs)',
+      'Ch 2: Antiderivatives and its Applications (11 hrs)',
+      'Ch 3: Ordinary Differential Equations and its Applications (10 hrs)',
+      'Ch 4: Plane Analytic Geometry (4 hrs)',
+      'Ch 5: Three Dimensional Geometry (10 hrs)',
+    ],
+    is_popular: true,
+  },
+}
+
 export const CATALOG_SUBJECTS: Subject[] = catalogPrograms.flatMap((program) =>
-  program.subjects.map((subject) => ({
-    id: subject.id,
-    slug: subject.slug,
-    code: subject.code,
-    name: subject.name,
-    program_id: program.id,
-    program_slug: program.slug,
-    program_name: program.name,
-    level: program.level,
-    faculty: program.faculty,
-    semester: subject.semester,
-    credits: subject.credits,
-    description: '',
-    chapters: [],
-    is_popular: false,
-    is_published: true,
-  })),
+  program.subjects.map((subject) => {
+    const details = SUBJECT_DETAILS[subject.slug]
+    return {
+      id: subject.id,
+      slug: subject.slug,
+      code: subject.code,
+      name: subject.name,
+      program_id: program.id,
+      program_slug: program.slug,
+      program_name: program.name,
+      level: program.level,
+      faculty: program.faculty,
+      semester: subject.semester,
+      credits: subject.credits,
+      description: details?.description ?? '',
+      chapters: details?.chapters ?? [],
+      is_popular: details?.is_popular ?? false,
+      is_published: true,
+    }
+  }),
 )
+
+export const SUBJECT_MATERIALS: Material[] = [
+  {
+    id: 'bce-ensh101-syllabus',
+    subject_id: 'bce-ensh101',
+    subject_slug: 'bce-engineering-mathematics-i-ensh101',
+    subject_name: 'Engineering Mathematics I',
+    subject_code: 'ENSH 101',
+    subject_faculty: 'BCE',
+    category: 'syllabus',
+    title: 'IOE Official Syllabus — Engineering Mathematics I (ENSH 101)',
+    chapter: 'Full Syllabus (All 5 Units)',
+    description:
+      'Official IOE/TU syllabus PDF covering derivatives & applications, antiderivatives, ODEs, plane analytic geometry, and three-dimensional geometry with marks distribution and references.',
+    url: 'https://portal.tu.edu.np/downloads/2025_10_06_14_20_14.pdf',
+    resource_type: 'drive',
+    uploaded_at: '2025-10-06T14:20:14',
+    author_or_source: 'IOE TU (official portal)',
+    is_published: true,
+  },
+  {
+    id: 'bce-ensh101-textbook-thomas',
+    subject_id: 'bce-ensh101',
+    subject_slug: 'bce-engineering-mathematics-i-ensh101',
+    subject_name: 'Engineering Mathematics I',
+    subject_code: 'ENSH 101',
+    subject_faculty: 'BCE',
+    category: 'textbooks',
+    title: 'Reference: Thomas & Finney — Calculus and Analytic Geometry',
+    chapter: 'Full Course Reference',
+    description:
+      'Core reference listed in the official IOE syllabus (Thomas, Finny, Calculus and Analytic Geometry, Addison-Wesley). Use for theory, worked examples, and practice problems aligned with ENSH 101.',
+    url: 'https://archive.org/details/thomas-calculus-14th-edition',
+    resource_type: 'drive',
+    uploaded_at: '2024-01-01T00:00:00',
+    author_or_source: 'George B. Thomas / Ross L. Finney (syllabus reference)',
+    is_published: true,
+  },
+  {
+    id: 'bce-ensh101-textbook-kreyszig',
+    subject_id: 'bce-ensh101',
+    subject_slug: 'bce-engineering-mathematics-i-ensh101',
+    subject_name: 'Engineering Mathematics I',
+    subject_code: 'ENSH 101',
+    subject_faculty: 'BCE',
+    category: 'textbooks',
+    title: 'Reference: Erwin Kreyszig — Advanced Engineering Mathematics',
+    chapter: 'Full Course Reference',
+    description:
+      'Standard reference listed in the official IOE syllabus for advanced problem practice on ODEs, series, and analytic geometry.',
+    url: 'https://archive.org/details/advanced-engineering-mathematics-10th-edition-erwin-kreyszig',
+    resource_type: 'drive',
+    uploaded_at: '2024-01-01T00:00:00',
+    author_or_source: 'Erwin Kreyszig (syllabus reference)',
+    is_published: true,
+  },
+  {
+    id: 'bce-ensh101-oldq-ioe-exam',
+    subject_id: 'bce-ensh101',
+    subject_slug: 'bce-engineering-mathematics-i-ensh101',
+    subject_name: 'Engineering Mathematics I',
+    subject_code: 'ENSH 101',
+    subject_faculty: 'BCE',
+    category: 'old_questions',
+    title: 'IOE Exam Portal — Past Question Papers (Official)',
+    chapter: 'All Years (Regular & Back)',
+    description:
+      'Official IOE Examination Control Division portal. Browse/download past question papers for BE first year subjects including Engineering Mathematics I (ENSH 101).',
+    url: 'https://exam.ioe.tu.edu.np/',
+    resource_type: 'drive',
+    uploaded_at: '2026-01-01T00:00:00',
+    author_or_source: 'IOE Examination Control Division (official)',
+    is_published: true,
+  },
+  {
+    id: 'bce-ensh101-yt-aakhyaan',
+    subject_id: 'bce-ensh101',
+    subject_slug: 'bce-engineering-mathematics-i-ensh101',
+    subject_name: 'Engineering Mathematics I',
+    subject_code: 'ENSH 101',
+    subject_faculty: 'BCE',
+    category: 'youtube_courses',
+    title: 'Engineering Mathematics I (New Course) — Complete Playlist',
+    chapter: 'Full Syllabus Video Course',
+    description:
+      'Aakhyaan Academy playlist covering Engineering Mathematics I topics aligned to the IOE/TU new course (ENSH 101). Good for chapter-wise revision.',
+    url: 'https://www.youtube.com/playlist?list=PLy1mDW7GNBPgKqHKTNyfcUdDbLO_f81yU',
+    resource_type: 'youtube',
+    uploaded_at: '2024-06-01T00:00:00',
+    author_or_source: 'Aakhyaan Academy (YouTube)',
+    is_published: true,
+  },
+  {
+    id: 'bce-ensh101-yt-ioesq',
+    subject_id: 'bce-ensh101',
+    subject_slug: 'bce-engineering-mathematics-i-ensh101',
+    subject_name: 'Engineering Mathematics I',
+    subject_code: 'ENSH 101',
+    subject_faculty: 'BCE',
+    category: 'youtube_courses',
+    title: 'Engineering Math 1 — IOE Solution Playlist',
+    chapter: 'Problem Solving & Tutorials',
+    description:
+      'IOE SQ playlist focused on Engineering Mathematics I problem solving and exam-oriented tutorials for IOE BE first year.',
+    url: 'https://www.youtube.com/playlist?list=PLmpvnm8m4zUWepMXedYtsFdpkFSuEWVfV',
+    resource_type: 'youtube',
+    uploaded_at: '2024-01-01T00:00:00',
+    author_or_source: 'IOE SQ (YouTube)',
+    is_published: true,
+  },
+]
 
 export const SAMPLE_MATERIALS: Material[] = [
   {

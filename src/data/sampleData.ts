@@ -1,3 +1,4 @@
+import bctPyqCatalog from '../../bct-pyq.json'
 import committeeData from '../../committee.json'
 import eventCatalog from '../../events.json'
 import programCatalog from '../../program.json'
@@ -104,6 +105,50 @@ export const CATALOG_SUBJECTS: Subject[] = catalogPrograms.flatMap((program) =>
       is_published: true,
     }
   }),
+)
+
+interface BctPyqEntry {
+  id: string
+  subject_id: string
+  subject_slug: string
+  title: string
+  url: string
+  source: string
+  uploaded_at: string
+  is_published: boolean
+}
+
+interface BctPyqCatalog {
+  papers: BctPyqEntry[]
+}
+
+const BCT_SUBJECTS_BY_SLUG = new Map(CATALOG_SUBJECTS.map((subject) => [subject.slug, subject]))
+
+export const BCT_PYQ_MATERIALS: Material[] = (bctPyqCatalog as BctPyqCatalog).papers.map(
+  (paper) => {
+    const subject = BCT_SUBJECTS_BY_SLUG.get(paper.subject_slug)
+    if (!subject) {
+      throw new Error(`Unknown BCT subject for PYQ: ${paper.subject_slug}`)
+    }
+
+    return {
+      id: paper.id,
+      subject_id: subject.id,
+      subject_slug: subject.slug,
+      subject_name: subject.name,
+      subject_code: subject.code,
+      subject_faculty: subject.faculty,
+      category: 'old_questions',
+      title: paper.title,
+      chapter: 'All Years (New Course)',
+      description: `IOE past question papers for ${subject.name} (${subject.code}), BCT Semester ${subject.semester} (new course). Source: ${paper.source}.`,
+      url: paper.url,
+      resource_type: 'pdf',
+      uploaded_at: paper.uploaded_at,
+      author_or_source: paper.source,
+      is_published: paper.is_published,
+    }
+  },
 )
 
 export const SUBJECT_MATERIALS: Material[] = [
@@ -215,6 +260,7 @@ export const SUBJECT_MATERIALS: Material[] = [
     author_or_source: 'IOE SQ (YouTube, oEmbed-verified channel)',
     is_published: true,
   },
+  ...BCT_PYQ_MATERIALS,
 ]
 
 export const SAMPLE_MATERIALS: Material[] = [

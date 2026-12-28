@@ -1,0 +1,313 @@
+{
+  "meta": {
+    "source": "https://digitalnce.com/ioe_questions/",
+    "source_name": "Digitalnce / National College of Engineering (NCE) Library",
+    "curriculum": "New Course",
+    "faculty": "BCT",
+    "papers_count": 30,
+    "downloaded_at": "2026-12-28",
+    "note": "IOE past question papers for current BCT (Computer Engineering) subjects, downloaded from Digitalnce and stored under public/materials/bct/."
+  },
+  "papers": [
+    {
+      "id": "bct-enct101-pyq",
+      "subject_id": "bct-enct101",
+      "subject_slug": "bct-computer-programming-enct101",
+      "title": "IOE Past Questions — Computer Programming (ENCT 101)",
+      "url": "/materials/bct/bct-computer-programming-enct101.pdf",
+      "source": "Digitalnce / NCE Library (IOE Questions)",
+      "uploaded_at": "2026-12-28T12:35:00",
+      "is_published": true
+    },
+    {
+      "id": "bct-enex101-pyq",
+      "subject_id": "bct-enex101",
+      "subject_slug": "bct-fundamental-of-electrical-and-electronics-engineering-enex101",
+      "title": "IOE Past Questions — Fundamental of Electrical and Electronics Engineering (ENEX 101)",
+      "url": "/materials/bct/bct-fundamental-of-electrical-and-electronics-engineering-enex101.pdf",
+      "source": "Digitalnce / NCE Library (IOE Questions)",
+      "uploaded_at": "2026-12-28T12:35:00",
+      "is_published": true
+    },
+    {
+      "id": "bct-enme101-pyq",
+      "subject_id": "bct-enme101",
+      "subject_slug": "bct-engineering-drawing-enme101",
+      "title": "IOE Past Questions — Engineering Drawing (ENME 101)",
+      "url": "/materials/bct/bct-engineering-drawing-enme101.pdf",
+      "source": "Digitalnce / NCE Library (IOE Questions)",
+      "uploaded_at": "2026-12-28T12:35:00",
+      "is_published": true
+    },
+    {
+      "id": "bct-ensh101-pyq",
+      "subject_id": "bct-ensh101",
+      "subject_slug": "bct-engineering-mathematics-i-ensh101",
+      "title": "IOE Past Questions — Engineering Mathematics I (ENSH 101)",
+      "url": "/materials/bct/bct-engineering-mathematics-i-ensh101.pdf",
+      "source": "Digitalnce / NCE Library (IOE Questions)",
+      "uploaded_at": "2026-12-28T12:35:00",
+      "is_published": true
+    },
+    {
+      "id": "bct-ensh102-pyq",
+      "subject_id": "bct-ensh102",
+      "subject_slug": "bct-engineering-physics-ensh102",
+      "title": "IOE Past Questions — Engineering Physics (ENSH 102)",
+      "url": "/materials/bct/bct-engineering-physics-ensh102.pdf",
+      "source": "Digitalnce / NCE Library (IOE Questions)",
+      "uploaded_at": "2026-12-28T12:35:00",
+      "is_published": true
+    },
+    {
+      "id": "bct-enct151-pyq",
+      "subject_id": "bct-enct151",
+      "subject_slug": "bct-object-oriented-programming-enct151",
+      "title": "IOE Past Questions — Object Oriented Programming (ENCT 151)",
+      "url": "/materials/bct/bct-object-oriented-programming-enct151.pdf",
+      "source": "Digitalnce / NCE Library (IOE Questions)",
+      "uploaded_at": "2026-12-28T12:35:00",
+      "is_published": true
+    },
+    {
+      "id": "bct-enee154-pyq",
+      "subject_id": "bct-enee154",
+      "subject_slug": "bct-electrical-circuits-and-machines-enee154",
+      "title": "IOE Past Questions — Electrical Circuits and Machines (ENEE 154)",
+      "url": "/materials/bct/bct-electrical-circuits-and-machines-enee154.pdf",
+      "source": "Digitalnce / NCE Library (IOE Questions)",
+      "uploaded_at": "2026-12-28T12:35:00",
+      "is_published": true
+    },
+    {
+      "id": "bct-enex151-pyq",
+      "subject_id": "bct-enex151",
+      "subject_slug": "bct-electronic-device-and-circuits-enex151",
+      "title": "IOE Past Questions — Electronic Device and Circuits (ENEX 151)",
+      "url": "/materials/bct/bct-electronic-device-and-circuits-enex151.pdf",
+      "source": "Digitalnce / NCE Library (IOE Questions)",
+      "uploaded_at": "2026-12-28T12:35:00",
+      "is_published": true
+    },
+    {
+      "id": "bct-ensh151-pyq",
+      "subject_id": "bct-ensh151",
+      "subject_slug": "bct-engineering-mathematics-ii-ensh151",
+      "title": "IOE Past Questions — Engineering Mathematics II (ENSH 151)",
+      "url": "/materials/bct/bct-engineering-mathematics-ii-ensh151.pdf",
+      "source": "Digitalnce / NCE Library (IOE Questions)",
+      "uploaded_at": "2026-12-28T12:35:00",
+      "is_published": true
+    },
+    {
+      "id": "bct-ensh153-pyq",
+      "subject_id": "bct-ensh153",
+      "subject_slug": "bct-engineering-chemistry-ensh153",
+      "title": "IOE Past Questions — Engineering Chemistry (ENSH 153)",
+      "url": "/materials/bct/bct-engineering-chemistry-ensh153.pdf",
+      "source": "Digitalnce / NCE Library (IOE Questions)",
+      "uploaded_at": "2026-12-28T12:35:00",
+      "is_published": true
+    },
+    {
+      "id": "bct-enct201-pyq",
+      "subject_id": "bct-enct201",
+      "subject_slug": "bct-computer-graphics-and-visualization-enct201",
+      "title": "IOE Past Questions — Computer Graphics and Visualization (ENCT 201)",
+      "url": "/materials/bct/bct-computer-graphics-and-visualization-enct201.pdf",
+      "source": "Digitalnce / NCE Library (IOE Questions)",
+      "uploaded_at": "2026-12-28T12:35:00",
+      "is_published": true
+    },
+    {
+      "id": "bct-enct202-pyq",
+      "subject_id": "bct-enct202",
+      "subject_slug": "bct-foundation-of-data-science-enct202",
+      "title": "IOE Past Questions — Foundation of Data Science (ENCT 202)",
+      "url": "/materials/bct/bct-foundation-of-data-science-enct202.pdf",
+      "source": "Digitalnce / NCE Library (IOE Questions)",
+      "uploaded_at": "2026-12-28T12:35:00",
+      "is_published": true
+    },
+    {
+      "id": "bct-enct203-pyq",
+      "subject_id": "bct-enct203",
+      "subject_slug": "bct-theory-of-computation-enct203",
+      "title": "IOE Past Questions — Theory of Computation (ENCT 203)",
+      "url": "/materials/bct/bct-theory-of-computation-enct203.pdf",
+      "source": "Digitalnce / NCE Library (IOE Questions)",
+      "uploaded_at": "2026-12-28T12:35:00",
+      "is_published": true
+    },
+    {
+      "id": "bct-enex201-pyq",
+      "subject_id": "bct-enex201",
+      "subject_slug": "bct-microprocessors-enex201",
+      "title": "IOE Past Questions — Microprocessors (ENEX 201)",
+      "url": "/materials/bct/bct-microprocessors-enex201.pdf",
+      "source": "Digitalnce / NCE Library (IOE Questions)",
+      "uploaded_at": "2026-12-28T12:35:00",
+      "is_published": true
+    },
+    {
+      "id": "bct-ensh201-pyq",
+      "subject_id": "bct-ensh201",
+      "subject_slug": "bct-engineering-mathematics-iii-ensh201",
+      "title": "IOE Past Questions — Engineering Mathematics III (ENSH 201)",
+      "url": "/materials/bct/bct-engineering-mathematics-iii-ensh201.pdf",
+      "source": "Digitalnce / NCE Library (IOE Questions)",
+      "uploaded_at": "2026-12-28T12:35:00",
+      "is_published": true
+    },
+    {
+      "id": "bct-ensh204-pyq",
+      "subject_id": "bct-ensh204",
+      "subject_slug": "bct-communication-english-ensh204",
+      "title": "IOE Past Questions — Communication English (ENSH 204)",
+      "url": "/materials/bct/bct-communication-english-ensh204.pdf",
+      "source": "Digitalnce / NCE Library (IOE Questions)",
+      "uploaded_at": "2026-12-28T12:35:00",
+      "is_published": true
+    },
+    {
+      "id": "bct-enct252-pyq",
+      "subject_id": "bct-enct252",
+      "subject_slug": "bct-data-structure-and-algorithm-enct252",
+      "title": "IOE Past Questions — Data Structure and Algorithm (ENCT 252)",
+      "url": "/materials/bct/bct-data-structure-and-algorithm-enct252.pdf",
+      "source": "Digitalnce / NCE Library (IOE Questions)",
+      "uploaded_at": "2026-12-28T12:35:00",
+      "is_published": true
+    },
+    {
+      "id": "bct-enct253-pyq",
+      "subject_id": "bct-enct253",
+      "subject_slug": "bct-data-communication-enct253",
+      "title": "IOE Past Questions — Data Communication (ENCT 253)",
+      "url": "/materials/bct/bct-data-communication-enct253.pdf",
+      "source": "Digitalnce / NCE Library (IOE Questions)",
+      "uploaded_at": "2026-12-28T12:35:00",
+      "is_published": true
+    },
+    {
+      "id": "bct-enct254-pyq",
+      "subject_id": "bct-enct254",
+      "subject_slug": "bct-operating-system-enct254",
+      "title": "IOE Past Questions — Operating System (ENCT 254)",
+      "url": "/materials/bct/bct-operating-system-enct254.pdf",
+      "source": "Digitalnce / NCE Library (IOE Questions)",
+      "uploaded_at": "2026-12-28T12:35:00",
+      "is_published": true
+    },
+    {
+      "id": "bct-enex252-pyq",
+      "subject_id": "bct-enex252",
+      "subject_slug": "bct-instrumentation-enex252",
+      "title": "IOE Past Questions — Instrumentation (ENEX 252)",
+      "url": "/materials/bct/bct-instrumentation-enex252.pdf",
+      "source": "Digitalnce / NCE Library (IOE Questions)",
+      "uploaded_at": "2026-12-28T12:35:00",
+      "is_published": true
+    },
+    {
+      "id": "bct-enex254-pyq",
+      "subject_id": "bct-enex254",
+      "subject_slug": "bct-electromagnetics-enex254",
+      "title": "IOE Past Questions — Electromagnetics (ENEX 254)",
+      "url": "/materials/bct/bct-electromagnetics-enex254.pdf",
+      "source": "Digitalnce / NCE Library (IOE Questions)",
+      "uploaded_at": "2026-12-28T12:35:00",
+      "is_published": true
+    },
+    {
+      "id": "bct-ensh252-pyq",
+      "subject_id": "bct-ensh252",
+      "subject_slug": "bct-numerical-methods-ensh252",
+      "title": "IOE Past Questions — Numerical Methods (ENSH 252)",
+      "url": "/materials/bct/bct-numerical-methods-ensh252.pdf",
+      "source": "Digitalnce / NCE Library (IOE Questions)",
+      "uploaded_at": "2026-12-28T12:35:00",
+      "is_published": true
+    },
+    {
+      "id": "bct-enct301-pyq",
+      "subject_id": "bct-enct301",
+      "subject_slug": "bct-database-management-system-enct301",
+      "title": "IOE Past Questions — Database Management System (ENCT 301)",
+      "url": "/materials/bct/bct-database-management-system-enct301.pdf",
+      "source": "Digitalnce / NCE Library (IOE Questions)",
+      "uploaded_at": "2026-12-28T12:35:00",
+      "is_published": true
+    },
+    {
+      "id": "bct-enct302-pyq",
+      "subject_id": "bct-enct302",
+      "subject_slug": "bct-web-application-programming-enct302",
+      "title": "IOE Past Questions — Web Application Programming (ENCT 302)",
+      "url": "/materials/bct/bct-web-application-programming-enct302.pdf",
+      "source": "Digitalnce / NCE Library (IOE Questions)",
+      "uploaded_at": "2026-12-28T12:35:00",
+      "is_published": true
+    },
+    {
+      "id": "bct-enct303-pyq",
+      "subject_id": "bct-enct303",
+      "subject_slug": "bct-computer-organization-and-architecture-enct303",
+      "title": "IOE Past Questions — Computer Organization and Architecture (ENCT 303)",
+      "url": "/materials/bct/bct-computer-organization-and-architecture-enct303.pdf",
+      "source": "Digitalnce / NCE Library (IOE Questions)",
+      "uploaded_at": "2026-12-28T12:35:00",
+      "is_published": true
+    },
+    {
+      "id": "bct-enct304-pyq",
+      "subject_id": "bct-enct304",
+      "subject_slug": "bct-computer-networks-enct304",
+      "title": "IOE Past Questions — Computer Networks (ENCT 304)",
+      "url": "/materials/bct/bct-computer-networks-enct304.pdf",
+      "source": "Digitalnce / NCE Library (IOE Questions)",
+      "uploaded_at": "2026-12-28T12:35:00",
+      "is_published": true
+    },
+    {
+      "id": "bct-ensh304-pyq",
+      "subject_id": "bct-ensh304",
+      "subject_slug": "bct-probability-and-statistics-ensh304",
+      "title": "IOE Past Questions — Probability and Statistics (ENSH 304)",
+      "url": "/materials/bct/bct-probability-and-statistics-ensh304.pdf",
+      "source": "Digitalnce / NCE Library (IOE Questions)",
+      "uploaded_at": "2026-12-28T12:35:00",
+      "is_published": true
+    },
+    {
+      "id": "bct-ence356-pyq",
+      "subject_id": "bct-ence356",
+      "subject_slug": "bct-engineering-economics-ence356",
+      "title": "IOE Past Questions — Engineering Economics (ENCE 356)",
+      "url": "/materials/bct/bct-engineering-economics-ence356.pdf",
+      "source": "Digitalnce / NCE Library (IOE Questions)",
+      "uploaded_at": "2026-12-28T12:35:00",
+      "is_published": true
+    },
+    {
+      "id": "bct-enct351-pyq",
+      "subject_id": "bct-enct351",
+      "subject_slug": "bct-artificial-intelligence-enct351",
+      "title": "IOE Past Questions — Artificial Intelligence (ENCT 351)",
+      "url": "/materials/bct/bct-artificial-intelligence-enct351.pdf",
+      "source": "Digitalnce / NCE Library (IOE Questions)",
+      "uploaded_at": "2026-12-28T12:35:00",
+      "is_published": true
+    },
+    {
+      "id": "bct-enct352-pyq",
+      "subject_id": "bct-enct352",
+      "subject_slug": "bct-software-engineering-enct352",
+      "title": "IOE Past Questions — Software Engineering (ENCT 352)",
+      "url": "/materials/bct/bct-software-engineering-enct352.pdf",
+      "source": "Digitalnce / NCE Library (IOE Questions)",
+      "uploaded_at": "2026-12-28T12:35:00",
+      "is_published": true
+    }
+  ]
+}

@@ -3,7 +3,7 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useBookmarks } from '../../hooks/useBookmarks'
 import { formatAdAndBsDateTime } from '../../lib/nepaliDate'
-import { isSafeHttpUrl } from '../../lib/validators'
+import { isSafeResourceUrl } from '../../lib/validators'
 import { MATERIAL_TABS, type Material } from '../../types/academic'
 import { ReportBrokenLinkModal } from './ReportBrokenLinkModal'
 import { ResourcePreviewModal } from './ResourcePreviewModal'
@@ -22,7 +22,7 @@ export function MaterialCard({ material, showSubjectLink = false }: MaterialCard
   const tabLabel =
     MATERIAL_TABS.find((t) => t.key === material.category)?.shortLabel ?? material.category
   const dateInfo = formatAdAndBsDateTime(material.uploaded_at)
-  const safeHref = isSafeHttpUrl(material.url) ? material.url : '#'
+  const safeHref = isSafeResourceUrl(material.url) ? material.url : '#'
 
   return (
     <>

@@ -135,3 +135,15 @@
 | 2026-12-28 | Validation | `src/lib/validators.ts` | Add `isSafeResourceUrl` for site-local asset paths while rejecting protocol-relative, traversal, and script URLs | +16 | -0 |
 | 2026-12-28 | Tests | `tests/core.test.ts` | Cover `isSafeResourceUrl` acceptance and rejection cases | +15 | -0 |
 
+## 2026-12-28 — BCT past question papers
+
+| Date | Step | File | Purpose | Added | Removed |
+|---|---|---|---|---|---|
+| 2026-12-28 | BCT PYQ | `public/materials/bct/*.pdf` | Download 30 BCT new-course past question PDFs from Digitalnce Drive links into local materials | n/a | n/a |
+| 2026-12-28 | BCT PYQ | `bct-pyq.json` | Add BCT PYQ catalog with local PDF URLs, titles, source, and download date | +313 | -0 |
+| 2026-12-28 | BCT PYQ | `src/data/sampleData.ts` | Import BCT PYQ catalog and map entries into `SUBJECT_MATERIALS` as `old_questions` materials | +46 | -0 |
+| 2026-12-28 | BCT PYQ | `src/types/academic.ts` | Extend `Material.resource_type` to support local PDF resources | +1 | -1 |
+| 2026-12-28 | BCT PYQ | `src/components/study/MaterialCard.tsx` | Accept safe local resource URLs when rendering material links | +2 | -2 |
+| 2026-12-28 | BCT PYQ | `src/components/study/ResourcePreviewModal.tsx` | Add inline preview support for local/GitHub PDF resources | +16 | -7 |
+| 2026-12-28 | BCT PYQ | `vercel.json` | Allow GitHub raw PDF previews in CSP `frame-src` | +1 | -1 |
+| 2026-12-28 | BCT PYQ | `tests/core.test.ts` | Cover local and remote PDF URL validation | +8 | -0 |

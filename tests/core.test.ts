@@ -36,6 +36,14 @@ test('Nepal timezone conversion locks BS calendar date to Asia/Kathmandu', () =>
 test('Google Drive, YouTube, email, and safe URL validators reject unsafe inputs', () => {
   assert.equal(isSafeHttpUrl('javascript:alert(1)'), false)
   assert.equal(isSafeHttpUrl('https://drive.google.com/file/d/abc123/view'), true)
+  assert.equal(isSafeResourceUrl('/materials/bct/bct-computer-networks-enct304.pdf'), true)
+  assert.equal(
+    isSafeResourceUrl('https://raw.githubusercontent.com/YourZara/tcc-student-portal/main/public/materials/bct/test.pdf'),
+    true,
+  )
+  assert.equal(isSafeResourceUrl('//evil.example.com/test.pdf'), false)
+  assert.equal(isSafeResourceUrl('/materials/../secret.pdf'), false)
+  assert.equal(isSafeResourceUrl('javascript:alert(1)'), false)
 
   const driveFile = parseGoogleDriveUrl('https://drive.google.com/file/d/1AbCdEfGhIjK/view?usp=sharing')
   assert.equal(driveFile.valid, true)

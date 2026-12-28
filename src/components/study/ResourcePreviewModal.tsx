@@ -1,12 +1,12 @@
 import { AlertCircle, ExternalLink, X } from 'lucide-react'
 import { useEffect } from 'react'
-import { parseGoogleDriveUrl, parseYouTubeUrl } from '../../lib/validators'
+import { isSafeResourceUrl, parseGoogleDriveUrl, parseYouTubeUrl } from '../../lib/validators'
 
 interface PreviewModalProps {
   isOpen: boolean
   title: string
   url: string
-  resourceType: 'drive' | 'youtube'
+  resourceType: 'drive' | 'youtube' | 'pdf'
   onClose: () => void
 }
 
@@ -29,13 +29,16 @@ export function ResourcePreviewModal({
   if (!isOpen) return null
 
   const isSampleId = url.includes('1SAMPLE_')
+  const isPdf = resourceType === 'pdf'
   const driveParsed = resourceType === 'drive' ? parseGoogleDriveUrl(url) : null
   const ytParsed = resourceType === 'youtube' ? parseYouTubeUrl(url) : null
-  const openUrl = driveParsed?.openUrl || ytParsed?.openUrl || ''
+  const pdfUrl = isPdf && isSafeResourceUrl(url) ? url : undefined
+  const openUrl = driveParsed?.openUrl || ytParsed?.openUrl || pdfUrl || ''
   const ytEmbed = ytParsed?.valid ? ytParsed.embedUrl : undefined
   const driveEmbed = driveParsed?.valid && !isSampleId ? driveParsed.previewUrl : undefined
-  const canEmbed = Boolean(driveEmbed)
-  const embedSrc = driveEmbed
+  const pdfEmbed = pdfUrl
+  const canEmbed = Boolean(driveEmbed || pdfEmbed)
+  const embedSrc = driveEmbed || pdfEmbed
 
   return (
     <div
@@ -58,7 +61,11 @@ export function ResourcePreviewModal({
               {title}
             </h2>
             <p className="text-xs text-[var(--color-text-muted)]">
-              {resourceType === 'youtube' ? 'YouTube Course Preview' : 'Google Drive Document Preview'}
+              {resourceType === 'youtube'
+                ? 'YouTube Course Preview'
+                : isPdf
+                  ? 'PDF Document Preview'
+                  : 'Google Drive Document Preview'}
             </p>
           </div>
           <div className="flex shrink-0 items-center gap-2">
@@ -117,7 +124,9 @@ export function ResourcePreviewModal({
               <p className="mx-auto mt-1.5 max-w-md text-xs leading-relaxed text-[var(--color-text-muted)]">
                 {isSampleId
                   ? 'This entry uses a clearly marked sample Google Drive URL. Once real Drive file links (set to "Anyone with the link: Viewer") are added, the live PDF/document preview renders right here.'
-                  : 'This Google Drive item can be opened directly in a new tab using the Open button.'}
+                  : isPdf
+                    ? 'This PDF can be opened directly in a new tab using the Open button.'
+                    : 'This Google Drive item can be opened directly in a new tab using the Open button.'}
               </p>
               {openUrl && (
                 <a

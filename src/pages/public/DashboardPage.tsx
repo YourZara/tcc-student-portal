@@ -1,511 +1,151 @@
-import { ChevronRight, Filter, FolderOpen, RotateCcw, Search } from 'lucide-react'
-import { useMemo, useState } from 'react'
+import { Building2, Monitor, Cpu, Zap, Settings, MapPinned, ArrowUpRight, FolderOpen, Plus, ChevronRight } from 'lucide-react'
+import { useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
-import { MaterialCard } from '../../components/study/MaterialCard'
-import { CardGridSkeleton, EmptyState, ErrorState } from '../../components/ui/States'
-import { useAsyncData } from '../../hooks/useAsyncData'
-import { fetchPublishedMaterials, fetchPublishedSubjects } from '../../lib/repository'
+import { CATALOG_PROGRAMS, CATALOG_SUBJECTS, SUBJECT_MATERIALS } from '../../data/sampleData'
+import published from '../../data/dashboard-links.json'
 import { usePageSeo } from '../../lib/seo'
+import { isSafeHttpUrl } from '../../lib/validators'
+
+const faculties = [
+  ['BCE', 'Civil', Building2, '#087e83'],
+  ['BCT', 'Computer', Monitor, '#3662c4'],
+  ['BEI', 'Electronics', Cpu, '#8354ba'],
+  ['BEL', 'Electrical', Zap, '#b25b0b'],
+  ['BME', 'Mechanical', Settings, '#bc455d'],
+  ['BGE', 'Geomatics', MapPinned, '#258353'],
+] as const
+const categories = ['Resources', 'PYQ', 'Syllabus'] as const
+type Entry = { subject: string; category: typeof categories[number]; title: string; url: string }
+const shared: Entry[] = published
+const builtIn: Entry[] = SUBJECT_MATERIALS.filter(m => m.is_published && !m.is_sample).map(m => ({
+  subject: m.subject_slug, title: m.title, url: m.url,
+  category: m.category === 'syllabus' ? 'Syllabus' : m.category === 'old_questions' ? 'PYQ' : 'Resources',
+}))
+const storageKey = 'tcc-dashboard-drafts-v1'
+function valid(entry: Entry) {
+  return entry && typeof entry.title === 'string' && entry.title.trim() &&
+    categories.includes(entry.category) && isSafeHttpUrl(entry.url) &&
+    CATALOG_SUBJECTS.some(s => s.slug === entry.subject)
+}
+function readDrafts(): Entry[] {
+  try {
+    const data = JSON.parse(localStorage.getItem(storageKey) || '[]')
+    return Array.isArray(data) ? data.filter(valid) : []
+  } catch { return [] }
+}
+const panel = 'rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)]'
+const field = 'min-w-0 rounded-xl border border-[var(--color-border)] bg-[var(--color-bg)] px-3 py-2 text-sm'
+const action = 'inline-flex items-center justify-center gap-2 rounded-xl bg-[var(--color-primary)] px-4 py-2 text-sm font-semibold text-white'
+const muted = 'text-[var(--color-text-muted)]'
 
 export function DashboardPage() {
-  const [searchParams, setSearchParams] = useSearchParams()
-  const [keyword, setKeyword] = useState('')
-
-  const selectedLevel = searchParams.get('level') || ''
-  const selectedFaculty = searchParams.get('faculty') || ''
-  const selectedSemester = searchParams.get('semester') || ''
-  const selectedSubjectSlug = searchParams.get('subject') || ''
-  const selectedChapter = searchParams.get('chapter') || ''
-
-  usePageSeo({
-    title: 'Study Dashboard',
-    description:
-      'Navigate study materials by Level, Faculty, Semester, Subject, and Chapter with breadcrumbs and instant filters.',
-  })
-
-  const { data, loading, error, reload: loadData } = useAsyncData(
-    async () => {
-      const [subjects, materials] = await Promise.all([
-        fetchPublishedSubjects(),
-        fetchPublishedMaterials(),
-      ])
-      return { subjects, materials }
-    },
-    'Could not load the Study Dashboard catalog.',
-  )
-
-  const subjects = useMemo(() => data?.subjects ?? [], [data])
-  const materials = useMemo(() => data?.materials ?? [], [data])
-
-  const updateFilter = (key: string, value: string) => {
-    const next = new URLSearchParams(searchParams)
-    if (value) next.set(key, value)
-    else next.delete(key)
-
-    // Clear downstream hierarchy when an upstream level changes
-    if (key === 'level') {
-      next.delete('faculty')
-      next.delete('semester')
-      next.delete('subject')
-      next.delete('chapter')
-    } else if (key === 'faculty') {
-      next.delete('semester')
-      next.delete('subject')
-      next.delete('chapter')
-    } else if (key === 'semester') {
-      next.delete('subject')
-      next.delete('chapter')
-    } else if (key === 'subject') {
-      next.delete('chapter')
-    }
-
-    setSearchParams(next)
+  usePageSeo({title: 'Study Dashboard', description: 'Find resources, previous-year questions and syllabi by faculty and semester.'})
+  const [params, setParams] = useSearchParams()
+  const [drafts, setDrafts] = useState(readDrafts)
+  const [message, setMessage] = useState('')
+  const [editing, setEditing] = useState(false)
+  const program = CATALOG_PROGRAMS.find(p => [p.faculty,p.short_code].includes(params.get('faculty') || ''))
+  const semester = Number(params.get('semester'))
+  const subjects = CATALOG_SUBJECTS.filter(s => s.program_id === program?.id && s.semester === semester)
+  const selected = subjects.find(s => s.slug === params.get('subject'))
+  const category = categories.find(c => c === params.get('category')) || 'Resources'
+  const entries = [...builtIn, ...shared.filter(valid)]
+  const pending = drafts.filter(d => !entries.some(e => e.url === d.url && e.subject === d.subject && e.category === d.category))
+  const available = [...entries,...pending].filter(e => subjects.some(s => s.slug === e.subject) && (!selected || selected.slug === e.subject))
+  const visible = available.filter(e => e.category === category)
+  function navigate(next: Record<string,string>) {
+    setParams(next)
+    setMessage('')
+    setEditing(false)
   }
-
-  const clearAllFilters = () => {
-    setKeyword('')
-    setSearchParams({})
+  function save(next: Entry[], feedback: string) {
+    try {
+      localStorage.setItem(storageKey, JSON.stringify(next))
+      setDrafts(next)
+      setEditing(false)
+      setMessage(feedback)
+    } catch { setMessage('Could not save changes. Check your browser storage permissions and space.') }
   }
-
-  const levels = useMemo(() => Array.from(new Set(subjects.map((s) => s.level))), [subjects])
-
-  const faculties = useMemo(
-    () =>
-      Array.from(
-        new Set(
-          subjects
-            .filter((s) => !selectedLevel || s.level === selectedLevel)
-            .map((s) => s.faculty),
-        ),
-      ),
-    [subjects, selectedLevel],
-  )
-
-  const semesters = useMemo(
-    () =>
-      Array.from(
-        new Set(
-          subjects
-            .filter(
-              (s) =>
-                (!selectedLevel || s.level === selectedLevel) &&
-                (!selectedFaculty || s.faculty === selectedFaculty),
-            )
-            .map((s) => s.semester),
-        ),
-      ).sort((a, b) => a - b),
-    [subjects, selectedLevel, selectedFaculty],
-  )
-
-  const filteredSubjects = useMemo(() => {
-    const q = keyword.trim().toLowerCase()
-    return subjects.filter((s) => {
-      if (selectedLevel && s.level !== selectedLevel) return false
-      if (selectedFaculty && s.faculty !== selectedFaculty) return false
-      if (selectedSemester && String(s.semester) !== selectedSemester) return false
-      if (
-        q &&
-        !s.name.toLowerCase().includes(q) &&
-        !s.code.toLowerCase().includes(q) &&
-        !s.chapters.some((c) => c.toLowerCase().includes(q))
-      ) {
-        return false
-      }
-      return true
-    })
-  }, [subjects, selectedLevel, selectedFaculty, selectedSemester, keyword])
-
-  const activeSubject = useMemo(
-    () => subjects.find((s) => s.slug === selectedSubjectSlug) ?? null,
-    [subjects, selectedSubjectSlug],
-  )
-
-  const activeChapters = useMemo(() => activeSubject?.chapters ?? [], [activeSubject])
-
-  const filteredMaterials = useMemo(() => {
-    if (!activeSubject) return []
-    const q = keyword.trim().toLowerCase()
-    return materials.filter((m) => {
-      if (m.subject_slug !== activeSubject.slug) return false
-      if (selectedChapter && m.chapter !== selectedChapter) return false
-      if (
-        q &&
-        !m.title.toLowerCase().includes(q) &&
-        !m.description.toLowerCase().includes(q) &&
-        !m.chapter.toLowerCase().includes(q)
-      ) {
-        return false
-      }
-      return true
-    })
-  }, [materials, activeSubject, selectedChapter, keyword])
-
+  const faculty = program?.short_code || ''
   return (
-    <div className="mx-auto max-w-7xl space-y-6 px-4 py-8 sm:px-6">
-      {/* Header & Breadcrumbs */}
-      <div className="space-y-3">
-        <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-1.5 text-xs">
-          <button
-            type="button"
-            onClick={clearAllFilters}
-            className="font-semibold text-[var(--color-primary)] hover:underline"
-          >
-            All Levels
+    <div className="mx-auto max-w-6xl space-y-7 px-4 py-8 sm:px-6 sm:py-12">
+      <header>
+        <p className="text-xs font-bold uppercase tracking-[0.18em] text-[var(--color-primary)]">Academic library</p>
+        <h1 className="mt-2 text-3xl font-bold tracking-tight sm:text-4xl">Study Dashboard</h1>
+        <p className={'mt-2 ' + muted}>Choose a faculty and semester to find study materials, previous-year questions and syllabi.</p>
+      </header>
+      <section aria-label="Faculty" className="grid grid-cols-2 gap-3 md:grid-cols-3">
+        {faculties.map(([code,name,Icon,color]) => (
+          <button key={code} aria-pressed={faculty === code} onClick={() => navigate({faculty:code})}
+            className={panel + ' flex flex-col items-start gap-3 p-4 text-left transition hover:shadow-md aria-pressed:ring-2 aria-pressed:ring-[var(--color-primary)] sm:flex-row sm:items-center sm:p-5'}>
+            <span style={{backgroundColor:color}} className="rounded-xl p-3 text-white"><Icon size={23}/></span>
+            <span><strong className="block sm:text-lg">{name}</strong><span className={'text-xs ' + muted}>{code} · 8 semesters</span></span>
+            <ChevronRight className="ml-auto hidden sm:block" size={18}/>
           </button>
-
-          {selectedLevel && (
-            <>
-              <ChevronRight className="h-3.5 w-3.5 text-[var(--color-text-muted)]" aria-hidden="true" />
-              <button
-                type="button"
-                onClick={() => updateFilter('level', selectedLevel)}
-                className="font-semibold text-[var(--color-primary)] hover:underline"
-              >
-                {selectedLevel}
-              </button>
-            </>
-          )}
-
-          {selectedFaculty && (
-            <>
-              <ChevronRight className="h-3.5 w-3.5 text-[var(--color-text-muted)]" aria-hidden="true" />
-              <button
-                type="button"
-                onClick={() => updateFilter('faculty', selectedFaculty)}
-                className="font-semibold text-[var(--color-primary)] hover:underline"
-              >
-                {selectedFaculty}
-              </button>
-            </>
-          )}
-
-          {selectedSemester && (
-            <>
-              <ChevronRight className="h-3.5 w-3.5 text-[var(--color-text-muted)]" aria-hidden="true" />
-              <button
-                type="button"
-                onClick={() => updateFilter('semester', selectedSemester)}
-                className="font-semibold text-[var(--color-primary)] hover:underline"
-              >
-                Semester {selectedSemester}
-              </button>
-            </>
-          )}
-
-          {activeSubject && (
-            <>
-              <ChevronRight className="h-3.5 w-3.5 text-[var(--color-text-muted)]" aria-hidden="true" />
-              <button
-                type="button"
-                onClick={() => updateFilter('subject', activeSubject.slug)}
-                className="font-semibold text-[var(--color-primary)] hover:underline"
-              >
-                {activeSubject.code} · {activeSubject.name}
-              </button>
-            </>
-          )}
-
-          {selectedChapter && (
-            <>
-              <ChevronRight className="h-3.5 w-3.5 text-[var(--color-text-muted)]" aria-hidden="true" />
-              <span className="font-semibold text-[var(--color-text)]">{selectedChapter}</span>
-            </>
-          )}
-        </nav>
-
-        <div className="flex flex-wrap items-end justify-between gap-4">
-          <div>
-            <h1 className="text-2xl font-extrabold tracking-tight text-[var(--color-secondary)] sm:text-3xl">
-              Study Dashboard
-            </h1>
-            <p className="mt-1 text-sm text-[var(--color-text-muted)]">
-              Filter by Level, Faculty, Semester, Subject, and Chapter. Sample curriculum data is
-              clearly marked until your live catalog is published.
-            </p>
-          </div>
-          {(selectedLevel ||
-            selectedFaculty ||
-            selectedSemester ||
-            selectedSubjectSlug ||
-            keyword) && (
-            <button
-              type="button"
-              onClick={clearAllFilters}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] px-3.5 py-2 text-xs font-semibold text-[var(--color-text)] hover:border-[var(--color-primary)]"
-            >
-              <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
-              Reset filters
-            </button>
-          )}
-        </div>
-      </div>
-
-      {/* Hierarchy Filters */}
-      <section className="academic-card rounded-2xl p-4 sm:p-5" aria-label="Catalog Filters">
-        <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[var(--color-secondary)]">
-          <Filter className="h-3.5 w-3.5 text-[var(--color-accent)]" aria-hidden="true" />
-          <span>Level &gt; Faculty &gt; Semester &gt; Subject &gt; Chapter</span>
-        </div>
-
-        <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5">
-          <div>
-            <label htmlFor="filter-level" className="block text-xs font-semibold text-[var(--color-text)]">
-              Level
-            </label>
-            <select
-              id="filter-level"
-              value={selectedLevel}
-              onChange={(e) => updateFilter('level', e.target.value)}
-              className="mt-1 w-full rounded-xl border border-[var(--color-border)] bg-[var(--color-bg)] px-3 py-2 text-sm text-[var(--color-text)]"
-            >
-              <option value="">All Levels</option>
-              {levels.map((lvl) => (
-                <option key={lvl} value={lvl}>
-                  {lvl}
-                </option>
-              ))}
-            </select>
-          </div>
-
-          <div>
-            <label htmlFor="filter-faculty" className="block text-xs font-semibold text-[var(--color-text)]">
-              Faculty
-            </label>
-            <select
-              id="filter-faculty"
-              value={selectedFaculty}
-              onChange={(e) => updateFilter('faculty', e.target.value)}
-              className="mt-1 w-full rounded-xl border border-[var(--color-border)] bg-[var(--color-bg)] px-3 py-2 text-sm text-[var(--color-text)]"
-            >
-              <option value="">All Faculties</option>
-              {faculties.map((fac) => (
-                <option key={fac} value={fac}>
-                  {fac}
-                </option>
-              ))}
-            </select>
-          </div>
-
-          <div>
-            <label htmlFor="filter-semester" className="block text-xs font-semibold text-[var(--color-text)]">
-              Semester
-            </label>
-            <select
-              id="filter-semester"
-              value={selectedSemester}
-              onChange={(e) => updateFilter('semester', e.target.value)}
-              className="mt-1 w-full rounded-xl border border-[var(--color-border)] bg-[var(--color-bg)] px-3 py-2 text-sm text-[var(--color-text)]"
-            >
-              <option value="">All Semesters</option>
-              {semesters.map((sem) => (
-                <option key={sem} value={String(sem)}>
-                  Semester {sem}
-                </option>
-              ))}
-            </select>
-          </div>
-
-          <div>
-            <label htmlFor="filter-subject" className="block text-xs font-semibold text-[var(--color-text)]">
-              Subject
-            </label>
-            <select
-              id="filter-subject"
-              value={selectedSubjectSlug}
-              onChange={(e) => updateFilter('subject', e.target.value)}
-              className="mt-1 w-full rounded-xl border border-[var(--color-border)] bg-[var(--color-bg)] px-3 py-2 text-sm text-[var(--color-text)]"
-            >
-              <option value="">All Subjects ({filteredSubjects.length})</option>
-              {filteredSubjects.map((sub) => (
-                <option key={sub.id} value={sub.slug}>
-                  {sub.code} — {sub.name} ({sub.faculty})
-                </option>
-              ))}
-            </select>
-          </div>
-
-          <div>
-            <label htmlFor="filter-keyword" className="block text-xs font-semibold text-[var(--color-text)]">
-              Keyword Search
-            </label>
-            <div className="relative mt-1">
-              <Search
-                className="pointer-events-none absolute top-2.5 left-3 h-4 w-4 text-[var(--color-text-muted)]"
-                aria-hidden="true"
-              />
-              <input
-                id="filter-keyword"
-                type="search"
-                value={keyword}
-                onChange={(e) => setKeyword(e.target.value)}
-                placeholder="Code, name, chapter…"
-                className="w-full rounded-xl border border-[var(--color-border)] bg-[var(--color-bg)] py-2 pr-3 pl-9 text-sm text-[var(--color-text)]"
-              />
-            </div>
-          </div>
-        </div>
-
-        {/* Chapter Pill Bar when a Subject is selected */}
-        {activeSubject && activeChapters.length > 0 && (
-          <div className="mt-4 border-t border-[var(--color-border)] pt-4">
-            <p className="text-xs font-bold text-[var(--color-secondary)]">
-              Chapters in {activeSubject.code} · {activeSubject.name}
-            </p>
-            <div className="mt-2 flex flex-wrap gap-2">
-              <button
-                type="button"
-                onClick={() => updateFilter('chapter', '')}
-                aria-pressed={!selectedChapter}
-                className={[
-                  'rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors',
-                  !selectedChapter
-                    ? 'bg-[var(--color-primary)] text-white'
-                    : 'border border-[var(--color-border)] bg-[var(--color-bg)] text-[var(--color-text)] hover:border-[var(--color-primary)]',
-                ].join(' ')}
-              >
-                All Chapters
-              </button>
-              {activeChapters.map((chap) => (
-                <button
-                  key={chap}
-                  type="button"
-                  onClick={() => updateFilter('chapter', chap)}
-                  aria-pressed={selectedChapter === chap}
-                  className={[
-                    'rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors',
-                    selectedChapter === chap
-                      ? 'bg-[var(--color-primary)] text-white'
-                      : 'border border-[var(--color-border)] bg-[var(--color-bg)] text-[var(--color-text)] hover:border-[var(--color-primary)]',
-                  ].join(' ')}
-                >
-                  {chap}
-                </button>
-              ))}
-            </div>
-          </div>
-        )}
+        ))}
       </section>
-
-      {/* Main Results */}
-      {loading ? (
-        <CardGridSkeleton count={6} />
-      ) : error ? (
-        <ErrorState message={error} onRetry={loadData} />
-      ) : activeSubject ? (
-        <section className="space-y-4">
-          <div className="academic-card flex flex-wrap items-center justify-between gap-4 rounded-2xl p-5">
-            <div>
-              <span className="text-xs font-bold uppercase tracking-wider text-[var(--color-accent)]">
-                {activeSubject.level} · {activeSubject.faculty} · Semester {activeSubject.semester}
-              </span>
-              <h2 className="mt-1 text-xl font-extrabold text-[var(--color-secondary)]">
-                {activeSubject.code} — {activeSubject.name} ({activeSubject.faculty})
-              </h2>
-              <p className="mt-1 text-sm text-[var(--color-text-muted)]">
-                {activeSubject.description}
-              </p>
-            </div>
-            <Link
-              to={`/subjects/${activeSubject.slug}`}
-              className="inline-flex shrink-0 items-center gap-2 rounded-xl bg-[var(--color-primary)] px-4 py-2.5 text-xs font-bold text-white hover:bg-[var(--color-primary-hover)]"
-            >
-              <FolderOpen className="h-4 w-4" aria-hidden="true" />
-              Open Full 8-Tab Subject Page
-            </Link>
+      {program && <section aria-label="Semester">
+        <h2 className="mb-3 text-xl font-bold">{program.faculty}</h2>
+        <div className="grid grid-cols-4 gap-2 sm:grid-cols-8">
+          {Array.from({length:8},(_,i)=>i+1).map(n =>
+            <button key={n} aria-pressed={semester === n} onClick={() => navigate({faculty,semester:String(n)})}
+              className={semester === n ? action : panel + ' py-3 text-sm font-semibold hover:border-[var(--color-primary)]'}>Sem {n}</button>)}
+        </div>
+      </section>}
+      {!!subjects.length && <section className={panel + ' space-y-5 p-4 sm:p-6'}>
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <h2 className="text-xl font-bold">{faculty} · Semester {semester}</h2>
+          <select aria-label="Filter by subject" className={field + ' max-w-full'} value={selected?.slug || ''}
+            onChange={e => navigate({faculty,semester:String(semester),category,subject:e.target.value})}>
+            <option value="">All subjects ({subjects.length})</option>
+            {subjects.map(s => <option key={s.slug} value={s.slug}>{s.name} · {s.code}</option>)}
+          </select>
+        </div>
+        <div className="flex gap-3 border-b border-[var(--color-border)] sm:gap-6">
+          {categories.map(c => <button key={c} aria-pressed={c === category}
+            className="border-b-2 border-transparent pb-3 text-sm font-semibold aria-pressed:border-[var(--color-primary)] aria-pressed:text-[var(--color-primary)]"
+            onClick={() => navigate({faculty, semester:String(semester), category:c, subject:selected?.slug || ''})}>
+            {c} <span className="text-xs">{available.filter(e => e.category === c).length}</span>
+          </button>)}
+        </div>
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h3 className="font-semibold">{category === 'PYQ' ? 'Previous-year questions' : category}</h3>
+          <button className={action} aria-expanded={editing} onClick={() => {setEditing(!editing); setMessage('')}}>
+            {editing ? 'Cancel' : <><Plus size={16}/>Add link</>}
+          </button>
+        </div>
+        {editing && <form className="grid gap-3" onSubmit={event => {
+          event.preventDefault()
+          const data = new FormData(event.currentTarget)
+          const item = {subject:String(data.get('subject')),category,title:String(data.get('title')).trim(),url:String(data.get('url')).trim()}
+          if (!valid(item)) return setMessage('Enter a title and an HTTP or HTTPS link.')
+          if (available.some(e => e.subject === item.subject && e.category === category && e.url === item.url)) return setMessage('This link already exists for this subject and category.')
+          save([...pending,item], 'Draft saved in this browser.')
+        }}>
+          <p className={'text-sm ' + muted}>Save a private draft for {category}. Use a shareable file or website link. Export drafts below to publish through the repository.</p>
+          <select name="subject" aria-label="Subject for link" required className={field} defaultValue={selected?.slug || ''}>
+            <option value="">Choose subject</option>
+            {(selected ? [selected] : subjects).map(s => <option key={s.slug} value={s.slug}>{s.name}</option>)}
+          </select>
+          <input className={field} name="title" aria-label="Title" placeholder="Title" required maxLength={200}/>
+          <input className={field} name="url" aria-label="Resource URL" type="url" placeholder="https://" required/>
+          <button className={action + ' justify-self-start'}>Save draft</button>
+        </form>}
+        <p role="status" className="text-sm empty:hidden">{message}</p>
+        {!visible.length && <div className={'grid justify-items-center gap-2 py-7 text-sm ' + muted}><FolderOpen/>No links yet for this selection.</div>}
+        {visible.map((e,i) => <article key={i} className="flex flex-wrap items-center gap-3 rounded-xl bg-[var(--color-bg)] p-4">
+          <div className="min-w-0 flex-1">
+            <Link className={'text-xs hover:underline ' + muted} to={'/subjects/'+e.subject}>{subjects.find(s=>s.slug===e.subject)?.name}</Link>
+            <a href={e.url} target="_blank" rel="noopener noreferrer" className="block break-words font-semibold hover:underline">{e.title} <ArrowUpRight className="inline" size={16}/></a>
           </div>
-
-          {filteredMaterials.length === 0 ? (
-            <EmptyState
-              title="No materials in this chapter yet"
-              description="Try selecting All Chapters or open the full Subject page to check all 8 resource tabs."
-              action={
-                <Link
-                  to={`/subjects/${activeSubject.slug}`}
-                  className="inline-flex rounded-lg bg-[var(--color-primary)] px-4 py-2 text-xs font-semibold text-white"
-                >
-                  View All Subject Tabs
-                </Link>
-              }
-            />
-          ) : (
-            <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
-              {filteredMaterials.map((mat) => (
-                <MaterialCard key={mat.id} material={mat} />
-              ))}
-            </div>
-          )}
-        </section>
-      ) : filteredSubjects.length === 0 ? (
-        <EmptyState
-          title="No subjects match your filters"
-          description="Try clearing your level, faculty, semester, or keyword filters to see all available subjects."
-          action={
-            <button
-              type="button"
-              onClick={clearAllFilters}
-              className="rounded-lg bg-[var(--color-primary)] px-4 py-2 text-xs font-semibold text-white hover:bg-[var(--color-primary-hover)]"
-            >
-              Reset All Filters
-            </button>
-          }
-        />
-      ) : (
-        <section aria-label="Matching Subjects">
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {filteredSubjects.map((sub) => {
-              const count = materials.filter((m) => m.subject_id === sub.id).length
-              return (
-                <div
-                  key={sub.id}
-                  className="academic-card flex flex-col justify-between rounded-2xl p-5"
-                >
-                  <div>
-                    <div className="flex flex-wrap items-center justify-between gap-2">
-                      <span className="rounded-md bg-[var(--color-primary-soft)] px-2.5 py-0.5 text-xs font-bold text-[var(--color-primary)]">
-                        {sub.code}
-                      </span>
-                      <span className="text-xs font-semibold text-[var(--color-text-muted)]">
-                        {sub.level} · Sem {sub.semester}
-                      </span>
-                    </div>
-                    <h2 className="mt-3 text-base font-bold text-[var(--color-text)]">
-                      {sub.name} ({sub.faculty})
-                    </h2>
-                    <p className="mt-0.5 text-xs font-medium text-[var(--color-accent)]">
-                      {sub.faculty}
-                    </p>
-                    {sub.description && (
-                      <p className="mt-2 line-clamp-2 text-sm text-[var(--color-text-muted)]">
-                        {sub.description}
-                      </p>
-                    )}
-                  </div>
-
-                  <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-[var(--color-border)] pt-3.5">
-                    {sub.chapters.length > 0 ? (
-                      <button
-                        type="button"
-                        onClick={() => updateFilter('subject', sub.slug)}
-                        className="text-xs font-semibold text-[var(--color-text-muted)] hover:text-[var(--color-primary)]"
-                      >
-                        Filter chapters ({sub.chapters.length})
-                      </button>
-                    ) : (
-                      <span />
-                    )}
-                    <Link
-                      to={`/subjects/${sub.slug}`}
-                      className="rounded-lg bg-[var(--color-primary)] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[var(--color-primary-hover)]"
-                    >
-                      Open ({count}) →
-                    </Link>
-                  </div>
-                </div>
-              )
-            })}
-          </div>
-        </section>
-      )}
+          {pending.includes(e) && <button className={field} onClick={()=>save(pending.filter(d=>d!==e),'Draft removed.')}>Remove draft</button>}
+        </article>)}
+      </section>}
+      {!!pending.length && <aside className={panel + ' space-y-3 p-5 text-sm'}>
+        <strong>{pending.length} local drafts across all faculties</strong>
+        <p>To publish, merge this download into src/data/dashboard-links.json and redeploy. The download includes existing shared links. Check for newer repository changes before replacing the file.</p>
+        <a className={action} download="dashboard-links.json" href={'data:application/json;charset=utf-8,'+encodeURIComponent(JSON.stringify([...shared,...pending],null,2))}>Export dashboard links</a>
+      </aside>}
     </div>
   )
 }

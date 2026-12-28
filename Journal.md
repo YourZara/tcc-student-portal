@@ -116,3 +116,11 @@
 |---|---|---|---|---|---|
 | 2026-12-17 | Hero image | `public/images/home/hero-background.jpg` | Add an enhanced 16:9 crop of the supplied TCC photo with adjusted contrast, brightness, saturation, and sharpness for the homepage hero | n/a | n/a |
 | 2026-12-17 | Hero image | `src/pages/public/HomePage.tsx` | Replace the blue hero gradient with a full-bleed photo and readable dark overlay | +8 | -6 |
+
+## 2026-12-28 — Faculty dashboard
+
+| Date | Step | File | Purpose | Added | Removed |
+|---|---|---|---|---|---|
+| 2026-12-28 | Dashboard | src/pages/public/DashboardPage.tsx | Browse 48 semesters and export link drafts | +136 | -496 |
+| 2026-12-28 | Dashboard | src/data/dashboard-links.json | Shared links | +1 | -0 |
+| 2026-12-28 | Dashboard | src/pages/public/HelpPage.tsx | Explain filters | +1 | -1 |

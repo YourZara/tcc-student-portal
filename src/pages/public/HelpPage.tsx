@@ -48,7 +48,7 @@ const FAQ_ITEMS: FaqItem[] = [
     id: 'find-subject',
     category: 'Getting Started',
     q: 'How do I find notes for a specific subject?',
-    a: 'Open the Study Dashboard, then choose Level, Faculty, Semester, and Subject. Matching notes, syllabi, past papers, lab manuals, and video lectures appear together with direct preview links.',
+    a: "Open the Study Dashboard, choose your faculty and semester, then select Resources, PYQ or Syllabus. Filter by subject to narrow the list.",
   },
   {
     id: 'bookmarks',

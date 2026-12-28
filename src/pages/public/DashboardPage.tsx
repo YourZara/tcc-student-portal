@@ -4,7 +4,7 @@ import { Link, useSearchParams } from 'react-router-dom'
 import { CATALOG_PROGRAMS, CATALOG_SUBJECTS, SUBJECT_MATERIALS } from '../../data/sampleData'
 import published from '../../data/dashboard-links.json'
 import { usePageSeo } from '../../lib/seo'
-import { isSafeHttpUrl } from '../../lib/validators'
+import { isSafeResourceUrl } from '../../lib/validators'
 
 const faculties = [
   ['BCE', 'Civil', Building2, '#087e83'],
@@ -16,7 +16,7 @@ const faculties = [
 ] as const
 const categories = ['Resources', 'PYQ', 'Syllabus'] as const
 type Entry = { subject: string; category: typeof categories[number]; title: string; url: string }
-const shared: Entry[] = published
+const shared = published as Entry[]
 const builtIn: Entry[] = SUBJECT_MATERIALS.filter(m => m.is_published && !m.is_sample).map(m => ({
   subject: m.subject_slug, title: m.title, url: m.url,
   category: m.category === 'syllabus' ? 'Syllabus' : m.category === 'old_questions' ? 'PYQ' : 'Resources',
@@ -24,7 +24,7 @@ const builtIn: Entry[] = SUBJECT_MATERIALS.filter(m => m.is_published && !m.is_s
 const storageKey = 'tcc-dashboard-drafts-v1'
 function valid(entry: Entry) {
   return entry && typeof entry.title === 'string' && entry.title.trim() &&
-    categories.includes(entry.category) && isSafeHttpUrl(entry.url) &&
+    categories.includes(entry.category) && isSafeResourceUrl(entry.url) &&
     CATALOG_SUBJECTS.some(s => s.slug === entry.subject)
 }
 function readDrafts(): Entry[] {

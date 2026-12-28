@@ -3,6 +3,7 @@ import test from 'node:test'
 import { formatAdAndBsDate, getNepalDateTimeInfo, toDevanagariDigits } from '../src/lib/nepaliDate.ts'
 import {
   isSafeHttpUrl,
+  isSafeResourceUrl,
   isValidEmail,
   parseGoogleDriveUrl,
   parseYouTubeUrl,
@@ -53,4 +54,18 @@ test('Google Drive, YouTube, email, and safe URL validators reject unsafe inputs
   assert.equal(parseYouTubeUrl('https://vimeo.com/12345').valid, false)
   assert.equal(isValidEmail('student@ioewrc.edu.np'), true)
   assert.equal(isValidEmail('not-an-email'), false)
+})
+
+test('safe resource URL validator accepts local syllabus paths and blocks unsafe ones', () => {
+  assert.equal(
+    isSafeResourceUrl('/syllabus/BCE/Semester%201/ENSH%20101%20-%20Engineering%20Mathematics%20I.pdf'),
+    true,
+  )
+  assert.equal(isSafeResourceUrl('https://portal.tu.edu.np/downloads/example.pdf'), true)
+  assert.equal(isSafeResourceUrl('//evil.example/file.pdf'), false)
+  assert.equal(isSafeResourceUrl('javascript:alert(1)'), false)
+  assert.equal(isSafeResourceUrl('/syllabus/../../secret.txt'), false)
+  assert.equal(isSafeResourceUrl('/syllabus/%2e%2e/secret.txt'), false)
+  assert.equal(isSafeResourceUrl('/\\evil.example/file.pdf'), false)
+  assert.equal(isSafeResourceUrl('syllabus/BCE/file.pdf'), false)
 })

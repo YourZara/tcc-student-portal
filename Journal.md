@@ -124,3 +124,14 @@
 | 2026-12-28 | Dashboard | src/pages/public/DashboardPage.tsx | Browse 48 semesters and export link drafts | +136 | -496 |
 | 2026-12-28 | Dashboard | src/data/dashboard-links.json | Shared links | +1 | -0 |
 | 2026-12-28 | Dashboard | src/pages/public/HelpPage.tsx | Explain filters | +1 | -1 |
+
+## 2026-12-28 - Syllabus library imported from faculty ZIP archives
+
+| Date | Step | File | Purpose | Added | Removed |
+|---|---|---|---|---|---|
+| 2026-12-28 | Syllabus import | `public/syllabus/<CODE>/Semester */*` | Extract 301 syllabus PDFs and 6 placement summaries from the six faculty ZIP archives (BCE, BCT, BEI, BEL, BGE, BME) into `public/syllabus/` | n/a | n/a |
+| 2026-12-28 | Dashboard data | `src/data/dashboard-links.json` | Link every imported syllabus file to its catalog subject under the Syllabus category (307 links covering all 287 subjects) | +1844 | -1 |
+| 2026-12-28 | Dashboard | `src/pages/public/DashboardPage.tsx` | Validate shared links with `isSafeResourceUrl` so local syllabus paths are accepted | +3 | -3 |
+| 2026-12-28 | Validation | `src/lib/validators.ts` | Add `isSafeResourceUrl` for site-local asset paths while rejecting protocol-relative, traversal, and script URLs | +16 | -0 |
+| 2026-12-28 | Tests | `tests/core.test.ts` | Cover `isSafeResourceUrl` acceptance and rejection cases | +15 | -0 |
+

@@ -7,6 +7,22 @@ export function isSafeHttpUrl(rawUrl: string): boolean {
   }
 }
 
+/** Accepts external HTTP(S) links and site-local asset paths such as `/syllabus/BCE/...pdf`. */
+export function isSafeResourceUrl(rawUrl: string): boolean {
+  const trimmed = rawUrl.trim()
+  if (isSafeHttpUrl(trimmed)) return true
+  if (!trimmed.startsWith('/') || trimmed.startsWith('//') || trimmed.includes('\\')) return false
+  try {
+    const rawPath = trimmed.split(/[?#]/, 1)[0]
+    const decodedPath = decodeURIComponent(rawPath)
+    if (decodedPath.includes('\\') || decodedPath.split('/').includes('..')) return false
+    const base = 'https://tcc.local'
+    return new URL(trimmed, base).origin === base
+  } catch {
+    return false
+  }
+}
+
 export interface ParsedDriveUrl {
   valid: boolean
   kind: 'file' | 'folder' | 'doc' | 'unknown'

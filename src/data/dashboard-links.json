@@ -1,1 +1,1844 @@
-[]
+[
+  {
+    "subject": "bce-engineering-mathematics-i-ensh101",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Engineering Mathematics I (ENSH 101)",
+    "url": "/syllabus/BCE/Semester%201/ENSH%20101%20-%20Engineering%20Mathematics%20I.pdf"
+  },
+  {
+    "subject": "bce-engineering-chemistry-ensh103",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Engineering Chemistry (ENSH 103)",
+    "url": "/syllabus/BCE/Semester%201/ENSH%20103%20-%20Engineering%20Chemistry.pdf"
+  },
+  {
+    "subject": "bce-computer-programming-enct101",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Computer Programming (ENCT 101)",
+    "url": "/syllabus/BCE/Semester%201/ENCT%20101%20-%20Computer%20Programming.pdf"
+  },
+  {
+    "subject": "bce-basic-electrical-and-electronics-engineering-enee103",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Basic Electrical and Electronics Engineering (ENEE 103)",
+    "url": "/syllabus/BCE/Semester%201/ENEE%20103%20-%20Basic%20Electrical%20and%20Electronics%20Engineering.pdf"
+  },
+  {
+    "subject": "bce-engineering-mechanics-ence101",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Engineering Mechanics (ENCE 101)",
+    "url": "/syllabus/BCE/Semester%201/ENCE%20101%20-%20Engineering%20Mechanics.pdf"
+  },
+  {
+    "subject": "bce-engineering-geology-i-ence102",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Engineering Geology I (ENCE 102)",
+    "url": "/syllabus/BCE/Semester%201/ENCE%20102%20-%20Engineering%20Geology%20I.pdf"
+  },
+  {
+    "subject": "bce-civil-engineering-materials-ence103",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Civil Engineering Materials (ENCE 103)",
+    "url": "/syllabus/BCE/Semester%201/ENCE%20103%20-%20Civil%20Engineering%20Materials.pdf"
+  },
+  {
+    "subject": "bce-engineering-mathematics-ii-ensh151",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Engineering Mathematics II (ENSH 151)",
+    "url": "/syllabus/BCE/Semester%202/ENSH%20151%20-%20Engineering%20Mathematics%20II.pdf"
+  },
+  {
+    "subject": "bce-engineering-physics-ensh152",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Engineering Physics (ENSH 152)",
+    "url": "/syllabus/BCE/Semester%202/ENSH%20152%20-%20Engineering%20Physics.pdf"
+  },
+  {
+    "subject": "bce-engineering-drawing-enme158",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Engineering Drawing (ENME 158)",
+    "url": "/syllabus/BCE/Semester%202/ENME%20158%20-%20Engineering%20Drawing.pdf"
+  },
+  {
+    "subject": "bce-strength-of-materials-ence151",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Strength of Materials (ENCE 151)",
+    "url": "/syllabus/BCE/Semester%202/ENCE%20151%20-%20Strength%20of%20Materials.pdf"
+  },
+  {
+    "subject": "bce-engineering-geology-ii-ence152",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Engineering Geology II (ENCE 152)",
+    "url": "/syllabus/BCE/Semester%202/ENCE%20152%20-%20Engineering%20Geology%20II.pdf"
+  },
+  {
+    "subject": "bce-engineering-survey-i-ence153",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Engineering Survey I (ENCE 153)",
+    "url": "/syllabus/BCE/Semester%202/ENCE%20153%20-%20Engineering%20Survey%20I.pdf"
+  },
+  {
+    "subject": "bce-engineering-mathematics-iii-ensh201",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Engineering Mathematics III (ENSH 201)",
+    "url": "/syllabus/BCE/Semester%203/ENSH%20201%20-%20Engineering%20Mathematics%20III.pdf"
+  },
+  {
+    "subject": "bce-numerical-methods-ensh202",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Numerical Methods (ENSH 202)",
+    "url": "/syllabus/BCE/Semester%203/ENSH%20202%20-%20Numerical%20Methods.pdf"
+  },
+  {
+    "subject": "bce-fluid-mechanics-ence201",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Fluid Mechanics (ENCE 201)",
+    "url": "/syllabus/BCE/Semester%203/ENCE%20201%20-%20Fluid%20Mechanics.pdf"
+  },
+  {
+    "subject": "bce-theory-of-structures-i-ence202",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Theory of Structures I (ENCE 202)",
+    "url": "/syllabus/BCE/Semester%203/ENCE%20202%20-%20Theory%20of%20Structures%20I.pdf"
+  },
+  {
+    "subject": "bce-engineering-survey-ii-ence203",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Engineering Survey II (ENCE 203)",
+    "url": "/syllabus/BCE/Semester%203/ENCE%20203%20-%20Engineering%20Survey%20II.pdf"
+  },
+  {
+    "subject": "bce-computer-aided-civil-drawing-ence204",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Computer Aided Civil Drawing (ENCE 204)",
+    "url": "/syllabus/BCE/Semester%203/ENCE%20204%20-%20Computer%20Aided%20Civil%20Drawing.pdf"
+  },
+  {
+    "subject": "bce-concrete-technology-ence205",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Concrete Technology (ENCE 205)",
+    "url": "/syllabus/BCE/Semester%203/ENCE%20205%20-%20Concrete%20Technology.pdf"
+  },
+  {
+    "subject": "bce-communication-english-ensh251",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Communication English (ENSH 251)",
+    "url": "/syllabus/BCE/Semester%204/ENSH%20251%20-%20Communication%20English.pdf"
+  },
+  {
+    "subject": "bce-probability-and-statistics-ensh253",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Probability and Statistics (ENSH 253)",
+    "url": "/syllabus/BCE/Semester%204/ENSH%20253%20-%20Probability%20and%20Statistics.pdf"
+  },
+  {
+    "subject": "bce-hydraulics-ence251",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Hydraulics (ENCE 251)",
+    "url": "/syllabus/BCE/Semester%204/ENCE%20251%20-%20Hydraulics.pdf"
+  },
+  {
+    "subject": "bce-theory-of-structures-ii-ence252",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Theory of Structures II (ENCE 252)",
+    "url": "/syllabus/BCE/Semester%204/ENCE%20252%20-%20Theory%20of%20Structures%20II.pdf"
+  },
+  {
+    "subject": "bce-soil-mechanics-ence253",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Soil Mechanics (ENCE 253)",
+    "url": "/syllabus/BCE/Semester%204/ENCE%20253%20-%20Soil%20Mechanics.pdf"
+  },
+  {
+    "subject": "bce-water-supply-engineering-ence254",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Water Supply Engineering (ENCE 254)",
+    "url": "/syllabus/BCE/Semester%204/ENCE%20254%20-%20Water%20Supply%20Engineering.pdf"
+  },
+  {
+    "subject": "bce-building-technology-ence255",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Building Technology (ENCE 255)",
+    "url": "/syllabus/BCE/Semester%204/ENCE%20255%20-%20Building%20Technology.pdf"
+  },
+  {
+    "subject": "bce-survey-camp-ence256",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Survey Camp (ENCE 256)",
+    "url": "/syllabus/BCE/Semester%204/ENCE%20256%20-%20Survey%20Camp.pdf"
+  },
+  {
+    "subject": "bce-design-of-timber-and-masonry-structures-ence301",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Design of Timber and Masonry Structures (ENCE 301)",
+    "url": "/syllabus/BCE/Semester%205/ENCE%20301%20-%20Design%20of%20Timber%20and%20Masonry%20Structures.pdf"
+  },
+  {
+    "subject": "bce-design-of-timber-and-masonry-structures-ence301",
+    "category": "Syllabus",
+    "title": "IOE Micro-syllabus — Design of Timber and Masonry Structures (ENCE 301)",
+    "url": "/syllabus/BCE/Semester%205/ENCE%20301%20-%20Design%20of%20Timber%20and%20Masonry%20Structures%20-%20Micro-syllabus.pdf"
+  },
+  {
+    "subject": "bce-foundation-engineering-ence302",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Foundation Engineering (ENCE 302)",
+    "url": "/syllabus/BCE/Semester%205/ENCE%20302%20-%20Foundation%20Engineering.pdf"
+  },
+  {
+    "subject": "bce-foundation-engineering-ence302",
+    "category": "Syllabus",
+    "title": "IOE Micro-syllabus — Foundation Engineering (ENCE 302)",
+    "url": "/syllabus/BCE/Semester%205/ENCE%20302%20-%20Foundation%20Engineering%20-%20Micro-syllabus.pdf"
+  },
+  {
+    "subject": "bce-design-of-steel-structures-ence303",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Design of Steel Structures (ENCE 303)",
+    "url": "/syllabus/BCE/Semester%205/ENCE%20303%20-%20Design%20of%20Steel%20Structures.pdf"
+  },
+  {
+    "subject": "bce-design-of-steel-structures-ence303",
+    "category": "Syllabus",
+    "title": "IOE Micro-syllabus — Design of Steel Structures (ENCE 303)",
+    "url": "/syllabus/BCE/Semester%205/ENCE%20303%20-%20Design%20of%20Steel%20Structures%20-%20Micro-syllabus.pdf"
+  },
+  {
+    "subject": "bce-transportation-engineering-i-ence304",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Transportation Engineering I (ENCE 304)",
+    "url": "/syllabus/BCE/Semester%205/ENCE%20304%20-%20Transportation%20Engineering%20I.pdf"
+  },
+  {
+    "subject": "bce-transportation-engineering-i-ence304",
+    "category": "Syllabus",
+    "title": "IOE Micro-syllabus — Transportation Engineering I (ENCE 304)",
+    "url": "/syllabus/BCE/Semester%205/ENCE%20304%20-%20Transportation%20Engineering%20I%20-%20Micro-syllabus.pdf"
+  },
+  {
+    "subject": "bce-sanitary-engineering-ence305",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Sanitary Engineering (ENCE 305)",
+    "url": "/syllabus/BCE/Semester%205/ENCE%20305%20-%20Sanitary%20Engineering.pdf"
+  },
+  {
+    "subject": "bce-engineering-hydrology-ence306",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Engineering Hydrology (ENCE 306)",
+    "url": "/syllabus/BCE/Semester%205/ENCE%20306%20-%20Engineering%20Hydrology.pdf"
+  },
+  {
+    "subject": "bce-engineering-hydrology-ence306",
+    "category": "Syllabus",
+    "title": "IOE Micro-syllabus — Engineering Hydrology (ENCE 306)",
+    "url": "/syllabus/BCE/Semester%205/ENCE%20306%20-%20Engineering%20Hydrology%20-%20Micro-syllabus.pdf"
+  },
+  {
+    "subject": "bce-engineering-economics-ence307",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Engineering Economics (ENCE 307)",
+    "url": "/syllabus/BCE/Semester%205/ENCE%20307%20-%20Engineering%20Economics.pdf"
+  },
+  {
+    "subject": "bce-estimating-and-costing-ence351",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Estimating and Costing (ENCE 351)",
+    "url": "/syllabus/BCE/Semester%206/ENCE%20351%20-%20Estimating%20and%20Costing.pdf"
+  },
+  {
+    "subject": "bce-design-of-rcc-structures-ence352",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Design of RCC Structures (ENCE 352)",
+    "url": "/syllabus/BCE/Semester%206/ENCE%20352%20-%20Design%20of%20RCC%20Structures.pdf"
+  },
+  {
+    "subject": "bce-transportation-engineering-ii-ence353",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Transportation Engineering II (ENCE 353)",
+    "url": "/syllabus/BCE/Semester%206/ENCE%20353%20-%20Transportation%20Engineering%20II.pdf"
+  },
+  {
+    "subject": "bce-irrigation-and-drainage-engineering-ence354",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Irrigation and Drainage Engineering (ENCE 354)",
+    "url": "/syllabus/BCE/Semester%206/ENCE%20354%20-%20Irrigation%20and%20Drainage%20Engineering.pdf"
+  },
+  {
+    "subject": "bce-professional-and-social-engineering-ence355",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Professional and Social Engineering (ENCE 355)",
+    "url": "/syllabus/BCE/Semester%206/ENCE%20355%20-%20Professional%20and%20Social%20Engineering.pdf"
+  },
+  {
+    "subject": "bce-elective-i-ence365-389",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Elective I (ENCE 365-389)",
+    "url": "/syllabus/BCE/Semester%206/ENCE%20365-389%20-%20Elective%20I.pdf"
+  },
+  {
+    "subject": "bce-operations-research-ence401",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Operations Research (ENCE 401)",
+    "url": "/syllabus/BCE/Semester%207/ENCE%20401%20-%20Operations%20Research.pdf"
+  },
+  {
+    "subject": "bce-project-and-construction-engineering-ence402",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Project and Construction Engineering (ENCE 402)",
+    "url": "/syllabus/BCE/Semester%207/ENCE%20402%20-%20Project%20and%20Construction%20Engineering.pdf"
+  },
+  {
+    "subject": "bce-hydropower-engineering-ence403",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Hydropower Engineering (ENCE 403)",
+    "url": "/syllabus/BCE/Semester%207/ENCE%20403%20-%20Hydropower%20Engineering.pdf"
+  },
+  {
+    "subject": "bce-elective-ii-ence411-434",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Elective II (ENCE 411-434)",
+    "url": "/syllabus/BCE/Semester%207/ENCE%20411-434%20-%20Elective%20II.pdf"
+  },
+  {
+    "subject": "bce-elective-iii-ence435-449",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Elective III (ENCE 435-449)",
+    "url": "/syllabus/BCE/Semester%207/ENCE%20435-449%20-%20Elective%20III.pdf"
+  },
+  {
+    "subject": "bce-project-i-ence404",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Project I (ENCE 404)",
+    "url": "/syllabus/BCE/Semester%207/ENCE%20404%20-%20Project%20I.pdf"
+  },
+  {
+    "subject": "bce-project-ii-ence461",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Project II (ENCE 461)",
+    "url": "/syllabus/BCE/Semester%208/ENCE%20461%20-%20Project%20II.pdf"
+  },
+  {
+    "subject": "bce-internship-ence462",
+    "category": "Syllabus",
+    "title": "IOE Placement Summary — Internship (ENCE 462)",
+    "url": "/syllabus/BCE/Semester%208/ENCE%20462%20-%20Internship.txt"
+  },
+  {
+    "subject": "bct-engineering-mathematics-i-ensh101",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Engineering Mathematics I (ENSH 101)",
+    "url": "/syllabus/BCT/Semester%201/ENSH%20101%20-%20Engineering%20Mathematics%20I.pdf"
+  },
+  {
+    "subject": "bct-computer-programming-enct101",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Computer Programming (ENCT 101)",
+    "url": "/syllabus/BCT/Semester%201/ENCT%20101%20-%20Computer%20Programming.pdf"
+  },
+  {
+    "subject": "bct-engineering-drawing-enme101",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Engineering Drawing (ENME 101)",
+    "url": "/syllabus/BCT/Semester%201/ENME%20101%20-%20Engineering%20Drawing.pdf"
+  },
+  {
+    "subject": "bct-fundamental-of-electrical-and-electronics-engineering-enex101",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Fundamental of Electrical and Electronics Engineering (ENEX 101)",
+    "url": "/syllabus/BCT/Semester%201/ENEX%20101%20-%20Fundamental%20of%20Electrical%20and%20Electronics%20Engineering.pdf"
+  },
+  {
+    "subject": "bct-engineering-physics-ensh102",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Engineering Physics (ENSH 102)",
+    "url": "/syllabus/BCT/Semester%201/ENSH%20102%20-%20Engineering%20Physics.pdf"
+  },
+  {
+    "subject": "bct-engineering-workshop-enme106",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Engineering Workshop (ENME 106)",
+    "url": "/syllabus/BCT/Semester%201/ENME%20106%20-%20Engineering%20Workshop.pdf"
+  },
+  {
+    "subject": "bct-engineering-mathematics-ii-ensh151",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Engineering Mathematics II (ENSH 151)",
+    "url": "/syllabus/BCT/Semester%202/ENSH%20151%20-%20Engineering%20Mathematics%20II.pdf"
+  },
+  {
+    "subject": "bct-object-oriented-programming-enct151",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Object Oriented Programming (ENCT 151)",
+    "url": "/syllabus/BCT/Semester%202/ENCT%20151%20-%20Object%20Oriented%20Programming.pdf"
+  },
+  {
+    "subject": "bct-digital-logic-enex152",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Digital Logic (ENEX 152)",
+    "url": "/syllabus/BCT/Semester%202/ENEX%20152%20-%20Digital%20Logic.pdf"
+  },
+  {
+    "subject": "bct-electronic-device-and-circuits-enex151",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Electronic Device and Circuits (ENEX 151)",
+    "url": "/syllabus/BCT/Semester%202/ENEX%20151%20-%20Electronic%20Device%20and%20Circuits.pdf"
+  },
+  {
+    "subject": "bct-engineering-chemistry-ensh153",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Engineering Chemistry (ENSH 153)",
+    "url": "/syllabus/BCT/Semester%202/ENSH%20153%20-%20Engineering%20Chemistry.pdf"
+  },
+  {
+    "subject": "bct-electrical-circuits-and-machines-enee154",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Electrical Circuits and Machines (ENEE 154)",
+    "url": "/syllabus/BCT/Semester%202/ENEE%20154%20-%20Electrical%20Circuits%20and%20Machines.pdf"
+  },
+  {
+    "subject": "bct-engineering-mathematics-iii-ensh201",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Engineering Mathematics III (ENSH 201)",
+    "url": "/syllabus/BCT/Semester%203/ENSH%20201%20-%20Engineering%20Mathematics%20III.pdf"
+  },
+  {
+    "subject": "bct-communication-english-ensh204",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Communication English (ENSH 204)",
+    "url": "/syllabus/BCT/Semester%203/ENSH%20204%20-%20Communication%20English.pdf"
+  },
+  {
+    "subject": "bct-computer-graphics-and-visualization-enct201",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Computer Graphics and Visualization (ENCT 201)",
+    "url": "/syllabus/BCT/Semester%203/ENCT%20201%20-%20Computer%20Graphics%20and%20Visualization.pdf"
+  },
+  {
+    "subject": "bct-foundation-of-data-science-enct202",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Foundation of Data Science (ENCT 202)",
+    "url": "/syllabus/BCT/Semester%203/ENCT%20202%20-%20Foundation%20of%20Data%20Science.pdf"
+  },
+  {
+    "subject": "bct-theory-of-computation-enct203",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Theory of Computation (ENCT 203)",
+    "url": "/syllabus/BCT/Semester%203/ENCT%20203%20-%20Theory%20of%20Computation.pdf"
+  },
+  {
+    "subject": "bct-microprocessors-enex201",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Microprocessors (ENEX 201)",
+    "url": "/syllabus/BCT/Semester%203/ENEX%20201%20-%20Microprocessors.pdf"
+  },
+  {
+    "subject": "bct-numerical-methods-ensh252",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Numerical Methods (ENSH 252)",
+    "url": "/syllabus/BCT/Semester%204/ENSH%20252%20-%20Numerical%20Methods.pdf"
+  },
+  {
+    "subject": "bct-instrumentation-enex252",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Instrumentation (ENEX 252)",
+    "url": "/syllabus/BCT/Semester%204/ENEX%20252%20-%20Instrumentation.pdf"
+  },
+  {
+    "subject": "bct-electromagnetics-enex254",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Electromagnetics (ENEX 254)",
+    "url": "/syllabus/BCT/Semester%204/ENEX%20254%20-%20Electromagnetics.pdf"
+  },
+  {
+    "subject": "bct-data-structure-and-algorithm-enct252",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Data Structure and Algorithm (ENCT 252)",
+    "url": "/syllabus/BCT/Semester%204/ENCT%20252%20-%20Data%20Structure%20and%20Algorithm.pdf"
+  },
+  {
+    "subject": "bct-data-communication-enct253",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Data Communication (ENCT 253)",
+    "url": "/syllabus/BCT/Semester%204/ENCT%20253%20-%20Data%20Communication.pdf"
+  },
+  {
+    "subject": "bct-operating-system-enct254",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Operating System (ENCT 254)",
+    "url": "/syllabus/BCT/Semester%204/ENCT%20254%20-%20Operating%20System.pdf"
+  },
+  {
+    "subject": "bct-probability-and-statistics-ensh304",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Probability and Statistics (ENSH 304)",
+    "url": "/syllabus/BCT/Semester%205/ENSH%20304%20-%20Probability%20and%20Statistics.pdf"
+  },
+  {
+    "subject": "bct-database-management-system-enct301",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Database Management System (ENCT 301)",
+    "url": "/syllabus/BCT/Semester%205/ENCT%20301%20-%20Database%20Management%20System.pdf"
+  },
+  {
+    "subject": "bct-database-management-system-enct301",
+    "category": "Syllabus",
+    "title": "IOE Micro-syllabus — Database Management System (ENCT 301)",
+    "url": "/syllabus/BCT/Semester%205/ENCT%20301%20-%20Database%20Management%20System%20-%20Micro-syllabus.pdf"
+  },
+  {
+    "subject": "bct-web-application-programming-enct302",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Web Application Programming (ENCT 302)",
+    "url": "/syllabus/BCT/Semester%205/ENCT%20302%20-%20Web%20Application%20Programming.pdf"
+  },
+  {
+    "subject": "bct-web-application-programming-enct302",
+    "category": "Syllabus",
+    "title": "IOE Micro-syllabus — Web Application Programming (ENCT 302)",
+    "url": "/syllabus/BCT/Semester%205/ENCT%20302%20-%20Web%20Application%20Programming%20-%20Micro-syllabus.pdf"
+  },
+  {
+    "subject": "bct-computer-organization-and-architecture-enct303",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Computer Organization and Architecture (ENCT 303)",
+    "url": "/syllabus/BCT/Semester%205/ENCT%20303%20-%20Computer%20Organization%20and%20Architecture.pdf"
+  },
+  {
+    "subject": "bct-computer-organization-and-architecture-enct303",
+    "category": "Syllabus",
+    "title": "IOE Micro-syllabus — Computer Organization and Architecture (ENCT 303)",
+    "url": "/syllabus/BCT/Semester%205/ENCT%20303%20-%20Computer%20Organization%20and%20Architecture%20-%20Micro-syllabus.pdf"
+  },
+  {
+    "subject": "bct-computer-networks-enct304",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Computer Networks (ENCT 304)",
+    "url": "/syllabus/BCT/Semester%205/ENCT%20304%20-%20Computer%20Networks.pdf"
+  },
+  {
+    "subject": "bct-computer-networks-enct304",
+    "category": "Syllabus",
+    "title": "IOE Micro-syllabus — Computer Networks (ENCT 304)",
+    "url": "/syllabus/BCT/Semester%205/ENCT%20304%20-%20Computer%20Networks%20-%20Micro-syllabus.pdf"
+  },
+  {
+    "subject": "bct-elective-i-enct325-344",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Elective I (ENCT 325-344)",
+    "url": "/syllabus/BCT/Semester%205/ENCT%20325-344%20-%20Elective%20I.pdf"
+  },
+  {
+    "subject": "bct-engineering-economics-ence356",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Engineering Economics (ENCE 356)",
+    "url": "/syllabus/BCT/Semester%206/ENCE%20356%20-%20Engineering%20Economics.pdf"
+  },
+  {
+    "subject": "bct-artificial-intelligence-enct351",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Artificial Intelligence (ENCT 351)",
+    "url": "/syllabus/BCT/Semester%206/ENCT%20351%20-%20Artificial%20Intelligence.pdf"
+  },
+  {
+    "subject": "bct-software-engineering-enct352",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Software Engineering (ENCT 352)",
+    "url": "/syllabus/BCT/Semester%206/ENCT%20352%20-%20Software%20Engineering.pdf"
+  },
+  {
+    "subject": "bct-simulation-and-modeling-enct353",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Simulation and Modeling (ENCT 353)",
+    "url": "/syllabus/BCT/Semester%206/ENCT%20353%20-%20Simulation%20and%20Modeling.pdf"
+  },
+  {
+    "subject": "bct-minor-project-enct354",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Minor Project (ENCT 354)",
+    "url": "/syllabus/BCT/Semester%206/ENCT%20354%20-%20Minor%20Project.pdf"
+  },
+  {
+    "subject": "bct-elective-ii-enct385-399",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Elective II (ENCT 385-399)",
+    "url": "/syllabus/BCT/Semester%206/ENCT%20385-399%20-%20Elective%20II.pdf"
+  },
+  {
+    "subject": "bct-digital-signal-analysis-and-processing-enex416",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Digital Signal Analysis and Processing (ENEX 416)",
+    "url": "/syllabus/BCT/Semester%207/ENEX%20416%20-%20Digital%20Signal%20Analysis%20and%20Processing.pdf"
+  },
+  {
+    "subject": "bct-distributed-and-cloud-computing-enct411",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Distributed and Cloud Computing (ENCT 411)",
+    "url": "/syllabus/BCT/Semester%207/ENCT%20411%20-%20Distributed%20and%20Cloud%20Computing.pdf"
+  },
+  {
+    "subject": "bct-ict-project-management-enct412",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — ICT Project Management (ENCT 412)",
+    "url": "/syllabus/BCT/Semester%207/ENCT%20412%20-%20ICT%20Project%20Management.pdf"
+  },
+  {
+    "subject": "bct-energy-environment-and-social-engineering-enex417",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Energy, Environment and Social Engineering (ENEX 417)",
+    "url": "/syllabus/BCT/Semester%207/ENEX%20417%20-%20Energy-%20Environment%20and%20Social%20Engineering.pdf"
+  },
+  {
+    "subject": "bct-elective-iii-enct435-444",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Elective III (ENCT 435-444)",
+    "url": "/syllabus/BCT/Semester%207/ENCT%20435-444%20-%20Elective%20III.pdf"
+  },
+  {
+    "subject": "bct-project-i-enct413",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Project I (ENCT 413)",
+    "url": "/syllabus/BCT/Semester%207/ENCT%20413%20-%20Project%20I.pdf"
+  },
+  {
+    "subject": "bct-network-and-cyber-security-enct463",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Network and Cyber Security (ENCT 463)",
+    "url": "/syllabus/BCT/Semester%208/ENCT%20463%20-%20Network%20and%20Cyber%20Security.pdf"
+  },
+  {
+    "subject": "bct-elective-iv-enct465-474",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Elective IV (ENCT 465-474)",
+    "url": "/syllabus/BCT/Semester%208/ENCT%20465-474%20-%20Elective%20IV.pdf"
+  },
+  {
+    "subject": "bct-internship-enct462",
+    "category": "Syllabus",
+    "title": "IOE Placement Summary — Internship (ENCT 462)",
+    "url": "/syllabus/BCT/Semester%208/ENCT%20462%20-%20Internship.txt"
+  },
+  {
+    "subject": "bct-project-ii-enct461",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Project II (ENCT 461)",
+    "url": "/syllabus/BCT/Semester%208/ENCT%20461%20-%20Project%20II.pdf"
+  },
+  {
+    "subject": "bei-engineering-mathematics-i-ensh101",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Engineering Mathematics I (ENSH 101)",
+    "url": "/syllabus/BEI/Semester%201/ENSH%20101%20-%20Engineering%20Mathematics%20I.pdf"
+  },
+  {
+    "subject": "bei-engineering-physics-ensh102",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Engineering Physics (ENSH 102)",
+    "url": "/syllabus/BEI/Semester%201/ENSH%20102%20-%20Engineering%20Physics.pdf"
+  },
+  {
+    "subject": "bei-computer-programming-enct101",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Computer Programming (ENCT 101)",
+    "url": "/syllabus/BEI/Semester%201/ENCT%20101%20-%20Computer%20Programming.pdf"
+  },
+  {
+    "subject": "bei-engineering-drawing-enme101",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Engineering Drawing (ENME 101)",
+    "url": "/syllabus/BEI/Semester%201/ENME%20101%20-%20Engineering%20Drawing.pdf"
+  },
+  {
+    "subject": "bei-fundamental-of-electrical-and-electronics-engineering-enex101",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Fundamental of Electrical and Electronics Engineering (ENEX 101)",
+    "url": "/syllabus/BEI/Semester%201/ENEX%20101%20-%20Fundamental%20of%20Electrical%20and%20Electronics%20Engineering.pdf"
+  },
+  {
+    "subject": "bei-engineering-workshop-enme106",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Engineering Workshop (ENME 106)",
+    "url": "/syllabus/BEI/Semester%201/ENME%20106%20-%20Engineering%20Workshop.pdf"
+  },
+  {
+    "subject": "bei-engineering-mathematics-ii-ensh151",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Engineering Mathematics II (ENSH 151)",
+    "url": "/syllabus/BEI/Semester%202/ENSH%20151%20-%20Engineering%20Mathematics%20II.pdf"
+  },
+  {
+    "subject": "bei-object-oriented-programming-enct151",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Object Oriented Programming (ENCT 151)",
+    "url": "/syllabus/BEI/Semester%202/ENCT%20151%20-%20Object%20Oriented%20Programming.pdf"
+  },
+  {
+    "subject": "bei-electronic-device-and-circuits-enex151",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Electronic Device and Circuits (ENEX 151)",
+    "url": "/syllabus/BEI/Semester%202/ENEX%20151%20-%20Electronic%20Device%20and%20Circuits.pdf"
+  },
+  {
+    "subject": "bei-digital-logic-enex152",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Digital Logic (ENEX 152)",
+    "url": "/syllabus/BEI/Semester%202/ENEX%20152%20-%20Digital%20Logic.pdf"
+  },
+  {
+    "subject": "bei-electrical-circuits-and-machines-enee154",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Electrical Circuits and Machines (ENEE 154)",
+    "url": "/syllabus/BEI/Semester%202/ENEE%20154%20-%20Electrical%20Circuits%20and%20Machines.pdf"
+  },
+  {
+    "subject": "bei-engineering-chemistry-ensh153",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Engineering Chemistry (ENSH 153)",
+    "url": "/syllabus/BEI/Semester%202/ENSH%20153%20-%20Engineering%20Chemistry.pdf"
+  },
+  {
+    "subject": "bei-engineering-mathematics-iii-ensh201",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Engineering Mathematics III (ENSH 201)",
+    "url": "/syllabus/BEI/Semester%203/ENSH%20201%20-%20Engineering%20Mathematics%20III.pdf"
+  },
+  {
+    "subject": "bei-communication-english-ensh204",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Communication English (ENSH 204)",
+    "url": "/syllabus/BEI/Semester%203/ENSH%20204%20-%20Communication%20English.pdf"
+  },
+  {
+    "subject": "bei-computer-graphics-and-visualization-enct201",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Computer Graphics and Visualization (ENCT 201)",
+    "url": "/syllabus/BEI/Semester%203/ENCT%20201%20-%20Computer%20Graphics%20and%20Visualization.pdf"
+  },
+  {
+    "subject": "bei-microprocessors-enex201",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Microprocessors (ENEX 201)",
+    "url": "/syllabus/BEI/Semester%203/ENEX%20201%20-%20Microprocessors.pdf"
+  },
+  {
+    "subject": "bei-advanced-electronics-enex202",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Advanced Electronics (ENEX 202)",
+    "url": "/syllabus/BEI/Semester%203/ENEX%20202%20-%20Advanced%20Electronics.pdf"
+  },
+  {
+    "subject": "bei-control-system-enee204",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Control System (ENEE 204)",
+    "url": "/syllabus/BEI/Semester%203/ENEE%20204%20-%20Control%20System.pdf"
+  },
+  {
+    "subject": "bei-numerical-methods-ensh252",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Numerical Methods (ENSH 252)",
+    "url": "/syllabus/BEI/Semester%204/ENSH%20252%20-%20Numerical%20Methods.pdf"
+  },
+  {
+    "subject": "bei-discrete-structure-enct251",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Discrete Structure (ENCT 251)",
+    "url": "/syllabus/BEI/Semester%204/ENCT%20251%20-%20Discrete%20Structure.pdf"
+  },
+  {
+    "subject": "bei-instrumentation-enex252",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Instrumentation (ENEX 252)",
+    "url": "/syllabus/BEI/Semester%204/ENEX%20252%20-%20Instrumentation.pdf"
+  },
+  {
+    "subject": "bei-computer-organization-architecture-enex253",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Computer Organization & Architecture (ENEX 253)",
+    "url": "/syllabus/BEI/Semester%204/ENEX%20253%20-%20Computer%20Organization%20-%20Architecture.pdf"
+  },
+  {
+    "subject": "bei-electromagnetics-enex254",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Electromagnetics (ENEX 254)",
+    "url": "/syllabus/BEI/Semester%204/ENEX%20254%20-%20Electromagnetics.pdf"
+  },
+  {
+    "subject": "bei-signals-and-systems-enex255",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Signals and Systems (ENEX 255)",
+    "url": "/syllabus/BEI/Semester%204/ENEX%20255%20-%20Signals%20and%20Systems.pdf"
+  },
+  {
+    "subject": "bei-probability-and-statistics-ensh304",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Probability and Statistics (ENSH 304)",
+    "url": "/syllabus/BEI/Semester%205/ENSH%20304%20-%20Probability%20and%20Statistics.pdf"
+  },
+  {
+    "subject": "bei-artificial-intelligence-enct305",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Artificial Intelligence (ENCT 305)",
+    "url": "/syllabus/BEI/Semester%205/ENCT%20305%20-%20Artificial%20Intelligence.pdf"
+  },
+  {
+    "subject": "bei-artificial-intelligence-enct305",
+    "category": "Syllabus",
+    "title": "IOE Micro-syllabus — Artificial Intelligence (ENCT 305)",
+    "url": "/syllabus/BEI/Semester%205/ENCT%20305%20-%20Artificial%20Intelligence%20-%20Micro-syllabus.pdf"
+  },
+  {
+    "subject": "bei-filter-design-enex301",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Filter Design (ENEX 301)",
+    "url": "/syllabus/BEI/Semester%205/ENEX%20301%20-%20Filter%20Design.pdf"
+  },
+  {
+    "subject": "bei-filter-design-enex301",
+    "category": "Syllabus",
+    "title": "IOE Micro-syllabus — Filter Design (ENEX 301)",
+    "url": "/syllabus/BEI/Semester%205/ENEX%20301%20-%20Filter%20Design%20-%20Micro-syllabus.pdf"
+  },
+  {
+    "subject": "bei-embedded-systems-enex302",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Embedded Systems (ENEX 302)",
+    "url": "/syllabus/BEI/Semester%205/ENEX%20302%20-%20Embedded%20Systems.pdf"
+  },
+  {
+    "subject": "bei-embedded-systems-enex302",
+    "category": "Syllabus",
+    "title": "IOE Micro-syllabus — Embedded Systems (ENEX 302)",
+    "url": "/syllabus/BEI/Semester%205/ENEX%20302%20-%20Embedded%20Systems%20-%20Micro-syllabus.pdf"
+  },
+  {
+    "subject": "bei-propogation-and-antennna-enex303",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Propogation and Antennna (ENEX 303)",
+    "url": "/syllabus/BEI/Semester%205/ENEX%20303%20-%20Propogation%20and%20Antennna.pdf"
+  },
+  {
+    "subject": "bei-propogation-and-antennna-enex303",
+    "category": "Syllabus",
+    "title": "IOE Micro-syllabus — Propogation and Antennna (ENEX 303)",
+    "url": "/syllabus/BEI/Semester%205/ENEX%20303%20-%20Propogation%20and%20Antennna%20-%20Micro-syllabus.pdf"
+  },
+  {
+    "subject": "bei-elective-i-enex325-344",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Elective I (ENEX 325-344)",
+    "url": "/syllabus/BEI/Semester%205/ENEX%20325-344%20-%20Elective%20I.pdf"
+  },
+  {
+    "subject": "bei-ict-project-management-enct355",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — ICT Project Management (ENCT 355)",
+    "url": "/syllabus/BEI/Semester%206/ENCT%20355%20-%20ICT%20Project%20Management.pdf"
+  },
+  {
+    "subject": "bei-engineering-economics-ence356",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Engineering Economics (ENCE 356)",
+    "url": "/syllabus/BEI/Semester%206/ENCE%20356%20-%20Engineering%20Economics.pdf"
+  },
+  {
+    "subject": "bei-communication-systems-enex351",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Communication Systems (ENEX 351)",
+    "url": "/syllabus/BEI/Semester%206/ENEX%20351%20-%20Communication%20Systems.pdf"
+  },
+  {
+    "subject": "bei-telecommunication-and-computer-networks-enex352",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Telecommunication and Computer Networks (ENEX 352)",
+    "url": "/syllabus/BEI/Semester%206/ENEX%20352%20-%20Telecommunication%20and%20Computer%20Networks.pdf"
+  },
+  {
+    "subject": "bei-minor-project-enex353",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Minor Project (ENEX 353)",
+    "url": "/syllabus/BEI/Semester%206/ENEX%20353%20-%20Minor%20Project.pdf"
+  },
+  {
+    "subject": "bei-elective-ii-enex385-399",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Elective II (ENEX 385-399)",
+    "url": "/syllabus/BEI/Semester%206/ENEX%20385-399%20-%20Elective%20II.pdf"
+  },
+  {
+    "subject": "bei-rf-and-microwave-engineering-enex411",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — RF and Microwave Engineering (ENEX 411)",
+    "url": "/syllabus/BEI/Semester%207/ENEX%20411%20-%20RF%20and%20Microwave%20Engineering.pdf"
+  },
+  {
+    "subject": "bei-robotics-enex412",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Robotics (ENEX 412)",
+    "url": "/syllabus/BEI/Semester%207/ENEX%20412%20-%20Robotics.pdf"
+  },
+  {
+    "subject": "bei-digital-signal-processing-enex413",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Digital Signal Processing (ENEX 413)",
+    "url": "/syllabus/BEI/Semester%207/ENEX%20413%20-%20Digital%20Signal%20Processing.pdf"
+  },
+  {
+    "subject": "bei-elective-iii-enex435-444",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Elective III (ENEX 435-444)",
+    "url": "/syllabus/BEI/Semester%207/ENEX%20435-444%20-%20Elective%20III.pdf"
+  },
+  {
+    "subject": "bei-project-i-enex414",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Project I (ENEX 414)",
+    "url": "/syllabus/BEI/Semester%207/ENEX%20414%20-%20Project%20I.pdf"
+  },
+  {
+    "subject": "bei-wireless-communication-enex415",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Wireless Communication (ENEX 415)",
+    "url": "/syllabus/BEI/Semester%207/ENEX%20415%20-%20Wireless%20Communication.pdf"
+  },
+  {
+    "subject": "bei-energy-environment-and-social-engineering-enex463",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Energy, Environment and Social Engineering (ENEX 463)",
+    "url": "/syllabus/BEI/Semester%208/ENEX%20463%20-%20Energy-%20Environment%20and%20Social%20Engineering.pdf"
+  },
+  {
+    "subject": "bei-internship-enex462",
+    "category": "Syllabus",
+    "title": "IOE Placement Summary — Internship (ENEX 462)",
+    "url": "/syllabus/BEI/Semester%208/ENEX%20462%20-%20Internship.txt"
+  },
+  {
+    "subject": "bei-elective-iv-enex465-484",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Elective IV (ENEX 465-484)",
+    "url": "/syllabus/BEI/Semester%208/ENEX%20465-484%20-%20Elective%20IV.pdf"
+  },
+  {
+    "subject": "bei-project-ii-enex461",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Project II (ENEX 461)",
+    "url": "/syllabus/BEI/Semester%208/ENEX%20461%20-%20Project%20II.pdf"
+  },
+  {
+    "subject": "bge-engineering-mathematics-i-ensh101",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Engineering Mathematics I (ENSH 101)",
+    "url": "/syllabus/BGE/Semester%201/ENSH%20101%20-%20Engineering%20Mathematics%20I.pdf"
+  },
+  {
+    "subject": "bge-engineering-physics-ensh102",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Engineering Physics (ENSH 102)",
+    "url": "/syllabus/BGE/Semester%201/ENSH%20102%20-%20Engineering%20Physics.pdf"
+  },
+  {
+    "subject": "bge-computer-programming-enct101",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Computer Programming (ENCT 101)",
+    "url": "/syllabus/BGE/Semester%201/ENCT%20101%20-%20Computer%20Programming.pdf"
+  },
+  {
+    "subject": "bge-basic-geoinformation-science-enge101",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Basic Geoinformation Science (ENGE 101)",
+    "url": "/syllabus/BGE/Semester%201/ENGE%20101%20-%20Basic%20Geoinformation%20Science.pdf"
+  },
+  {
+    "subject": "bge-engineering-drawing-enme101",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Engineering Drawing (ENME 101)",
+    "url": "/syllabus/BGE/Semester%201/ENME%20101%20-%20Engineering%20Drawing.pdf"
+  },
+  {
+    "subject": "bge-engineering-thermodynamics-i-enme104",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Engineering Thermodynamics I (ENME 104)",
+    "url": "/syllabus/BGE/Semester%201/ENME%20104%20-%20Engineering%20Thermodynamics%20I.pdf"
+  },
+  {
+    "subject": "bge-engineering-mathematics-ii-ensh151",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Engineering Mathematics II (ENSH 151)",
+    "url": "/syllabus/BGE/Semester%202/ENSH%20151%20-%20Engineering%20Mathematics%20II.pdf"
+  },
+  {
+    "subject": "bge-engineering-chemistry-ensh153",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Engineering Chemistry (ENSH 153)",
+    "url": "/syllabus/BGE/Semester%202/ENSH%20153%20-%20Engineering%20Chemistry.pdf"
+  },
+  {
+    "subject": "bge-drawing-for-geomatics-enge151",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Drawing for Geomatics (ENGE 151)",
+    "url": "/syllabus/BGE/Semester%202/ENGE%20151%20-%20Drawing%20for%20Geomatics.pdf"
+  },
+  {
+    "subject": "bge-engineering-workshop-enme157",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Engineering Workshop (ENME 157)",
+    "url": "/syllabus/BGE/Semester%202/ENME%20157%20-%20Engineering%20Workshop.pdf"
+  },
+  {
+    "subject": "bge-basic-electrical-and-electronics-engineering-enee153",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Basic Electrical and Electronics Engineering (ENEE 153)",
+    "url": "/syllabus/BGE/Semester%202/ENEE%20153%20-%20Basic%20Electrical%20and%20Electronics%20Engineering.pdf"
+  },
+  {
+    "subject": "bge-engineering-mechanics-ence154",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Engineering Mechanics (ENCE 154)",
+    "url": "/syllabus/BGE/Semester%202/ENCE%20154%20-%20Engineering%20Mechanics.pdf"
+  },
+  {
+    "subject": "bge-fundamentals-of-civil-engineering-ence157",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Fundamentals of Civil Engineering (ENCE 157)",
+    "url": "/syllabus/BGE/Semester%202/ENCE%20157%20-%20Fundamentals%20of%20Civil%20Engineering.pdf"
+  },
+  {
+    "subject": "bge-engineering-mathematics-iii-ensh201",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Engineering Mathematics III (ENSH 201)",
+    "url": "/syllabus/BGE/Semester%203/ENSH%20201%20-%20Engineering%20Mathematics%20III.pdf"
+  },
+  {
+    "subject": "bge-probability-and-statistics-ensh203",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Probability and Statistics (ENSH 203)",
+    "url": "/syllabus/BGE/Semester%203/ENSH%20203%20-%20Probability%20and%20Statistics.pdf"
+  },
+  {
+    "subject": "bge-communication-english-ensh204",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Communication English (ENSH 204)",
+    "url": "/syllabus/BGE/Semester%203/ENSH%20204%20-%20Communication%20English.pdf"
+  },
+  {
+    "subject": "bge-basic-surveying-enge201",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Basic Surveying (ENGE 201)",
+    "url": "/syllabus/BGE/Semester%203/ENGE%20201%20-%20Basic%20Surveying.pdf"
+  },
+  {
+    "subject": "bge-principles-of-geographic-information-system-enge202",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Principles of Geographic Information System (ENGE 202)",
+    "url": "/syllabus/BGE/Semester%203/ENGE%20202%20-%20Principles%20of%20Geographic%20Information%20System.pdf"
+  },
+  {
+    "subject": "bge-signal-and-transform-enge203",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Signal and Transform (ENGE 203)",
+    "url": "/syllabus/BGE/Semester%203/ENGE%20203%20-%20Signal%20and%20Transform.pdf"
+  },
+  {
+    "subject": "bge-numerical-methods-ensh252",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Numerical Methods (ENSH 252)",
+    "url": "/syllabus/BGE/Semester%204/ENSH%20252%20-%20Numerical%20Methods.pdf"
+  },
+  {
+    "subject": "bge-cartography-and-geo-visualization-enge251",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Cartography and Geo-visualization (ENGE 251)",
+    "url": "/syllabus/BGE/Semester%204/ENGE%20251%20-%20Cartography%20and%20Geo-visualization.pdf"
+  },
+  {
+    "subject": "bge-principles-of-photogrammetry-enge252",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Principles of Photogrammetry (ENGE 252)",
+    "url": "/syllabus/BGE/Semester%204/ENGE%20252%20-%20Principles%20of%20Photogrammetry.pdf"
+  },
+  {
+    "subject": "bge-control-survey-enge253",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Control Survey (ENGE 253)",
+    "url": "/syllabus/BGE/Semester%204/ENGE%20253%20-%20Control%20Survey.pdf"
+  },
+  {
+    "subject": "bge-physical-geodesy-enge254",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Physical Geodesy (ENGE 254)",
+    "url": "/syllabus/BGE/Semester%204/ENGE%20254%20-%20Physical%20Geodesy.pdf"
+  },
+  {
+    "subject": "bge-advanced-surveying-enge255",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Advanced Surveying (ENGE 255)",
+    "url": "/syllabus/BGE/Semester%204/ENGE%20255%20-%20Advanced%20Surveying.pdf"
+  },
+  {
+    "subject": "bge-principles-of-remote-sensing-enge301",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Principles of Remote Sensing (ENGE 301)",
+    "url": "/syllabus/BGE/Semester%205/ENGE%20301%20-%20Principles%20of%20Remote%20Sensing.pdf"
+  },
+  {
+    "subject": "bge-satellite-geodesy-and-gnss-enge302",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Satellite Geodesy and GNSS (ENGE 302)",
+    "url": "/syllabus/BGE/Semester%205/ENGE%20302%20-%20Satellite%20Geodesy%20and%20GNSS.pdf"
+  },
+  {
+    "subject": "bge-geospatial-database-management-system-enge303",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Geospatial Database Management System (ENGE 303)",
+    "url": "/syllabus/BGE/Semester%205/ENGE%20303%20-%20Geospatial%20Database%20Management%20System.pdf"
+  },
+  {
+    "subject": "bge-theory-of-errors-and-adjustment-enge304",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Theory of Errors and Adjustment (ENGE 304)",
+    "url": "/syllabus/BGE/Semester%205/ENGE%20304%20-%20Theory%20of%20Errors%20and%20Adjustment.pdf"
+  },
+  {
+    "subject": "bge-cadastral-and-lis-enge305",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Cadastral and LIS (ENGE 305)",
+    "url": "/syllabus/BGE/Semester%205/ENGE%20305%20-%20Cadastral%20and%20LIS.pdf"
+  },
+  {
+    "subject": "bge-construction-survey-enge306",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Construction Survey (ENGE 306)",
+    "url": "/syllabus/BGE/Semester%205/ENGE%20306%20-%20Construction%20Survey.pdf"
+  },
+  {
+    "subject": "bge-engineering-economics-ence307",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Engineering Economics (ENCE 307)",
+    "url": "/syllabus/BGE/Semester%205/ENCE%20307%20-%20Engineering%20Economics.pdf"
+  },
+  {
+    "subject": "bge-advanced-gis-and-remote-sensing-enge351",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Advanced GIS and Remote Sensing (ENGE 351)",
+    "url": "/syllabus/BGE/Semester%206/ENGE%20351%20-%20Advanced%20GIS%20and%20Remote%20Sensing.pdf"
+  },
+  {
+    "subject": "bge-project-engineering-and-management-enge352",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Project Engineering and Management (ENGE 352)",
+    "url": "/syllabus/BGE/Semester%206/ENGE%20352%20-%20Project%20Engineering%20and%20Management.pdf"
+  },
+  {
+    "subject": "bge-land-administration-and-land-law-enge353",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Land Administration and Land Law (ENGE 353)",
+    "url": "/syllabus/BGE/Semester%206/ENGE%20353%20-%20Land%20Administration%20and%20Land%20Law.pdf"
+  },
+  {
+    "subject": "bge-ranging-techniques-enge354",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Ranging Techniques (ENGE 354)",
+    "url": "/syllabus/BGE/Semester%206/ENGE%20354%20-%20Ranging%20Techniques.pdf"
+  },
+  {
+    "subject": "bge-survey-camp-enge355",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Survey Camp (ENGE 355)",
+    "url": "/syllabus/BGE/Semester%206/ENGE%20355%20-%20Survey%20Camp.pdf"
+  },
+  {
+    "subject": "bge-elective-i-enge365-374",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Elective I (ENGE 365-374)",
+    "url": "/syllabus/BGE/Semester%206/ENGE%20365-374%20-%20Elective%20I.pdf"
+  },
+  {
+    "subject": "bge-professional-and-social-engineering-ence415",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Professional and Social Engineering (ENCE 415)",
+    "url": "/syllabus/BGE/Semester%207/ENCE%20415%20-%20Professional%20and%20Social%20Engineering.pdf"
+  },
+  {
+    "subject": "bge-computational-techniques-in-geomatics-enge411",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Computational Techniques in Geomatics (ENGE 411)",
+    "url": "/syllabus/BGE/Semester%207/ENGE%20411%20-%20Computational%20Techniques%20in%20Geomatics.pdf"
+  },
+  {
+    "subject": "bge-spatial-data-infrastructure-enge412",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Spatial Data Infrastructure (ENGE 412)",
+    "url": "/syllabus/BGE/Semester%207/ENGE%20412%20-%20Spatial%20Data%20Infrastructure.pdf"
+  },
+  {
+    "subject": "bge-data-mining-and-machine-learning-enge413",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Data Mining and Machine Learning (ENGE 413)",
+    "url": "/syllabus/BGE/Semester%207/ENGE%20413%20-%20Data%20Mining%20and%20Machine%20Learning.pdf"
+  },
+  {
+    "subject": "bge-digital-terrain-model-enge414",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Digital Terrain Model (ENGE 414)",
+    "url": "/syllabus/BGE/Semester%207/ENGE%20414%20-%20Digital%20Terrain%20Model.pdf"
+  },
+  {
+    "subject": "bge-project-i-enge415",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Project I (ENGE 415)",
+    "url": "/syllabus/BGE/Semester%207/ENGE%20415%20-%20Project%20I.pdf"
+  },
+  {
+    "subject": "bge-elective-ii-enge425-434",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Elective II (ENGE 425-434)",
+    "url": "/syllabus/BGE/Semester%207/ENGE%20425-434%20-%20Elective%20II.pdf"
+  },
+  {
+    "subject": "bge-elective-iii-enge465-484",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Elective III (ENGE 465-484)",
+    "url": "/syllabus/BGE/Semester%208/ENGE%20465-484%20-%20Elective%20III.pdf"
+  },
+  {
+    "subject": "bge-project-ii-enge461",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Project II (ENGE 461)",
+    "url": "/syllabus/BGE/Semester%208/ENGE%20461%20-%20Project%20II.pdf"
+  },
+  {
+    "subject": "bge-internship-enge462",
+    "category": "Syllabus",
+    "title": "IOE Placement Summary — Internship (ENGE 462)",
+    "url": "/syllabus/BGE/Semester%208/ENGE%20462%20-%20Internship.txt"
+  },
+  {
+    "subject": "bme-engineering-mathematics-i-ensh101",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Engineering Mathematics I (ENSH 101)",
+    "url": "/syllabus/BME/Semester%201/ENSH%20101%20-%20Engineering%20Mathematics%20I.pdf"
+  },
+  {
+    "subject": "bme-engineering-chemistry-ensh103",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Engineering Chemistry (ENSH 103)",
+    "url": "/syllabus/BME/Semester%201/ENSH%20103%20-%20Engineering%20Chemistry.pdf"
+  },
+  {
+    "subject": "bme-computer-programming-enct101",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Computer Programming (ENCT 101)",
+    "url": "/syllabus/BME/Semester%201/ENCT%20101%20-%20Computer%20Programming.pdf"
+  },
+  {
+    "subject": "bme-fundamental-of-electrical-and-electronics-engineering-enex101",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Fundamental of Electrical and Electronics Engineering (ENEX 101)",
+    "url": "/syllabus/BME/Semester%201/ENEX%20101%20-%20Fundamental%20of%20Electrical%20and%20Electronics%20Engineering.pdf"
+  },
+  {
+    "subject": "bme-engineering-drawing-enme101",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Engineering Drawing (ENME 101)",
+    "url": "/syllabus/BME/Semester%201/ENME%20101%20-%20Engineering%20Drawing.pdf"
+  },
+  {
+    "subject": "bme-engineering-mechanics-i-enme103",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Engineering Mechanics I (ENME 103)",
+    "url": "/syllabus/BME/Semester%201/ENME%20103%20-%20Engineering%20Mechanics%20I.pdf"
+  },
+  {
+    "subject": "bme-engineering-mathematics-ii-ensh151",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Engineering Mathematics II (ENSH 151)",
+    "url": "/syllabus/BME/Semester%202/ENSH%20151%20-%20Engineering%20Mathematics%20II.pdf"
+  },
+  {
+    "subject": "bme-engineering-physics-ensh152",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Engineering Physics (ENSH 152)",
+    "url": "/syllabus/BME/Semester%202/ENSH%20152%20-%20Engineering%20Physics.pdf"
+  },
+  {
+    "subject": "bme-engineering-thermodynamics-i-enme151",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Engineering Thermodynamics I (ENME 151)",
+    "url": "/syllabus/BME/Semester%202/ENME%20151%20-%20Engineering%20Thermodynamics%20I.pdf"
+  },
+  {
+    "subject": "bme-machine-drawing-enme152",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Machine Drawing (ENME 152)",
+    "url": "/syllabus/BME/Semester%202/ENME%20152%20-%20Machine%20Drawing.pdf"
+  },
+  {
+    "subject": "bme-engineering-mechanics-ii-enme153",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Engineering Mechanics II (ENME 153)",
+    "url": "/syllabus/BME/Semester%202/ENME%20153%20-%20Engineering%20Mechanics%20II.pdf"
+  },
+  {
+    "subject": "bme-workshop-technology-enme155",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Workshop Technology (ENME 155)",
+    "url": "/syllabus/BME/Semester%202/ENME%20155%20-%20Workshop%20Technology.pdf"
+  },
+  {
+    "subject": "bme-engineering-mathematics-iii-ensh201",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Engineering Mathematics III (ENSH 201)",
+    "url": "/syllabus/BME/Semester%203/ENSH%20201%20-%20Engineering%20Mathematics%20III.pdf"
+  },
+  {
+    "subject": "bme-material-science-enme201",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Material Science (ENME 201)",
+    "url": "/syllabus/BME/Semester%203/ENME%20201%20-%20Material%20Science.pdf"
+  },
+  {
+    "subject": "bme-manufacturing-and-production-processes-enme202",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Manufacturing and Production Processes (ENME 202)",
+    "url": "/syllabus/BME/Semester%203/ENME%20202%20-%20Manufacturing%20and%20Production%20Processes.pdf"
+  },
+  {
+    "subject": "bme-engineering-thermodynamics-ii-enme203",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Engineering Thermodynamics II (ENME 203)",
+    "url": "/syllabus/BME/Semester%203/ENME%20203%20-%20Engineering%20Thermodynamics%20II.pdf"
+  },
+  {
+    "subject": "bme-metrology-enme204",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Metrology (ENME 204)",
+    "url": "/syllabus/BME/Semester%203/ENME%20204%20-%20Metrology.pdf"
+  },
+  {
+    "subject": "bme-strength-of-materials-enme205",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Strength of Materials (ENME 205)",
+    "url": "/syllabus/BME/Semester%203/ENME%20205%20-%20Strength%20of%20Materials.pdf"
+  },
+  {
+    "subject": "bme-probability-and-statistics-ensh253",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Probability and Statistics (ENSH 253)",
+    "url": "/syllabus/BME/Semester%204/ENSH%20253%20-%20Probability%20and%20Statistics.pdf"
+  },
+  {
+    "subject": "bme-electrical-machines-enee254",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Electrical Machines (ENEE 254)",
+    "url": "/syllabus/BME/Semester%204/ENEE%20254%20-%20Electrical%20Machines.pdf"
+  },
+  {
+    "subject": "bme-mechanics-of-solids-enme251",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Mechanics of Solids (ENME 251)",
+    "url": "/syllabus/BME/Semester%204/ENME%20251%20-%20Mechanics%20of%20Solids.pdf"
+  },
+  {
+    "subject": "bme-instrumentation-and-sensors-enme252",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Instrumentation and Sensors (ENME 252)",
+    "url": "/syllabus/BME/Semester%204/ENME%20252%20-%20Instrumentation%20and%20Sensors.pdf"
+  },
+  {
+    "subject": "bme-computer-aided-design-enme253",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Computer Aided Design (ENME 253)",
+    "url": "/syllabus/BME/Semester%204/ENME%20253%20-%20Computer%20Aided%20Design.pdf"
+  },
+  {
+    "subject": "bme-fluid-mechanics-with-engineering-applications-enme254",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Fluid Mechanics with Engineering Applications (ENME 254)",
+    "url": "/syllabus/BME/Semester%204/ENME%20254%20-%20Fluid%20Mechanics%20with%20Engineering%20Applications.pdf"
+  },
+  {
+    "subject": "bme-control-system-and-automation-enee307",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Control System and Automation (ENEE 307)",
+    "url": "/syllabus/BME/Semester%205/ENEE%20307%20-%20Control%20System%20and%20Automation.pdf"
+  },
+  {
+    "subject": "bme-numerical-methods-ensh301",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Numerical Methods (ENSH 301)",
+    "url": "/syllabus/BME/Semester%205/ENSH%20301%20-%20Numerical%20Methods.pdf"
+  },
+  {
+    "subject": "bme-automotive-technology-enme301",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Automotive Technology (ENME 301)",
+    "url": "/syllabus/BME/Semester%205/ENME%20301%20-%20Automotive%20Technology.pdf"
+  },
+  {
+    "subject": "bme-fluid-machines-enme302",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Fluid Machines (ENME 302)",
+    "url": "/syllabus/BME/Semester%205/ENME%20302%20-%20Fluid%20Machines.pdf"
+  },
+  {
+    "subject": "bme-theory-of-machines-and-mechanism-enme303",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Theory of Machines and Mechanism (ENME 303)",
+    "url": "/syllabus/BME/Semester%205/ENME%20303%20-%20Theory%20of%20Machines%20and%20Mechanism.pdf"
+  },
+  {
+    "subject": "bme-organization-and-management-enme304",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Organization and Management (ENME 304)",
+    "url": "/syllabus/BME/Semester%205/ENME%20304%20-%20Organization%20and%20Management.pdf"
+  },
+  {
+    "subject": "bme-technical-english-ensh303",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Technical English (ENSH 303)",
+    "url": "/syllabus/BME/Semester%205/ENSH%20303%20-%20Technical%20English.pdf"
+  },
+  {
+    "subject": "bme-professional-engineering-economics-enme356",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Professional Engineering Economics (ENME 356)",
+    "url": "/syllabus/BME/Semester%206/ENME%20356%20-%20Professional%20Engineering%20Economics.pdf"
+  },
+  {
+    "subject": "bme-industrial-engineering-and-management-enme351",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Industrial Engineering and Management (ENME 351)",
+    "url": "/syllabus/BME/Semester%206/ENME%20351%20-%20Industrial%20Engineering%20and%20Management.pdf"
+  },
+  {
+    "subject": "bme-heat-and-mass-transfer-enme352",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Heat and Mass Transfer (ENME 352)",
+    "url": "/syllabus/BME/Semester%206/ENME%20352%20-%20Heat%20and%20Mass%20Transfer.pdf"
+  },
+  {
+    "subject": "bme-machine-design-i-enme353",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Machine Design I (ENME 353)",
+    "url": "/syllabus/BME/Semester%206/ENME%20353%20-%20Machine%20Design%20I.pdf"
+  },
+  {
+    "subject": "bme-machine-dynamics-enme354",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Machine Dynamics (ENME 354)",
+    "url": "/syllabus/BME/Semester%206/ENME%20354%20-%20Machine%20Dynamics.pdf"
+  },
+  {
+    "subject": "bme-minor-project-enme355",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Minor Project (ENME 355)",
+    "url": "/syllabus/BME/Semester%206/ENME%20355%20-%20Minor%20Project.pdf"
+  },
+  {
+    "subject": "bme-elective-i-enme365-384",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Elective I (ENME 365-384)",
+    "url": "/syllabus/BME/Semester%206/ENME%20365-384%20-%20Elective%20I.pdf"
+  },
+  {
+    "subject": "bme-entrepreneurship-development-enme411",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Entrepreneurship Development (ENME 411)",
+    "url": "/syllabus/BME/Semester%207/ENME%20411%20-%20Entrepreneurship%20Development.pdf"
+  },
+  {
+    "subject": "bme-finite-element-method-enme412",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Finite Element Method (ENME 412)",
+    "url": "/syllabus/BME/Semester%207/ENME%20412%20-%20Finite%20Element%20Method.pdf"
+  },
+  {
+    "subject": "bme-applied-computational-fluid-dynamics-enme413",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Applied Computational Fluid Dynamics (ENME 413)",
+    "url": "/syllabus/BME/Semester%207/ENME%20413%20-%20Applied%20Computational%20Fluid%20Dynamics.pdf"
+  },
+  {
+    "subject": "bme-energy-resources-and-technology-enme414",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Energy Resources and Technology (ENME 414)",
+    "url": "/syllabus/BME/Semester%207/ENME%20414%20-%20Energy%20Resources%20and%20Technology.pdf"
+  },
+  {
+    "subject": "bme-machine-design-ii-enme415",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Machine Design II (ENME 415)",
+    "url": "/syllabus/BME/Semester%207/ENME%20415%20-%20Machine%20Design%20II.pdf"
+  },
+  {
+    "subject": "bme-elective-ii-enme425-444",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Elective II (ENME 425-444)",
+    "url": "/syllabus/BME/Semester%207/ENME%20425-444%20-%20Elective%20II.pdf"
+  },
+  {
+    "subject": "bme-project-i-enme416",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Project I (ENME 416)",
+    "url": "/syllabus/BME/Semester%207/ENME%20416%20-%20Project%20I.pdf"
+  },
+  {
+    "subject": "bme-project-management-and-professional-practice-enme463",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Project Management and Professional Practice (ENME 463)",
+    "url": "/syllabus/BME/Semester%208/ENME%20463%20-%20Project%20Management%20and%20Professional%20Practice.pdf"
+  },
+  {
+    "subject": "bme-elective-iii-enme465-474",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Elective III (ENME 465-474)",
+    "url": "/syllabus/BME/Semester%208/ENME%20465-474%20-%20Elective%20III.pdf"
+  },
+  {
+    "subject": "bme-project-ii-enme461",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Project II (ENME 461)",
+    "url": "/syllabus/BME/Semester%208/ENME%20461%20-%20Project%20II.pdf"
+  },
+  {
+    "subject": "bme-industrial-attachment-enme462",
+    "category": "Syllabus",
+    "title": "IOE Placement Summary — Industrial Attachment (ENME 462)",
+    "url": "/syllabus/BME/Semester%208/ENME%20462%20-%20Industrial%20Attachment.txt"
+  },
+  {
+    "subject": "bel-engineering-mathematics-i-ensh101",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Engineering Mathematics I (ENSH 101)",
+    "url": "/syllabus/BEL/Semester%201/ENSH%20101%20-%20Engineering%20Mathematics%20I.pdf"
+  },
+  {
+    "subject": "bel-engineering-physics-ensh102",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Engineering Physics (ENSH 102)",
+    "url": "/syllabus/BEL/Semester%201/ENSH%20102%20-%20Engineering%20Physics.pdf"
+  },
+  {
+    "subject": "bel-computer-programming-enct101",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Computer Programming (ENCT 101)",
+    "url": "/syllabus/BEL/Semester%201/ENCT%20101%20-%20Computer%20Programming.pdf"
+  },
+  {
+    "subject": "bel-engineering-drawing-enme101",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Engineering Drawing (ENME 101)",
+    "url": "/syllabus/BEL/Semester%201/ENME%20101%20-%20Engineering%20Drawing.pdf"
+  },
+  {
+    "subject": "bel-applied-mechanics-ence104",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Applied Mechanics (ENCE 104)",
+    "url": "/syllabus/BEL/Semester%201/ENCE%20104%20-%20Applied%20Mechanics.pdf"
+  },
+  {
+    "subject": "bel-electric-circuit-i-enee101",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Electric Circuit I (ENEE 101)",
+    "url": "/syllabus/BEL/Semester%201/ENEE%20101%20-%20Electric%20Circuit%20I.pdf"
+  },
+  {
+    "subject": "bel-engineering-mathematics-ii-ensh151",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Engineering Mathematics II (ENSH 151)",
+    "url": "/syllabus/BEL/Semester%202/ENSH%20151%20-%20Engineering%20Mathematics%20II.pdf"
+  },
+  {
+    "subject": "bel-engineering-chemistry-ensh153",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Engineering Chemistry (ENSH 153)",
+    "url": "/syllabus/BEL/Semester%202/ENSH%20153%20-%20Engineering%20Chemistry.pdf"
+  },
+  {
+    "subject": "bel-electronics-circuits-enex154",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Electronics Circuits (ENEX 154)",
+    "url": "/syllabus/BEL/Semester%202/ENEX%20154%20-%20Electronics%20Circuits.pdf"
+  },
+  {
+    "subject": "bel-advanced-computer-programming-enct153",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Advanced Computer Programming (ENCT 153)",
+    "url": "/syllabus/BEL/Semester%202/ENCT%20153%20-%20Advanced%20Computer%20Programming.pdf"
+  },
+  {
+    "subject": "bel-electric-circuit-ii-enee151",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Electric Circuit II (ENEE 151)",
+    "url": "/syllabus/BEL/Semester%202/ENEE%20151%20-%20Electric%20Circuit%20II.pdf"
+  },
+  {
+    "subject": "bel-electrical-installation-workshop-enee152",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Electrical Installation Workshop (ENEE 152)",
+    "url": "/syllabus/BEL/Semester%202/ENEE%20152%20-%20Electrical%20Installation%20Workshop.pdf"
+  },
+  {
+    "subject": "bel-engineering-mathematics-iii-ensh201",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Engineering Mathematics III (ENSH 201)",
+    "url": "/syllabus/BEL/Semester%203/ENSH%20201%20-%20Engineering%20Mathematics%20III.pdf"
+  },
+  {
+    "subject": "bel-instrumentation-and-measurement-enee201",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Instrumentation and Measurement (ENEE 201)",
+    "url": "/syllabus/BEL/Semester%203/ENEE%20201%20-%20Instrumentation%20and%20Measurement.pdf"
+  },
+  {
+    "subject": "bel-electrical-machine-i-enee202",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Electrical Machine I (ENEE 202)",
+    "url": "/syllabus/BEL/Semester%203/ENEE%20202%20-%20Electrical%20Machine%20I.pdf"
+  },
+  {
+    "subject": "bel-electrical-engineering-material-enee203",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Electrical Engineering Material (ENEE 203)",
+    "url": "/syllabus/BEL/Semester%203/ENEE%20203%20-%20Electrical%20Engineering%20Material.pdf"
+  },
+  {
+    "subject": "bel-power-system-analysis-i-enee205",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Power System Analysis I (ENEE 205)",
+    "url": "/syllabus/BEL/Semester%203/ENEE%20205%20-%20Power%20System%20Analysis%20I.pdf"
+  },
+  {
+    "subject": "bel-logic-circuit-enex203",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Logic circuit (ENEX 203)",
+    "url": "/syllabus/BEL/Semester%203/ENEX%20203%20-%20Logic%20circuit.pdf"
+  },
+  {
+    "subject": "bel-communication-english-ensh251",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Communication English (ENSH 251)",
+    "url": "/syllabus/BEL/Semester%204/ENSH%20251%20-%20Communication%20English.pdf"
+  },
+  {
+    "subject": "bel-numerical-methods-ensh252",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Numerical Methods (ENSH 252)",
+    "url": "/syllabus/BEL/Semester%204/ENSH%20252%20-%20Numerical%20Methods.pdf"
+  },
+  {
+    "subject": "bel-probability-and-statistics-ensh253",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Probability and Statistics (ENSH 253)",
+    "url": "/syllabus/BEL/Semester%204/ENSH%20253%20-%20Probability%20and%20Statistics.pdf"
+  },
+  {
+    "subject": "bel-microprocessors-and-microcontrollers-enex251",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Microprocessors and Microcontrollers (ENEX 251)",
+    "url": "/syllabus/BEL/Semester%204/ENEX%20251%20-%20Microprocessors%20and%20Microcontrollers.pdf"
+  },
+  {
+    "subject": "bel-control-system-enee251",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Control System (ENEE 251)",
+    "url": "/syllabus/BEL/Semester%204/ENEE%20251%20-%20Control%20System.pdf"
+  },
+  {
+    "subject": "bel-power-system-analysis-ii-enee252",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Power System Analysis II (ENEE 252)",
+    "url": "/syllabus/BEL/Semester%204/ENEE%20252%20-%20Power%20System%20Analysis%20II.pdf"
+  },
+  {
+    "subject": "bel-electric-machine-ii-enee253",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Electric Machine II (ENEE 253)",
+    "url": "/syllabus/BEL/Semester%204/ENEE%20253%20-%20Electric%20Machine%20II.pdf"
+  },
+  {
+    "subject": "bel-digital-signal-processing-and-application-enex304",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Digital Signal Processing and Application (ENEX 304)",
+    "url": "/syllabus/BEL/Semester%205/ENEX%20304%20-%20Digital%20Signal%20Processing%20and%20Application.pdf"
+  },
+  {
+    "subject": "bel-digital-signal-processing-and-application-enex304",
+    "category": "Syllabus",
+    "title": "IOE Micro-syllabus — Digital Signal Processing and Application (ENEX 304)",
+    "url": "/syllabus/BEL/Semester%205/ENEX%20304%20-%20Digital%20Signal%20Processing%20and%20Application%20-%20Micro-syllabus.pdf"
+  },
+  {
+    "subject": "bel-engineering-thermodynamics-and-heat-transfer-enme310",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Engineering Thermodynamics and Heat Transfer (ENME 310)",
+    "url": "/syllabus/BEL/Semester%205/ENME%20310%20-%20Engineering%20Thermodynamics%20and%20Heat%20Transfer.pdf"
+  },
+  {
+    "subject": "bel-engineering-thermodynamics-and-heat-transfer-enme310",
+    "category": "Syllabus",
+    "title": "IOE Micro-syllabus — Engineering Thermodynamics and Heat Transfer (ENME 310)",
+    "url": "/syllabus/BEL/Semester%205/ENME%20310%20-%20Engineering%20Thermodynamics%20and%20Heat%20Transfer%20-%20Micro-syllabus.pdf"
+  },
+  {
+    "subject": "bel-project-engineering-and-management-enee301",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Project Engineering and Management (ENEE 301)",
+    "url": "/syllabus/BEL/Semester%205/ENEE%20301%20-%20Project%20Engineering%20and%20Management.pdf"
+  },
+  {
+    "subject": "bel-project-engineering-and-management-enee301",
+    "category": "Syllabus",
+    "title": "IOE Micro-syllabus — Project Engineering and Management (ENEE 301)",
+    "url": "/syllabus/BEL/Semester%205/ENEE%20301%20-%20Project%20Engineering%20and%20Management%20-%20Micro-syllabus.pdf"
+  },
+  {
+    "subject": "bel-power-electronics-enee302",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Power Electronics (ENEE 302)",
+    "url": "/syllabus/BEL/Semester%205/ENEE%20302%20-%20Power%20Electronics.pdf"
+  },
+  {
+    "subject": "bel-power-electronics-enee302",
+    "category": "Syllabus",
+    "title": "IOE Micro-syllabus — Power Electronics (ENEE 302)",
+    "url": "/syllabus/BEL/Semester%205/ENEE%20302%20-%20Power%20Electronics%20-%20Micro-syllabus.pdf"
+  },
+  {
+    "subject": "bel-digital-control-system-enee304",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Digital Control System (ENEE 304)",
+    "url": "/syllabus/BEL/Semester%205/ENEE%20304%20-%20Digital%20Control%20System.pdf"
+  },
+  {
+    "subject": "bel-digital-control-system-enee304",
+    "category": "Syllabus",
+    "title": "IOE Micro-syllabus — Digital Control System (ENEE 304)",
+    "url": "/syllabus/BEL/Semester%205/ENEE%20304%20-%20Digital%20Control%20System%20-%20Micro-syllabus.pdf"
+  },
+  {
+    "subject": "bel-switchgear-and-protection-enee305",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Switchgear and Protection (ENEE 305)",
+    "url": "/syllabus/BEL/Semester%205/ENEE%20305%20-%20Switchgear%20and%20Protection.pdf"
+  },
+  {
+    "subject": "bel-switchgear-and-protection-enee305",
+    "category": "Syllabus",
+    "title": "IOE Micro-syllabus — Switchgear and Protection (ENEE 305)",
+    "url": "/syllabus/BEL/Semester%205/ENEE%20305%20-%20Switchgear%20and%20Protection%20-%20Micro-syllabus.pdf"
+  },
+  {
+    "subject": "bel-electric-machine-design-enee306",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Electric Machine Design (ENEE 306)",
+    "url": "/syllabus/BEL/Semester%205/ENEE%20306%20-%20Electric%20Machine%20Design.pdf"
+  },
+  {
+    "subject": "bel-electric-machine-design-enee306",
+    "category": "Syllabus",
+    "title": "IOE Micro-syllabus — Electric Machine Design (ENEE 306)",
+    "url": "/syllabus/BEL/Semester%205/ENEE%20306%20-%20Electric%20Machine%20Design%20-%20Micro-syllabus.pdf"
+  },
+  {
+    "subject": "bel-engineering-economics-ence356",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Engineering Economics (ENCE 356)",
+    "url": "/syllabus/BEL/Semester%206/ENCE%20356%20-%20Engineering%20Economics.pdf"
+  },
+  {
+    "subject": "bel-industrial-instrumentation-and-automation-enee351",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Industrial Instrumentation and Automation (ENEE 351)",
+    "url": "/syllabus/BEL/Semester%206/ENEE%20351%20-%20Industrial%20Instrumentation%20and%20Automation.pdf"
+  },
+  {
+    "subject": "bel-industrial-electrification-enee352",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Industrial Electrification (ENEE 352)",
+    "url": "/syllabus/BEL/Semester%206/ENEE%20352%20-%20Industrial%20Electrification.pdf"
+  },
+  {
+    "subject": "bel-electrical-drives-enee353",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Electrical Drives (ENEE 353)",
+    "url": "/syllabus/BEL/Semester%206/ENEE%20353%20-%20Electrical%20Drives.pdf"
+  },
+  {
+    "subject": "bel-electric-power-distribution-system-enee354",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Electric Power Distribution System (ENEE 354)",
+    "url": "/syllabus/BEL/Semester%206/ENEE%20354%20-%20Electric%20Power%20Distribution%20System.pdf"
+  },
+  {
+    "subject": "bel-minor-project-enee355",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Minor Project (ENEE 355)",
+    "url": "/syllabus/BEL/Semester%206/ENEE%20355%20-%20Minor%20Project.pdf"
+  },
+  {
+    "subject": "bel-elective-i-enee365-384",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Elective I (ENEE 365-384)",
+    "url": "/syllabus/BEL/Semester%206/ENEE%20365-384%20-%20Elective%20I.pdf"
+  },
+  {
+    "subject": "bel-power-plant-engineering-enee411",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Power Plant Engineering (ENEE 411)",
+    "url": "/syllabus/BEL/Semester%207/ENEE%20411%20-%20Power%20Plant%20Engineering.pdf"
+  },
+  {
+    "subject": "bel-power-system-operation-and-control-enee412",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Power System Operation and Control (ENEE 412)",
+    "url": "/syllabus/BEL/Semester%207/ENEE%20412%20-%20Power%20System%20Operation%20and%20Control.pdf"
+  },
+  {
+    "subject": "bel-high-voltage-engineering-enee413",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — High Voltage Engineering (ENEE 413)",
+    "url": "/syllabus/BEL/Semester%207/ENEE%20413%20-%20High%20Voltage%20Engineering.pdf"
+  },
+  {
+    "subject": "bel-transmission-system-design-enee414",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Transmission System Design (ENEE 414)",
+    "url": "/syllabus/BEL/Semester%207/ENEE%20414%20-%20Transmission%20System%20Design.pdf"
+  },
+  {
+    "subject": "bel-elective-ii-enee425-434",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Elective II (ENEE 425-434)",
+    "url": "/syllabus/BEL/Semester%207/ENEE%20425-434%20-%20Elective%20II.pdf"
+  },
+  {
+    "subject": "bel-elective-iii-enee435-444",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Elective III (ENEE 435-444)",
+    "url": "/syllabus/BEL/Semester%207/ENEE%20435-444%20-%20Elective%20III.pdf"
+  },
+  {
+    "subject": "bel-project-i-enee415",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Project I (ENEE 415)",
+    "url": "/syllabus/BEL/Semester%207/ENEE%20415%20-%20Project%20I.pdf"
+  },
+  {
+    "subject": "bel-engineering-profession-and-society-enee463",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Engineering Profession and Society (ENEE 463)",
+    "url": "/syllabus/BEL/Semester%208/ENEE%20463%20-%20Engineering%20Profession%20and%20Society.pdf"
+  },
+  {
+    "subject": "bel-internship-enee462",
+    "category": "Syllabus",
+    "title": "IOE Placement Summary — Internship (ENEE 462)",
+    "url": "/syllabus/BEL/Semester%208/ENEE%20462%20-%20Internship.txt"
+  },
+  {
+    "subject": "bel-project-ii-enee461",
+    "category": "Syllabus",
+    "title": "IOE Syllabus — Project II (ENEE 461)",
+    "url": "/syllabus/BEL/Semester%208/ENEE%20461%20-%20Project%20II.pdf"
+  }
+]

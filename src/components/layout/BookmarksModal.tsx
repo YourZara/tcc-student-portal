@@ -1,5 +1,5 @@
+import { showDialog } from '../../lib/dialog'
 import { Bookmark, ExternalLink, Trash2, X } from 'lucide-react'
-import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { useBookmarks } from '../../hooks/useBookmarks'
 
@@ -11,20 +11,11 @@ interface BookmarksModalProps {
 export function BookmarksModal({ isOpen, onClose }: BookmarksModalProps) {
   const { bookmarks, removeBookmark, clearBookmarks } = useBookmarks()
 
-  useEffect(() => {
-    if (!isOpen) return
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') onClose()
-    }
-    window.addEventListener('keydown', handleKeyDown)
-    return () => window.removeEventListener('keydown', handleKeyDown)
-  }, [isOpen, onClose])
-
   if (!isOpen) return null
 
   return (
-    <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/55 p-4 backdrop-blur-xs"
+    <dialog ref={showDialog} onCancel={onClose}
+      className="m-0 h-dvh max-h-none w-full max-w-none text-inherit fixed inset-0 z-50 flex items-center justify-center bg-black/55 p-4 backdrop-blur-xs"
       role="dialog"
       aria-modal="true"
       aria-labelledby="bookmarks-modal-title"
@@ -141,6 +132,6 @@ export function BookmarksModal({ isOpen, onClose }: BookmarksModalProps) {
           </div>
         )}
       </div>
-    </div>
+    </dialog>
   )
 }

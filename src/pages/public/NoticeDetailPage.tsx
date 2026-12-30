@@ -11,6 +11,10 @@ import { isSafeHttpUrl, parseGoogleDriveUrl } from '../../lib/validators'
 
 export function NoticeDetailPage() {
   const { slug = '' } = useParams<{ slug: string }>()
+  return <NoticeContent key={slug} slug={slug} />
+}
+
+function NoticeContent({ slug }: { slug: string }) {
   const [previewOpen, setPreviewOpen] = useState(false)
 
   const { data: notice, loading, error, reload: loadNotice } = useAsyncData(
@@ -20,6 +24,7 @@ export function NoticeDetailPage() {
   )
 
   usePageSeo({
+    noIndex: !loading && !error && !notice,
     title: notice?.title ?? 'Notice Detail',
     description: notice?.summary ?? 'Official notice announcement from TCC Academic Hub.',
   })

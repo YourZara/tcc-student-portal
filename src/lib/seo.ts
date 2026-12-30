@@ -1,59 +1,48 @@
 import { useEffect } from 'react'
+import { useLocation } from 'react-router-dom'
+import type { Subject } from '../types/academic'
+import { metadata } from './metadata'
 
 interface PageSeoOptions {
   title: string
   description?: string
   noIndex?: boolean
+  subject?: Subject
 }
 
-const SITE_SUFFIX = 'TCC Academic Hub — IOE Campus Lamachaur'
-
-function upsertMeta(attrName: 'name' | 'property', key: string, content: string) {
-  let tag = document.querySelector<HTMLMetaElement>(`meta[${attrName}="${key}"]`)
-  if (!tag) {
-    tag = document.createElement('meta')
-    tag.setAttribute(attrName, key)
-    document.head.appendChild(tag)
-  }
-  tag.content = content
-}
-
-export function usePageSeo({ title, description, noIndex = false }: PageSeoOptions) {
+export function usePageSeo({ title, description = '', noIndex = false, subject }: PageSeoOptions) {
+  const { pathname } = useLocation()
   useEffect(() => {
-    const fullTitle = title ? `${title} | ${SITE_SUFFIX}` : SITE_SUFFIX
-    document.title = fullTitle
-
-    upsertMeta('property', 'og:title', fullTitle)
-    upsertMeta('property', 'og:type', 'website')
-    upsertMeta('property', 'og:url', window.location.href)
-    upsertMeta('property', 'og:image', `${window.location.origin}/logo.jpg`)
-    upsertMeta('name', 'twitter:card', 'summary')
-    upsertMeta('name', 'twitter:title', fullTitle)
-
-    if (description) {
-      upsertMeta('name', 'description', description)
-      upsertMeta('property', 'og:description', description)
-      upsertMeta('name', 'twitter:description', description)
+    const path = pathname.replace(/\/+$/, '') || '/'
+    const meta = metadata(path, title, description.trim() || title, subject)
+    document.title = meta.fullTitle
+    for (const [key, value] of Object.entries(meta.tags)) {
+      const attr = key.startsWith('og:') ? 'property' : 'name'
+      const tag = document.head.querySelector<HTMLMetaElement>(`meta[${attr}="${key}"]`) ?? document.createElement('meta')
+      tag.setAttribute(attr, key)
+      tag.content = value
+      if (!tag.isConnected) document.head.append(tag)
     }
-
-    let canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]')
-    if (!canonical) {
-      canonical = document.createElement('link')
-      canonical.rel = 'canonical'
-      document.head.appendChild(canonical)
-    }
-    canonical.href = `${window.location.origin}${window.location.pathname}`
-
-    let robots = document.querySelector<HTMLMetaElement>('meta[name="robots"]')
+    document.head.querySelector('link[rel="canonical"]')?.remove()
+    document.head.querySelector('meta[name="robots"]')?.remove()
     if (noIndex) {
-      if (!robots) {
-        robots = document.createElement('meta')
-        robots.name = 'robots'
-        document.head.appendChild(robots)
-      }
-      robots.content = 'noindex, nofollow'
-    } else if (robots) {
-      robots.remove()
+      const robots = document.createElement('meta')
+      robots.name = 'robots'
+      robots.content = 'noindex'
+      document.head.append(robots)
+    } else {
+      const canonical = document.createElement('link')
+      canonical.rel = 'canonical'
+      canonical.href = meta.url
+      document.head.append(canonical)
     }
-  }, [title, description, noIndex])
+    document.getElementById('course-trail')?.remove()
+    if (meta.trail) {
+      const script = document.createElement('script')
+      script.type = 'application/ld+json'
+      script.id = 'course-trail'
+      script.textContent = JSON.stringify(meta.trail)
+      document.head.append(script)
+    }
+  }, [title, description, noIndex, subject, pathname])
 }

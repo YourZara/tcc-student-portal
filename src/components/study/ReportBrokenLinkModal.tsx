@@ -1,5 +1,7 @@
+import { SITE_CONTACT_INFO } from '../../data/sampleData'
+import { showDialog } from '../../lib/dialog'
 import { CheckCircle2, Flag, X } from 'lucide-react'
-import { useEffect, useState, type FormEvent } from 'react'
+import { useState, type FormEvent } from 'react'
 
 interface ReportBrokenLinkModalProps {
   isOpen: boolean
@@ -10,7 +12,7 @@ interface ReportBrokenLinkModalProps {
 }
 
 const REPORT_REASONS = [
-  'File deleted or 404 on Google Drive',
+  'File missing or page not found',
   'Permission denied (requires Access Request)',
   'Wrong subject or chapter linked',
   'YouTube video/playlist unavailable',
@@ -23,25 +25,22 @@ export function ReportBrokenLinkModal({
   subjectName,
   onClose,
 }: ReportBrokenLinkModalProps) {
+  const [error, setError] = useState(false)
   const [reason, setReason] = useState<string>(REPORT_REASONS[0])
   const [notes, setNotes] = useState('')
   const [submitted, setSubmitted] = useState(false)
   const [submitting, setSubmitting] = useState(false)
 
-  useEffect(() => {
-    if (!isOpen) return
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose()
-    }
-    window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
-  }, [isOpen, onClose])
-
   if (!isOpen) return null
+
+  const mailto = 'mailto:' + SITE_CONTACT_INFO.email +
+    '?subject=' + encodeURIComponent('Link report: ' + itemTitle) +
+    '&body=' + encodeURIComponent([subjectName, itemUrl, reason, notes].join('\n'))
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault()
     setSubmitting(true)
+    setError(false)
 
     try {
       const existing = JSON.parse(localStorage.getItem('tcc_broken_reports') || '[]')
@@ -55,7 +54,9 @@ export function ReportBrokenLinkModal({
       })
       localStorage.setItem('tcc_broken_reports', JSON.stringify(existing.slice(0, 25)))
     } catch {
-      // Ignore storage error
+      setSubmitting(false)
+      setError(true)
+      return
     }
 
     setSubmitting(false)
@@ -63,8 +64,8 @@ export function ReportBrokenLinkModal({
   }
 
   return (
-    <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/55 p-4 backdrop-blur-xs"
+    <dialog ref={showDialog} onCancel={onClose}
+      className="m-0 h-dvh max-h-none w-full max-w-none text-inherit fixed inset-0 z-50 flex items-center justify-center bg-black/55 p-4 backdrop-blur-xs"
       role="dialog"
       aria-modal="true"
       aria-labelledby="report-modal-title"
@@ -93,6 +94,7 @@ export function ReportBrokenLinkModal({
           </button>
         </div>
 
+        {error && !submitted && <p role="alert">Could not save. Check browser storage permissions.</p>}
         {submitted ? (
           <div className="p-6 text-center">
             <CheckCircle2
@@ -100,11 +102,11 @@ export function ReportBrokenLinkModal({
               aria-hidden="true"
             />
             <h3 className="mt-3 text-base font-bold text-[var(--color-text)]">
-              Thank you for reporting
+              Draft saved on this device
             </h3>
             <p className="mt-1.5 text-sm text-[var(--color-text-muted)]">
-              Your report for <span className="font-semibold">{itemTitle}</span> has been logged so
-              the committee can restore viewer permissions or update the link.
+              Your report for <span className="font-semibold">{itemTitle}</span> has not been sent. Review the message in your email app before sending.
+              <a className="mt-4 block font-bold underline" href={mailto}>Open email draft</a>
             </p>
             <button
               type="button"
@@ -116,6 +118,7 @@ export function ReportBrokenLinkModal({
           </div>
         ) : (
           <form onSubmit={handleSubmit} className="space-y-4 p-5">
+            <p className="text-sm">Save locally, then open your email app to contact TCC.</p>
             <div className="rounded-xl border border-[var(--color-border)] bg-[var(--color-bg)] p-3 text-xs">
               <p className="font-semibold text-[var(--color-text)]">{itemTitle}</p>
               <p className="mt-0.5 text-[var(--color-text-muted)]">{subjectName}</p>
@@ -172,12 +175,12 @@ export function ReportBrokenLinkModal({
                 disabled={submitting}
                 className="rounded-xl bg-[var(--color-error)] px-4 py-2 text-xs font-semibold text-white transition-opacity hover:opacity-90 disabled:opacity-60"
               >
-                {submitting ? 'Submitting…' : 'Submit Report'}
+                {submitting ? 'Saving…' : 'Save draft'}
               </button>
             </div>
           </form>
         )}
       </div>
-    </div>
+    </dialog>
   )
 }

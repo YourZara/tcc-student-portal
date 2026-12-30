@@ -183,7 +183,7 @@ export function EventsPage() {
                     className="mt-4 block w-full overflow-hidden rounded-xl"
                   >
                     <img
-                      src={event.cover_image_url}
+                      src={import.meta.env.PROD && event.cover_image_url.startsWith('/Event/') ? event.cover_image_url + '.webp' : event.cover_image_url}
                       alt={event.title}
                       loading="lazy"
                       className="aspect-video w-full rounded-xl object-cover"
@@ -208,7 +208,7 @@ export function EventsPage() {
                         className="overflow-hidden rounded-lg transition-opacity hover:opacity-90"
                       >
                         <img
-                          src={image}
+                          src={import.meta.env.PROD && image.startsWith('/Event/') ? image + '.webp' : image}
                           alt={`${event.title} photo ${index + 1}`}
                           loading="lazy"
                           className="aspect-square w-full rounded-lg object-cover"

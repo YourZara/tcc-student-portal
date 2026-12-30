@@ -1,3 +1,4 @@
+import { showDialog } from '../../lib/dialog'
 import { ChevronLeft, ChevronRight, X } from 'lucide-react'
 import { useEffect, useState } from 'react'
 
@@ -14,7 +15,6 @@ export function ImageLightbox({ images, title, initialIndex, onClose }: ImageLig
 
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') onClose()
       if (!hasMultiple) return
       if (event.key === 'ArrowLeft') {
         setIndex((current) => (current - 1 + images.length) % images.length)
@@ -30,8 +30,8 @@ export function ImageLightbox({ images, title, initialIndex, onClose }: ImageLig
   if (images.length === 0) return null
 
   return (
-    <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-3 sm:p-6"
+    <dialog ref={showDialog} onCancel={onClose}
+      className="m-0 h-dvh max-h-none w-full max-w-none text-inherit fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-3 sm:p-6"
       role="dialog"
       aria-modal="true"
       aria-label={`${title} photo ${index + 1} of ${images.length}`}
@@ -87,6 +87,6 @@ export function ImageLightbox({ images, title, initialIndex, onClose }: ImageLig
           )}
         </div>
       </div>
-    </div>
+    </dialog>
   )
 }

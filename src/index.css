@@ -125,3 +125,12 @@
 .skip-link:focus {
   inset-block-start: 0.75rem;
 }
+
+body:has(dialog[open]) { overflow: hidden; }
+dialog::backdrop { background: transparent; }
+.static-catalog { max-width: 66rem; padding: 2rem; margin: auto; }
+.static-catalog h1 { font-size: 1.6rem; font-weight: 800; }
+.static-catalog h2 { font-weight: 700; margin-top: 1rem; }
+.static-catalog a { display: inline-block; text-decoration: underline; padding-block: .4rem; }
+#global-portal-search::-webkit-search-cancel-button { display: none; }
+dialog[open] > .academic-card { max-height: 92dvh; overflow-y: auto; }

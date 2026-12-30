@@ -1,13 +1,8 @@
-import { Suspense } from 'react'
+import { lazy, Suspense } from 'react'
 import { BrowserRouter, Route, Routes } from 'react-router-dom'
 import { PublicLayout } from './components/layout/PublicLayout'
 import { PageSkeleton } from './components/ui/States'
-import { CommitteePage } from './pages/public/CommitteePage'
-import { ContactPage } from './pages/public/ContactPage'
-import { DashboardPage } from './pages/public/DashboardPage'
-import { EventsPage } from './pages/public/EventsPage'
 import { HomePage } from './pages/public/HomePage'
-import { HelpPage } from './pages/public/HelpPage'
 import {
   AboutPage,
   CopyrightPage,
@@ -15,10 +10,16 @@ import {
   TermsPage,
 } from './pages/public/InfoPages'
 import { NotFoundPage } from './pages/public/NotFoundPage'
-import { NoticeDetailPage } from './pages/public/NoticeDetailPage'
-import { NoticesPage } from './pages/public/NoticesPage'
-import { ProgramsPage } from './pages/public/ProgramsPage'
-import { SubjectDetailPage } from './pages/public/SubjectDetailPage'
+
+const CommitteePage = lazy(() => import('./pages/public/CommitteePage').then(m => ({ default: m.CommitteePage })))
+const ContactPage = lazy(() => import('./pages/public/ContactPage').then(m => ({ default: m.ContactPage })))
+const DashboardPage = lazy(() => import('./pages/public/DashboardPage').then(m => ({ default: m.DashboardPage })))
+const EventsPage = lazy(() => import('./pages/public/EventsPage').then(m => ({ default: m.EventsPage })))
+const HelpPage = lazy(() => import('./pages/public/HelpPage').then(m => ({ default: m.HelpPage })))
+const NoticeDetailPage = lazy(() => import('./pages/public/NoticeDetailPage').then(m => ({ default: m.NoticeDetailPage })))
+const NoticesPage = lazy(() => import('./pages/public/NoticesPage').then(m => ({ default: m.NoticesPage })))
+const ProgramsPage = lazy(() => import('./pages/public/ProgramsPage').then(m => ({ default: m.ProgramsPage })))
+const SubjectDetailPage = lazy(() => import('./pages/public/SubjectDetailPage').then(m => ({ default: m.SubjectDetailPage })))
 
 export default function App() {
   return (

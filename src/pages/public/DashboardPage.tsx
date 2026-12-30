@@ -17,13 +17,13 @@ const faculties = [
 const categories = ['Resources', 'PYQ', 'Syllabus'] as const
 type Entry = { subject: string; category: typeof categories[number]; title: string; url: string }
 const shared = published as Entry[]
-const builtIn: Entry[] = SUBJECT_MATERIALS.filter(m => m.is_published && !m.is_sample).map(m => ({
+const entries: Entry[] = SUBJECT_MATERIALS.map(m => ({
   subject: m.subject_slug, title: m.title, url: m.url,
   category: m.category === 'syllabus' ? 'Syllabus' : m.category === 'old_questions' ? 'PYQ' : 'Resources',
 }))
 const storageKey = 'tcc-dashboard-drafts-v1'
 function valid(entry: Entry) {
-  return entry && typeof entry.title === 'string' && entry.title.trim() &&
+  return entry && typeof entry.url === 'string' && typeof entry.title === 'string' && entry.title.trim() &&
     categories.includes(entry.category) && isSafeResourceUrl(entry.url) &&
     CATALOG_SUBJECTS.some(s => s.slug === entry.subject)
 }
@@ -48,10 +48,11 @@ export function DashboardPage() {
   const semester = Number(params.get('semester'))
   const subjects = CATALOG_SUBJECTS.filter(s => s.program_id === program?.id && s.semester === semester)
   const selected = subjects.find(s => s.slug === params.get('subject'))
-  const category = categories.find(c => c === params.get('category')) || 'Resources'
-  const entries = [...builtIn, ...shared.filter(valid)]
   const pending = drafts.filter(d => !entries.some(e => e.url === d.url && e.subject === d.subject && e.category === d.category))
   const available = [...entries,...pending].filter(e => subjects.some(s => s.slug === e.subject) && (!selected || selected.slug === e.subject))
+  const category = categories.find(c => c === params.get('category'))
+    ?? categories.find(c => available.some(e => e.category === c))
+    ?? 'Resources'
   const visible = available.filter(e => e.category === category)
   function navigate(next: Record<string,string>) {
     setParams(next)
@@ -95,15 +96,15 @@ export function DashboardPage() {
       {!!subjects.length && <section className={panel + ' space-y-5 p-4 sm:p-6'}>
         <div className="flex flex-wrap items-center justify-between gap-3">
           <h2 className="text-xl font-bold">{faculty} · Semester {semester}</h2>
-          <select aria-label="Filter by subject" className={field + ' max-w-full'} value={selected?.slug || ''}
-            onChange={e => navigate({faculty,semester:String(semester),category,subject:e.target.value})}>
+          <select aria-label="Filter by subject" className={field + ' w-full sm:w-auto sm:max-w-full'} value={selected?.slug || ''}
+            onChange={e => navigate({faculty,semester:String(semester),subject:e.target.value})}>
             <option value="">All subjects ({subjects.length})</option>
             {subjects.map(s => <option key={s.slug} value={s.slug}>{s.name} · {s.code}</option>)}
           </select>
         </div>
-        <div className="flex gap-3 border-b border-[var(--color-border)] sm:gap-6">
+        <div className="flex flex-wrap gap-2 border-b border-[var(--color-border)] sm:gap-6">
           {categories.map(c => <button key={c} aria-pressed={c === category}
-            className="border-b-2 border-transparent pb-3 text-sm font-semibold aria-pressed:border-[var(--color-primary)] aria-pressed:text-[var(--color-primary)]"
+            className="min-h-10 border-b-2 border-transparent pb-2 text-xs sm:text-sm font-semibold aria-pressed:border-[var(--color-primary)] aria-pressed:text-[var(--color-primary)]"
             onClick={() => navigate({faculty, semester:String(semester), category:c, subject:selected?.slug || ''})}>
             {c} <span className="text-xs">{available.filter(e => e.category === c).length}</span>
           </button>)}
@@ -111,7 +112,7 @@ export function DashboardPage() {
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h3 className="font-semibold">{category === 'PYQ' ? 'Previous-year questions' : category}</h3>
           <button className={action} aria-expanded={editing} onClick={() => {setEditing(!editing); setMessage('')}}>
-            {editing ? 'Cancel' : <><Plus size={16}/>Add link</>}
+            {editing ? 'Cancel' : <><Plus size={16}/>Add draft</>}
           </button>
         </div>
         {editing && <form className="grid gap-3" onSubmit={event => {
@@ -132,10 +133,10 @@ export function DashboardPage() {
           <button className={action + ' justify-self-start'}>Save draft</button>
         </form>}
         <p role="status" className="text-sm empty:hidden">{message}</p>
-        {!visible.length && <div className={'grid justify-items-center gap-2 py-7 text-sm ' + muted}><FolderOpen/>No links yet for this selection.</div>}
+        {!visible.length && <div className={'grid justify-items-center gap-2 py-7 text-sm ' + muted}><FolderOpen/>No links in this category. Check the counts above.</div>}
         {visible.map((e,i) => <article key={i} className="flex flex-wrap items-center gap-3 rounded-xl bg-[var(--color-bg)] p-4">
           <div className="min-w-0 flex-1">
-            <Link className={'text-xs hover:underline ' + muted} to={'/subjects/'+e.subject}>{subjects.find(s=>s.slug===e.subject)?.name}</Link>
+            <Link className={'text-xs hover:underline ' + muted} to={'/subjects/'+e.subject+(category === 'Syllabus' ? '?tab=syllabus' : category === 'PYQ' ? '?tab=old_questions' : '')}>{subjects.find(s=>s.slug===e.subject)?.name}</Link>
             <a href={e.url} target="_blank" rel="noopener noreferrer" className="block break-words font-semibold hover:underline">{e.title} <ArrowUpRight className="inline" size={16}/></a>
           </div>
           {pending.includes(e) && <button className={field} onClick={()=>save(pending.filter(d=>d!==e),'Draft removed.')}>Remove draft</button>}

@@ -1,6 +1,7 @@
+import { subjectTitle, subjectDescription } from '../../lib/metadata'
 import { ArrowLeft, BookOpen, ChevronRight, Info } from 'lucide-react'
 import { useMemo, useRef, useState, type KeyboardEvent } from 'react'
-import { Link, useParams } from 'react-router-dom'
+import { Link, useParams, useSearchParams } from 'react-router-dom'
 import { MaterialCard } from '../../components/study/MaterialCard'
 import { EmptyState, ErrorState, PageSkeleton } from '../../components/ui/States'
 import { useAsyncData } from '../../hooks/useAsyncData'
@@ -10,7 +11,16 @@ import { MATERIAL_TABS, type MaterialCategory } from '../../types/academic'
 
 export function SubjectDetailPage() {
   const { slug = '' } = useParams<{ slug: string }>()
-  const [activeTab, setActiveTab] = useState<MaterialCategory>('notes')
+  const [params, setParams] = useSearchParams()
+  return <Course key={slug} slug={slug} tab={params.get('tab')}
+    setActiveTab={tab => setParams({ tab }, { replace: true, preventScrollReset: true })} />
+}
+
+function Course({slug, tab, setActiveTab}: {
+  slug: string
+  tab: string | null
+  setActiveTab: (tab: MaterialCategory) => void
+}) {
   const [selectedChapter, setSelectedChapter] = useState<string>('')
   const tabRefs = useRef<Array<HTMLButtonElement | null>>([])
 
@@ -28,12 +38,13 @@ export function SubjectDetailPage() {
   const materials = useMemo(() => data?.materials ?? [], [data])
 
   usePageSeo({
-    title: subject ? `${subject.code} ${subject.name}` : 'Subject Resources',
-    description:
-      subject?.description ??
-      'Subject notes, textbooks, syllabus, old questions, model solutions, lab reports, project samples, and YouTube courses.',
+    title: subject ? subjectTitle(subject) : 'Subject Resources',
+    description: subject ? subjectDescription(subject) : 'Browse the IOE course catalog.',
+    noIndex: !loading && !error && !subject,
+    subject: subject ?? undefined,
   })
 
+  const linkedChapters = subject?.chapters.filter(chapter => materials.some(m => m.chapter === chapter)) ?? []
   const tabCounts = useMemo(() => {
     const counts = {} as Record<MaterialCategory, number>
     for (const tab of MATERIAL_TABS) {
@@ -44,6 +55,9 @@ export function SubjectDetailPage() {
     return counts
   }, [materials, selectedChapter])
 
+  const activeTab = MATERIAL_TABS.find(t => t.key === tab)?.key
+    ?? MATERIAL_TABS.find(t => tabCounts[t.key])?.key ?? 'syllabus'
+  const syllabus = materials.find(m => m.category === 'syllabus')
   const activeMaterials = useMemo(
     () =>
       materials.filter(
@@ -55,9 +69,9 @@ export function SubjectDetailPage() {
   const activeTabMeta = MATERIAL_TABS.find((t) => t.key === activeTab) ?? MATERIAL_TABS[0]
 
   const handleTabKeyDown = (event: KeyboardEvent<HTMLButtonElement>, index: number) => {
-    if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return
+    if (!['ArrowRight', 'ArrowLeft', 'Home', 'End'].includes(event.key)) return
     event.preventDefault()
-    const nextIndex =
+    const nextIndex = event.key === 'Home' ? 0 : event.key === 'End' ? MATERIAL_TABS.length - 1 :
       event.key === 'ArrowRight'
         ? (index + 1) % MATERIAL_TABS.length
         : (index - 1 + MATERIAL_TABS.length) % MATERIAL_TABS.length
@@ -166,14 +180,23 @@ export function SubjectDetailPage() {
         <div className="mt-4 flex items-start gap-2 rounded-xl border border-[var(--color-accent-border)]/50 bg-[var(--color-accent-soft)] px-3.5 py-2.5 text-xs text-[var(--color-text)]">
           <Info className="mt-0.5 h-4 w-4 shrink-0 text-[var(--color-accent)]" aria-hidden="true" />
           <span>
-            Use <strong>Preview</strong> to view Google Drive PDFs or YouTube lectures inline,{' '}
-            <strong>Open</strong> for full-screen Drive view, <strong>Save</strong> to bookmark in
-            your browser, or <strong>Report</strong> if a link asks for access.
+            {syllabus && <a href={syllabus.url} target="_blank" rel="noopener noreferrer"
+              className="mr-2 font-bold underline">View syllabus</a>}
+            {materials.length} published {materials.length === 1 ? 'resource' : 'resources'} ·
+            Open a file in a new tab or save it in this browser.
           </span>
         </div>
 
         {/* Optional Chapter Filter */}
         {subject.chapters.length > 0 && (
+          <details className="mt-4 text-sm">
+            <summary className="cursor-pointer font-semibold">Course outline</summary>
+            <ul className="mt-2 list-disc space-y-1 pl-5">
+              {subject.chapters.map(chapter => <li key={chapter}>{chapter}</li>)}
+            </ul>
+          </details>
+        )}
+        {linkedChapters.length > 0 && (
           <div className="mt-5 border-t border-[var(--color-border)] pt-4">
             <p className="text-xs font-bold text-[var(--color-secondary)]">Filter by Chapter</p>
             <div className="mt-2 flex flex-wrap gap-2">
@@ -190,11 +213,17 @@ export function SubjectDetailPage() {
               >
                 All Chapters ({materials.length})
               </button>
-              {subject.chapters.map((chapter) => (
+              {linkedChapters.map((chapter) => (
                 <button
                   key={chapter}
                   type="button"
-                  onClick={() => setSelectedChapter(chapter)}
+                  onClick={() => {
+                    setSelectedChapter(chapter)
+                    if (!materials.some(m => m.chapter === chapter && m.category === activeTab)) {
+                      const first = materials.find(m => m.chapter === chapter)
+                      if (first) setActiveTab(first.category)
+                    }
+                  }}
                   aria-pressed={selectedChapter === chapter}
                   className={[
                     'rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors',
@@ -230,18 +259,18 @@ export function SubjectDetailPage() {
                 type="button"
                 role="tab"
                 aria-selected={isSelected}
-                aria-controls={`panel-${tab.key}`}
+                aria-controls="resource-panel"
                 tabIndex={isSelected ? 0 : -1}
                 onClick={() => setActiveTab(tab.key)}
                 onKeyDown={(e) => handleTabKeyDown(e, index)}
                 className={[
-                  'inline-flex items-center gap-1.5 rounded-xl px-3 py-2 text-xs font-bold transition-colors',
+                  'inline-flex min-h-10 items-center gap-1.5 rounded-xl px-2 py-2 text-xs font-bold transition-colors sm:px-3',
                   isSelected
                     ? 'bg-[var(--color-primary)] text-white shadow-xs'
                     : 'text-[var(--color-text-muted)] hover:bg-[var(--color-bg)] hover:text-[var(--color-text)]',
                 ].join(' ')}
               >
-                <span>{tab.label}</span>
+                <span className="sm:hidden">{tab.shortLabel}</span><span className="hidden sm:inline">{tab.label}</span>
                 <span
                   className={[
                     'rounded-full px-1.5 py-0.5 text-[10px]',
@@ -258,14 +287,14 @@ export function SubjectDetailPage() {
         </div>
 
         <div
-          id={`panel-${activeTab}`}
+          id="resource-panel"
           role="tabpanel"
           aria-labelledby={`tab-${activeTab}`}
           className="space-y-4"
         >
           <div className="flex items-center gap-2 text-sm text-[var(--color-text-muted)]">
             <BookOpen className="h-4 w-4 text-[var(--color-primary)]" aria-hidden="true" />
-            <span>{activeTabMeta.description}</span>
+            <span>{activeTab === 'syllabus' ? 'Course documents and outlines for this subject.' : activeTabMeta.description}</span>
           </div>
 
           {activeMaterials.length === 0 ? (
@@ -274,7 +303,7 @@ export function SubjectDetailPage() {
               description={
                 selectedChapter
                   ? `No resources matched "${selectedChapter}" under this tab. Try switching back to All Chapters.`
-                  : 'Resources for this tab can be uploaded and linked by admins from Google Drive or YouTube.'
+                  : 'Nothing published in this category yet. Choose a tab with a count above zero.'
               }
               action={
                 selectedChapter ? (

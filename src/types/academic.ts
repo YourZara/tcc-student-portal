@@ -112,7 +112,7 @@ export interface Material {
   chapter: string
   description: string
   url: string
-  resource_type: 'drive' | 'youtube' | 'pdf'
+  resource_type: 'drive' | 'youtube' | 'pdf' | 'link'
   uploaded_at: string
   author_or_source: string
   is_published: boolean

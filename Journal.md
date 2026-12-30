@@ -1,5 +1,42 @@
 # Journal
 
+## 2026-12-30 — Academic catalog and discoverability
+
+| Date | Step | File | Purpose | Added | Removed |
+|---|---|---|---|---|---|
+| 2026-12-30 | Portal audit | `.nvmrc` | Use Node 24 for native TS imports | +1 | -0 |
+| 2026-12-30 | Portal audit | `README.md` | Document publishing, browser checks and clean routes | +60 | -53 |
+| 2026-12-30 | Portal audit | `package-lock.json` | Lock image tooling and Node requirements | +661 | -0 |
+| 2026-12-30 | Portal audit | `package.json` | Gate publishing on tests and generated page checks | +6 | -2 |
+| 2026-12-30 | Portal audit | `public/robots.txt` | Use an absolute sitemap address | +1 | -1 |
+| 2026-12-30 | Portal audit | `public/sitemap.xml` | Retire manually listed routes | +0 | -68 |
+| 2026-12-30 | Portal audit | `scripts/check-pages.mjs` | Validate sitemap, metadata, breadcrumbs and 404 output | +30 | -0 |
+| 2026-12-30 | Portal audit | `scripts/publish.mjs` | Generate canonical HTML and event thumbnails at build time | +68 | -0 |
+| 2026-12-30 | Portal audit | `src/App.tsx` | Lazy-load secondary routes | +11 | -10 |
+| 2026-12-30 | Portal audit | `src/components/layout/BookmarksModal.tsx` | Use native modal focus handling | +4 | -13 |
+| 2026-12-30 | Portal audit | `src/components/study/MaterialCard.tsx` | Handle undated materials and supported previews | +14 | -11 |
+| 2026-12-30 | Portal audit | `src/components/study/ReportBrokenLinkModal.tsx` | Distinguish private drafts and user-sent email | +22 | -19 |
+| 2026-12-30 | Portal audit | `src/components/study/ResourcePreviewModal.tsx` | Restore focus and remove sample placeholders | +7 | -23 |
+| 2026-12-30 | Portal audit | `src/components/ui/ImageLightbox.tsx` | Keep keyboard navigation inside the gallery | +4 | -4 |
+| 2026-12-30 | Portal audit | `src/data/sampleData.ts` | Merge real resource sources and remove sample records | +38 | -295 |
+| 2026-12-30 | Portal audit | `src/index.css` | Style static content and modal states | +9 | -0 |
+| 2026-12-30 | Portal audit | `src/lib/dialog.ts` | Share modal lifecycle and restore focus | +7 | -0 |
+| 2026-12-30 | Portal audit | `src/lib/metadata.ts` | Share page titles, descriptions, URLs and breadcrumb schema | +55 | -0 |
+| 2026-12-30 | Portal audit | `src/lib/noticeSlug.ts` | Reuse notice permalinks in static generation | +19 | -0 |
+| 2026-12-30 | Portal audit | `src/lib/repository.ts` | Use only published resources | +2 | -23 |
+| 2026-12-30 | Portal audit | `src/lib/search.ts` | Prioritize exact course names and normalize course codes | +15 | -0 |
+| 2026-12-30 | Portal audit | `src/lib/seo.ts` | Synchronize document head with navigation | +34 | -45 |
+| 2026-12-30 | Portal audit | `src/pages/public/DashboardPage.tsx` | Use shared catalog and choose populated categories | +12 | -11 |
+| 2026-12-30 | Portal audit | `src/pages/public/EventsPage.tsx` | Display smaller WebP previews | +2 | -2 |
+| 2026-12-30 | Portal audit | `src/pages/public/HelpPage.tsx` | Clarify reporting instructions | +2 | -2 |
+| 2026-12-30 | Portal audit | `src/pages/public/HomePage.tsx` | Isolate failed notices and expand ranked results | +43 | -36 |
+| 2026-12-30 | Portal audit | `src/pages/public/NoticeDetailPage.tsx` | Exclude missing notices from indexing | +5 | -0 |
+| 2026-12-30 | Portal audit | `src/pages/public/SubjectDetailPage.tsx` | Open populated tabs and link directly to syllabus | +48 | -19 |
+| 2026-12-30 | Portal audit | `src/types/academic.ts` | Support external links without embedding | +1 | -1 |
+| 2026-12-30 | Portal audit | `tests/browser.py` | Exercise local mobile and desktop student flows | +113 | -0 |
+| 2026-12-30 | Portal audit | `tests/catalog.test.ts` | Validate resource integrity and exact matches | +57 | -0 |
+| 2026-12-30 | Portal audit | `vercel.json` | Serve generated pages and preserve missing-route errors | +5 | -7 |
+
 ## 2026-12-17 — 25th Executive Committee directory from Facebook poster
 
 | Date | Step | File | Purpose | Added | Removed |

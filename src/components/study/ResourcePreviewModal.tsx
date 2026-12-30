@@ -1,5 +1,5 @@
+import { showDialog } from '../../lib/dialog'
 import { AlertCircle, ExternalLink, X } from 'lucide-react'
-import { useEffect } from 'react'
 import { isSafeResourceUrl, parseGoogleDriveUrl, parseYouTubeUrl } from '../../lib/validators'
 
 interface PreviewModalProps {
@@ -17,32 +17,22 @@ export function ResourcePreviewModal({
   resourceType,
   onClose,
 }: PreviewModalProps) {
-  useEffect(() => {
-    if (!isOpen) return
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose()
-    }
-    window.addEventListener('keydown', onKeyDown)
-    return () => window.removeEventListener('keydown', onKeyDown)
-  }, [isOpen, onClose])
-
   if (!isOpen) return null
 
-  const isSampleId = url.includes('1SAMPLE_')
   const isPdf = resourceType === 'pdf'
   const driveParsed = resourceType === 'drive' ? parseGoogleDriveUrl(url) : null
   const ytParsed = resourceType === 'youtube' ? parseYouTubeUrl(url) : null
   const pdfUrl = isPdf && isSafeResourceUrl(url) ? url : undefined
   const openUrl = driveParsed?.openUrl || ytParsed?.openUrl || pdfUrl || ''
   const ytEmbed = ytParsed?.valid ? ytParsed.embedUrl : undefined
-  const driveEmbed = driveParsed?.valid && !isSampleId ? driveParsed.previewUrl : undefined
+  const driveEmbed = driveParsed?.valid ? driveParsed.previewUrl : undefined
   const pdfEmbed = pdfUrl
   const canEmbed = Boolean(driveEmbed || pdfEmbed)
   const embedSrc = driveEmbed || pdfEmbed
 
   return (
-    <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/65 p-3 backdrop-blur-xs sm:p-6"
+    <dialog ref={showDialog} onCancel={onClose}
+      className="m-0 h-dvh max-h-none w-full max-w-none text-inherit fixed inset-0 z-50 flex items-center justify-center bg-black/65 p-3 backdrop-blur-xs sm:p-6"
       role="dialog"
       aria-modal="true"
       aria-labelledby="preview-modal-title"
@@ -117,16 +107,10 @@ export function ResourcePreviewModal({
                 aria-hidden="true"
               />
               <h3 className="mt-3 text-sm font-bold text-[var(--color-text)]">
-                {isSampleId
-                  ? 'Sample Drive Placeholder Link'
-                  : 'Embedded preview unavailable for this link'}
+                Preview unavailable
               </h3>
               <p className="mx-auto mt-1.5 max-w-md text-xs leading-relaxed text-[var(--color-text-muted)]">
-                {isSampleId
-                  ? 'This entry uses a clearly marked sample Google Drive URL. Once real Drive file links (set to "Anyone with the link: Viewer") are added, the live PDF/document preview renders right here.'
-                  : isPdf
-                    ? 'This PDF can be opened directly in a new tab using the Open button.'
-                    : 'This Google Drive item can be opened directly in a new tab using the Open button.'}
+                Try opening this resource in a new tab.
               </p>
               {openUrl && (
                 <a
@@ -143,6 +127,6 @@ export function ResourcePreviewModal({
           )}
         </div>
       </div>
-    </div>
+    </dialog>
   )
 }

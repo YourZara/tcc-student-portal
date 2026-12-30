@@ -3,7 +3,7 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useBookmarks } from '../../hooks/useBookmarks'
 import { formatAdAndBsDateTime } from '../../lib/nepaliDate'
-import { isSafeResourceUrl } from '../../lib/validators'
+import { isSafeResourceUrl, parseGoogleDriveUrl } from '../../lib/validators'
 import { MATERIAL_TABS, type Material } from '../../types/academic'
 import { ReportBrokenLinkModal } from './ReportBrokenLinkModal'
 import { ResourcePreviewModal } from './ResourcePreviewModal'
@@ -21,7 +21,10 @@ export function MaterialCard({ material, showSubjectLink = false }: MaterialCard
   const bookmarked = isBookmarked(material.id)
   const tabLabel =
     MATERIAL_TABS.find((t) => t.key === material.category)?.shortLabel ?? material.category
-  const dateInfo = formatAdAndBsDateTime(material.uploaded_at)
+  const dateInfo = material.uploaded_at ? formatAdAndBsDateTime(material.uploaded_at) : null
+  const preview = material.resource_type === 'link' ||
+    (material.resource_type === 'drive' && !parseGoogleDriveUrl(material.url).valid)
+    ? null : material.resource_type
   const safeHref = isSafeResourceUrl(material.url) ? material.url : '#'
 
   return (
@@ -43,13 +46,13 @@ export function MaterialCard({ material, showSubjectLink = false }: MaterialCard
               )}
             </div>
 
-            <span className="text-[11px] text-[var(--color-text-muted)]">
+            {dateInfo && <span className="text-[11px] text-[var(--color-text-muted)]">
               <span className="font-nepali" lang="ne">
                 {dateInfo.bsNp}
               </span>{' '}
               · {dateInfo.ad}
               · {dateInfo.time12}
-            </span>
+            </span>}
           </div>
 
           <h3 className="mt-3 text-base font-bold leading-snug text-[var(--color-text)]">
@@ -76,7 +79,7 @@ export function MaterialCard({ material, showSubjectLink = false }: MaterialCard
 
         <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-[var(--color-border)] pt-3.5">
           <div className="flex flex-wrap items-center gap-2">
-            <button
+            {preview && <button
               type="button"
               onClick={() => setPreviewOpen(true)}
               className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--color-primary)] px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-[var(--color-primary-hover)]"
@@ -84,7 +87,7 @@ export function MaterialCard({ material, showSubjectLink = false }: MaterialCard
             >
               <Eye className="h-3.5 w-3.5" aria-hidden="true" />
               Preview
-            </button>
+            </button>}
 
             <a
               href={safeHref}
@@ -144,21 +147,21 @@ export function MaterialCard({ material, showSubjectLink = false }: MaterialCard
         </div>
       </article>
 
-      <ResourcePreviewModal
+      {preview && <ResourcePreviewModal
         isOpen={previewOpen}
         title={material.title}
         url={safeHref}
-        resourceType={material.resource_type}
+        resourceType={preview}
         onClose={() => setPreviewOpen(false)}
-      />
+      />}
 
-      <ReportBrokenLinkModal
+      {reportOpen && <ReportBrokenLinkModal
         isOpen={reportOpen}
         itemTitle={material.title}
         itemUrl={safeHref}
         subjectName={`${material.subject_code} · ${material.subject_name}${material.subject_faculty ? ` (${material.subject_faculty})` : ''}`}
         onClose={() => setReportOpen(false)}
-      />
+      />}
     </>
   )
 }

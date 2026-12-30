@@ -60,7 +60,7 @@ const FAQ_ITEMS: FaqItem[] = [
     id: 'drive-access',
     category: 'Study Materials',
     q: 'Why does a Google Drive preview say "Request Access" or fail to load?',
-    a: 'If an uploaded Drive file is not set to "Anyone with the link: Viewer", Google Drive blocks previewing. Click the Report button on that card so our committee admins can fix the permission right away.',
+    a: 'If an uploaded Drive file is not set to "Anyone with the link: Viewer", Google Drive blocks previewing. Use Report to prepare a link report, then send it from your email app.',
   },
   {
     id: 'contribute',
@@ -72,7 +72,7 @@ const FAQ_ITEMS: FaqItem[] = [
     id: 'report-link',
     category: 'Study Materials',
     q: 'What should I do if a resource link is broken?',
-    a: 'Use the Report button on the resource card. Your message is prepared as an email to the committee, so we can check the link and update the catalog.',
+    a: 'Use the Report button on the resource card. Save the draft locally, then choose Open email draft and send the message from your email app.',
   },
   {
     id: 'event-photos',

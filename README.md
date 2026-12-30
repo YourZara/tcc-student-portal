@@ -1,63 +1,70 @@
-# TCC Academic Hub — Student Resource Portal
+# TCC Academic Hub
 
-A mobile-first student academic resource website built for **Terai Creative Committee (IOE Campus Lamachaur, Pokhara-16)** using **React, Vite, TypeScript, Tailwind CSS, React Router, and Vercel**.
+A public study portal for IOE Pashchimanchal Campus in Pokhara, maintained by
+Terai Creative Committee. Built with React, TypeScript, Vite and Tailwind CSS.
 
-- **No student login required:** Students browse notes, textbooks, syllabi, old questions, model solutions, lab reports, project samples, curated YouTube courses, notices, programs, events, and committee contacts openly.
-- **Google Drive-backed files:** Heavy PDFs and documents stay in Google Drive with inline preview and direct open buttons.
-- **Live Nepal Clock & Calendar:** Every page header displays live Nepal Standard Time (`Asia/Kathmandu`), international date (AD), and Bikram Sambat (BS) date in Nepali Devanagari script.
-- **Frontend-only data:** All content is served from the built-in sample dataset in `src/data/sampleData.ts` until a backend API is connected.
+## Local development
 
----
+Use Node 24 and npm. The build and tests import TypeScript data modules directly.
+Keep the tracked `public/Notice` symlink intact on checkout.
 
-## 1. Local Setup
-
-### Prerequisites
-- **Node.js 20+** (tested on Node v24)
-- **npm**
-
-### Install & Run
-```bash
-git clone <your-repo-url>
-cd tcc-student-portal
-npm install
+```sh
+npm ci
 npm run dev
+npm run lint
+npm test
+npm run build
+npm run preview
 ```
 
-Open the local URL printed by Vite (typically `http://localhost:5173`).
+## Publishing resources
 
-> **Note:** Public pages run with clearly marked `[SAMPLE]` data because no backend is connected yet.
+- Edit courses and programs in `program.json`. Keep IDs and slugs stable.
+- Add syllabus files under `public/syllabus` and link them in
+  `src/data/dashboard-links.json` with the course slug, category, title and URL.
+  Use site-root paths with encoded spaces. Supported categories are Syllabus,
+  PYQ and Resources. Keep at least one syllabus entry per published subject.
+- BCT papers come from `bct-pyq.json` and `public/materials/bct`. Curated
+  textbook and video references live in `src/data/sampleData.ts`. Despite the
+  historical filename, this module builds the shared published catalog.
+- The dashboard saves drafts in the current browser. Review exported JSON
+  against the latest shared links and merge only the intended entries.
+  Bookmarks and link report drafts are local too. Sending a report requires
+  confirming the email in the user's own mail app.
+- Put notices in `Notice/notice.json`, newest first. Supply a title,
+  description, category and HTTP(S) URL. Include the date when known. Changing
+  the title or destination changes its permalink. Rebuild after edits.
+- Edit events in `events.json` and committee records in `committee.json`.
+  Production uses generated WebP thumbnails for local event photos and
+  retains originals for the lightbox.
 
----
+## Release checks
 
-## 2. Project Structure
+The production build runs the tests, TypeScript and Vite, then
+`scripts/publish.mjs` generates static HTML with route metadata and public
+catalog links. React takes over after loading. The build verifies the output
+with `scripts/check-pages.mjs`. Update `src/lib/metadata.ts` alongside new
+public routes and when changing the production domain.
 
-- `src/pages/public/` — public student pages
-- `src/components/` — layout, study, and UI components
-- `src/lib/repository.ts` — data access layer (currently returns sample data)
-- `src/data/sampleData.ts` — sample content for every section
-- `src/lib/validators.ts` — Google Drive, YouTube, email, and image URL validators
-- `src/lib/nepaliDate.ts` — AD/BS Nepal time helpers
-- `tests/core.test.ts` — unit tests for dates and validators
+For optional offline browser checks after building, install Python Playwright
+and its browser in your test environment.
 
----
-
-## 3. Deployment on Vercel
-
-1. Push your repository to GitHub.
-2. Import the repository into [Vercel](https://vercel.com/) (Framework Preset: **Vite**).
-3. Deploy. [`vercel.json`](vercel.json) provides:
-   - **SPA fallback rewrites** (`/(.*) -> /index.html`) so refreshing any deep route never returns 404
-   - **Security headers** (`CSP`, `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`, `HSTS`)
-
----
-
-## Scripts
-
-```bash
-npm run dev      # Start Vite development server
-npm run lint     # Run oxlint static analysis
-npm run build    # Type-check (tsc -b) and build production bundle
-npm run preview  # Preview production dist/ locally
-npm test         # Run unit tests (Nepal BS/AD dates & URL/file validators)
+```sh
+python -m pip install playwright
+python -m playwright install chromium
+python tests/browser.py
 ```
 
+Set `CHROMIUM_PATH` to use an existing Chromium executable. The suite maps
+clean URLs to local HTML and simulates missing pages and a notice outage.
+It does not test external services or the hosting provider.
+
+## Vercel
+
+Use Node 24, the Vite preset and the committed Vercel settings. Publish
+`dist` with clean URLs and no catch-all rewrite. Unknown routes should
+return HTTP 404 with the custom error page. Vite's local SPA fallback can
+differ from production. Verify the deployed asset hash against the release,
+then inspect a direct subject URL, a missing slug, robots.txt and sitemap.xml.
+Submit the production sitemap in Search Console and inspect representative
+courses from each faculty when owner access is available.

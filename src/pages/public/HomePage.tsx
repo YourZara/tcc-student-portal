@@ -1,3 +1,4 @@
+import { rankSubjects } from '../../lib/search'
 import {
   ArrowRight,
   Bell,
@@ -22,6 +23,7 @@ import {
 import { usePageSeo } from '../../lib/seo'
 
 export function HomePage() {
+  const [expanded, setExpanded] = useState(false)
   const [query, setQuery] = useState('')
 
   usePageSeo({
@@ -32,20 +34,20 @@ export function HomePage() {
 
   const { data, loading, error, reload: loadData } = useAsyncData(
     async () => {
-      const [subjects, materials, notices, programs] = await Promise.all([
+      const [subjects, materials, programs] = await Promise.all([
         fetchPublishedSubjects(),
         fetchPublishedMaterials(),
-        fetchPublishedNotices(),
         fetchPublishedPrograms(),
       ])
-      return { subjects, materials, notices, programs }
+      return { subjects, materials, programs }
     },
     'Unable to load academic resources right now. Please try again.',
   )
 
   const subjects = useMemo(() => data?.subjects ?? [], [data])
   const materials = useMemo(() => data?.materials ?? [], [data])
-  const notices = useMemo(() => data?.notices ?? [], [data])
+  const feed = useAsyncData(fetchPublishedNotices, 'Campus notices could not load.')
+  const notices = useMemo(() => feed.data ?? [], [feed.data])
   const programs = useMemo(() => data?.programs ?? [], [data])
 
   const popularSubjects = useMemo(() => {
@@ -57,32 +59,21 @@ export function HomePage() {
     const q = query.trim().toLowerCase()
     if (!q) return null
 
-    const matchedSubjects = subjects
-      .filter(
-        (s) =>
-          s.name.toLowerCase().includes(q) ||
-          s.code.toLowerCase().includes(q) ||
-          s.faculty.toLowerCase().includes(q) ||
-          s.chapters.some((c) => c.toLowerCase().includes(q)),
-      )
-      .slice(0, 4)
-
+    const matchedSubjects = rankSubjects(subjects, q)
     const matchedMaterials = materials
       .filter(
         (m) =>
+          m.subject_code.toLowerCase().replace(/[\s-]/g, '') === q.replace(/[\s-]/g, '') ||
           m.title.toLowerCase().includes(q) ||
           m.subject_name.toLowerCase().includes(q) ||
           m.chapter.toLowerCase().includes(q),
       )
-      .slice(0, 4)
-
+      .sort((a, b) => Number(b.subject_name.toLowerCase() === q) - Number(a.subject_name.toLowerCase() === q))
     const matchedNotices = notices
       .filter((n) => n.title.toLowerCase().includes(q) || n.summary.toLowerCase().includes(q))
-      .slice(0, 3)
 
     const matchedPrograms = programs
       .filter((p) => p.name.toLowerCase().includes(q) || p.short_code.toLowerCase().includes(q))
-      .slice(0, 3)
 
     return {
       total:
@@ -103,6 +94,7 @@ export function HomePage() {
       <section className="relative overflow-hidden border-b border-[var(--color-border)] bg-[#060B44] text-white">
         <img
           src="/images/home/hero-background.jpg"
+          fetchPriority="high"
           alt=""
           aria-hidden="true"
           className="absolute inset-0 h-full w-full object-cover object-center"
@@ -125,7 +117,7 @@ export function HomePage() {
               </h1>
 
               <p className="text-sm font-medium text-white/90 sm:text-base">
-                Every Note, Syllabus &amp; Past Paper in One Place
+                Find IOE syllabi, past papers and study resources
               </p>
 
               {/* Global Search */}
@@ -140,10 +132,14 @@ export function HomePage() {
                   />
                   <input
                     id="global-portal-search"
-                    type="search"
+                    type="search" enterKeyHint="search"
                     value={query}
-                    onChange={(e) => setQuery(e.target.value)}
-                    placeholder="Search subjects, chapters, notes, old questions, or notices…"
+                    onChange={(e) => { setQuery(e.target.value); setExpanded(false) }}
+                    onKeyDown={e => {
+                      if (e.key === 'Escape') setQuery('')
+                      if (e.key === 'Enter') setExpanded(true)
+                    }}
+                    placeholder="Subject or code, e.g. ENSH101"
                     className="w-full rounded-xl border border-white/25 bg-white py-3 pr-10 pl-10 text-sm font-medium text-[#0B1033] placeholder-[#4A5173] shadow-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D6B06A]"
                   />
                   {query && (
@@ -158,6 +154,9 @@ export function HomePage() {
                   )}
                 </div>
 
+                {feed.error && <p role="status" className="mt-2 text-sm text-white">
+                  {feed.error} <button className="underline" onClick={feed.reload}>Retry notices</button>
+                </p>}
                 {/* Instant Search Results Panel */}
                 {searchResults && (
                   <div
@@ -165,15 +164,23 @@ export function HomePage() {
                     role="region"
                     aria-label="Search results"
                   >
+                    <div className="mb-2 flex flex-wrap items-center justify-between gap-2 text-sm">
+                      <span role="status">{searchResults.subjects.length} subjects · {searchResults.total} total matches</span>
+                      {Object.values(searchResults).some(v => Array.isArray(v) && v.length > 6) &&
+                        <button type="button" className="min-h-10 font-bold text-[var(--color-primary)] underline"
+                          aria-expanded={expanded} onClick={() => setExpanded(!expanded)}>
+                          {expanded ? 'Show fewer' : 'View all results'}
+                        </button>}
+                    </div>
                     {searchResults.total === 0 ? (
                       <p className="py-3 text-center text-sm text-[var(--color-text-muted)]">
                         No matches for &ldquo;{query}&rdquo;. Try a subject code like{' '}
                         <button
                           type="button"
-                          onClick={() => setQuery('CT 552')}
+                          onClick={() => setQuery('ENSH 101')}
                           className="font-bold text-[var(--color-primary)] underline"
                         >
-                          CT 552
+                          ENSH 101
                         </button>{' '}
                         or browse the{' '}
                         <Link to="/dashboard" className="font-bold text-[var(--color-primary)] underline">
@@ -189,7 +196,7 @@ export function HomePage() {
                               Subjects
                             </p>
                             <ul className="mt-1.5 space-y-1">
-                              {searchResults.subjects.map((sub) => (
+                              {searchResults.subjects.slice(0, expanded ? undefined : 6).map((sub) => (
                                 <li key={sub.id}>
                                   <Link
                                     to={`/subjects/${sub.slug}`}
@@ -198,7 +205,7 @@ export function HomePage() {
                                     <span>
                                       {sub.code} · {sub.name} ({sub.faculty})
                                     </span>
-                                    <span className="text-xs text-[var(--color-text-muted)]">
+                                    <span className="shrink-0 whitespace-nowrap text-xs text-[var(--color-text-muted)]">
                                       Sem {sub.semester}
                                     </span>
                                   </Link>
@@ -214,17 +221,17 @@ export function HomePage() {
                               Study Materials
                             </p>
                             <ul className="mt-1.5 space-y-1">
-                              {searchResults.materials.map((mat) => (
+                              {searchResults.materials.slice(0, expanded ? undefined : 6).map((mat) => (
                                 <li key={mat.id}>
                                   <Link
-                                    to={`/subjects/${mat.subject_slug}`}
+                                    to={`/subjects/${mat.subject_slug}?tab=${mat.category}`}
                                     className="block rounded-lg px-2.5 py-2 text-sm hover:bg-[var(--color-primary-soft)]"
                                   >
                                     <span className="font-semibold text-[var(--color-text)]">
                                       {mat.title}
                                     </span>
                                     <span className="block text-xs text-[var(--color-text-muted)]">
-                                      {mat.subject_code} · {mat.chapter}
+                                      {mat.subject_code} · {mat.subject_faculty}
                                     </span>
                                   </Link>
                                 </li>
@@ -239,7 +246,7 @@ export function HomePage() {
                               Notices
                             </p>
                             <ul className="mt-1.5 space-y-1">
-                              {searchResults.notices.map((not) => (
+                              {searchResults.notices.slice(0, expanded ? undefined : 6).map((not) => (
                                 <li key={not.id}>
                                   <Link
                                     to={`/notices/${not.slug}`}
@@ -259,7 +266,7 @@ export function HomePage() {
                               Programs
                             </p>
                             <ul className="mt-1.5 space-y-1">
-                              {searchResults.programs.map((prog) => (
+                              {searchResults.programs.slice(0, expanded ? undefined : 6).map((prog) => (
                                 <li key={prog.id}>
                                   <Link
                                     to="/programs"
@@ -320,7 +327,7 @@ export function HomePage() {
             {
               to: '/dashboard',
               label: 'Study Dashboard',
-              hint: 'Level > Faculty > Chapter',
+              hint: 'Faculty · Semester · Subject',
               icon: BookOpen,
             },
             {
@@ -362,18 +369,18 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* Popular Subjects */}
+      {/* Featured Subjects */}
       <section className="mx-auto max-w-7xl px-4 sm:px-6" aria-labelledby="popular-subjects-heading">
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div>
             <span className="text-xs font-bold uppercase tracking-wider text-[var(--color-accent)]">
-              Student Favorites · Sample Catalog
+              IOE course catalog
             </span>
             <h2
               id="popular-subjects-heading"
               className="mt-1 text-xl font-extrabold text-[var(--color-secondary)] sm:text-2xl"
             >
-              Popular Subjects
+              Featured Subjects
             </h2>
           </div>
           <Link
@@ -425,7 +432,7 @@ export function HomePage() {
                     </div>
                     <div className="mt-4 flex items-center justify-between border-t border-[var(--color-border)] pt-3 text-xs">
                       <span className="font-medium text-[var(--color-text-muted)]">
-                        {count} {count === 1 ? 'resource' : 'resources'} · 8 tabs
+                        {count} {count === 1 ? 'resource' : 'resources'}
                       </span>
                       <span className="font-bold text-[var(--color-primary)]">Open subject →</span>
                     </div>
